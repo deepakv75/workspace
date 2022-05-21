@@ -1,0 +1,5 @@
+docker build --tag python-docker .
+docker images
+docker run python-docker
+docker run -p 8000:5000 python-docker
+docker run -p 8000:5000 -v $(pwd):/python-docker python-docker
