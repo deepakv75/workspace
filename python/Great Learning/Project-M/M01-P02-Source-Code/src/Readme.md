@@ -13,7 +13,7 @@
     * Transferring user data between nodes after adding or removing
     * Adding Node.
     * Removing Node.
-* **User.py_** - This file is cotains User Data and UserInfo and UserData class to store user metadata and user_id
+* **User.py** - This file is cotains User Data and UserInfo and UserData class to store user metadata and user_id
 * **VirtualNodeMap.py** - This file contains VirtualNodeMap class, responsible to dynamically create and map vnodes to nodes.
 
     ## Run the project 
@@ -25,8 +25,8 @@
     The output would be printed on the screen, there are 3 scenerios getting printed:
     * Initialze the Nodes
     * Adding the Node
-    * Removing the Nodes
-    * VirtualNodeMap  in a 3 seperate files after executing the 3 scenerios 
+    * Removing the Node
+    * VirtualNodeMap saved in a 3 seperate files after each execution of all the above scenerios 
         * ***VirtualNodeMap_After_Intialize.txt*** - Contains VirtualNodeMap after intialize and also the total vnodes assigned to each nodes after the operation.
         * ***VirtualNodeMap_After_Adding_Node.txt*** - Contains VirtualNodeMap after adding the node and also the total vnodes assigned to each nodes after the operation.
         * ***VirtualNodeMap_After_Removing_Node.txt*** - Contains VirtualNodeMAo after removing the node and also the total vnodes assigned to each nodes after the operation.
