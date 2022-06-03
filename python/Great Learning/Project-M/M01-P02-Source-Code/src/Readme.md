@@ -24,11 +24,22 @@
 
     The output would be printed on the screen, there are 3 scenerios getting printed:
     * Initialze the Nodes
+        * VirtualNodeMap written to "VirtualNodeMap_After_Intialize.txt"
+        * Total Keys stored in each node
+        * Random Pickup of various keys on any node
     * Adding the Node
+        * VirtualNodeMap written to "VirtualNodeMap_After_Adding_Node.txt"
+        * Total Keys stored in each node
+        * Random Pickup of various keys on any node
     * Removing the Node
-    * VirtualNodeMap saved in a 3 seperate files after each execution of all the above scenerios 
-        * ***VirtualNodeMap_After_Intialize.txt*** - Contains VirtualNodeMap after intialize and also the total vnodes assigned to each nodes after the operation.
-        * ***VirtualNodeMap_After_Adding_Node.txt*** - Contains VirtualNodeMap after adding the node and also the total vnodes assigned to each nodes after the operation.
-        * ***VirtualNodeMap_After_Removing_Node.txt*** - Contains VirtualNodeMAo after removing the node and also the total vnodes assigned to each nodes after the operation.
+        * VirtualNodeMap written to "VirtualNodeMap_After_Removing_Node.txt"
+        * Total Keys stored in each node
+        * Random Pickup of various keys on any node
+    * Generated user data
+    * Fetched user data gernerated before
+    #### VirtualNodeMap saved in a 3 seperate files after each execution of all the above scenerios 
+    * ***VirtualNodeMap_After_Intialize.txt*** - Contains VirtualNodeMap after intialize and also the total vnodes assigned to each nodes after the operation.
+    * ***VirtualNodeMap_After_Adding_Node.txt*** - Contains VirtualNodeMap after adding the node and also the total vnodes assigned to each nodes after the operation.
+    * ***VirtualNodeMap_After_Removing_Node.txt*** - Contains VirtualNodeMAo after removing the node and also the total vnodes assigned to each nodes after the operation.
 
     
