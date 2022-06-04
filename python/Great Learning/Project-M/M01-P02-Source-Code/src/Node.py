@@ -129,6 +129,7 @@ class Node:
         # Implement this logic and store in local_vnode_list        
         local_vnode_list = [key  for (key, value) in self._vnode_map.vnode_map.items() if value == self._name]
         random.shuffle(local_vnode_list)
+        
         # Prepares to select proportional vnodes and their corresponding keys to transfer
         transfer_slice = round(len(local_vnode_list) / len(self._node_dict))
         local_vnode_slice = local_vnode_list[0:transfer_slice]
