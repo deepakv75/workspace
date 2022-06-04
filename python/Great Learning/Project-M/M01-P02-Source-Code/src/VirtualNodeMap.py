@@ -25,11 +25,20 @@ class VirtualNodeMap:
         # Generate a dict of vnode ids (0 to (TOTAL_VIRTUAL_NODES - 1) mapped randomly 
         # but equally (as far as maths permits) to node names
         #-------Apporach 1 Using Modulo--------#
+        vnode_list=list(range(0,self._TOTAL_VIRTUAL_NODES))
+        random.shuffle(vnode_list)
+        for vnode in vnode_list:
+            node = vnode % len(self._node_names)
+            self._vnode_map[vnode]=self._node_names[node]
+
+        #-------Apporach 2 Using Modulo--------#
+        '''
         for vnode in range(0,self._TOTAL_VIRTUAL_NODES):
             node = vnode % len(self._node_names)
             self._vnode_map[vnode]=self._node_names[node]
+        '''
         
-        #-------Apporach 2 Using random shuffle--------#
+        #-------Apporach 3 Using random shuffle--------#
         '''
         vnode_list=list(range(0,self._TOTAL_VIRTUAL_NODES))
         random.shuffle(vnode_list)
