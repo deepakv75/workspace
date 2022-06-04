@@ -24,33 +24,11 @@ class VirtualNodeMap:
         # Problem statement 1
         # Generate a dict of vnode ids (0 to (TOTAL_VIRTUAL_NODES - 1) mapped randomly 
         # but equally (as far as maths permits) to node names
-        #-------Apporach 1 Using Modulo--------#
         vnode_list=list(range(0,self._TOTAL_VIRTUAL_NODES))
         random.shuffle(vnode_list)
         for vnode in vnode_list:
             node = vnode % len(self._node_names)
             self._vnode_map[vnode]=self._node_names[node]
-
-        #-------Apporach 2 Using Modulo--------#
-        '''
-        for vnode in range(0,self._TOTAL_VIRTUAL_NODES):
-            node = vnode % len(self._node_names)
-            self._vnode_map[vnode]=self._node_names[node]
-        '''
-        
-        #-------Apporach 3 Using random shuffle--------#
-        '''
-        vnode_list=list(range(0,self._TOTAL_VIRTUAL_NODES))
-        random.shuffle(vnode_list)
-        node_id=0
-        node_names_len=len(self._node_names)
-        for vnode in vnode_list:
-           if(node_id<node_names_len):
-                self._vnode_map[vnode]=self._node_names[node_id]
-                node_id+=1
-                if(node_id==node_names_len):
-                    node_id=0
-        '''
 
     # Return the vnode name mapped to a particular vnode
     def get_node_for_vnode(self, vnode):
