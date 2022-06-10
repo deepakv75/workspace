@@ -4,7 +4,7 @@
 
 * **data_store.py** - This file is the main python script to be exceuted for the project.
 * **InfoGenerator.py** - This file is to generate random username, passwords and node names.
-* **Node.py_** - This file contains Node class which carry out all the nodes operations. Node class has following operations:
+* **Node.py** - This file contains Node class which carry out all the nodes operations. Node class has following operations:
     * Setting user data to the node.
     * Getting user data from the node.
     * Removing user data from the node.
