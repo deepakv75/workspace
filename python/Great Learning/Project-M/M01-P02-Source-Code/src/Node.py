@@ -220,6 +220,18 @@ class Node:
                 file.write("\n {:>6}".format("}"))
             file.write("\n}\n\n")
             file.close()
+        else:
+            print(f"\nVirtualNodes and Keys trasfered from Node {self._name}:")
+            print("\n{")
+            for vnode, transfer_data in sorted(transfer_dict.items()):
+                print("\n {:>3}:".format(str(vnode))+" {")
+                print(" {:>20}:".format("target_node: ")+transfer_data["target_node"]+",")
+                keys=json.dumps(transfer_data["keys"])
+                print(" {:>12}:".format("keys ")+keys)
+                print(" {:>6}".format("}"))
+            print("}\n")
+    
+
      
 
 
