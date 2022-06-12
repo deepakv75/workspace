@@ -2,6 +2,7 @@ import copy
 import random
 import math
 import os
+import json
 
 from VirtualNodeMap import VirtualNodeMap
 
@@ -156,6 +157,7 @@ class Node:
 
         # Transfer the remapped keys to the new node
         self.transfer_keys(transfer_dict)
+        self.print_vnodes_and_keys_trasfered(transfer_dict,"Adding_Node",True)
 
 
     # Called on the to-be removed node
@@ -197,10 +199,29 @@ class Node:
                 
         # Transfer the remapped keys to the extra nodes
         self.transfer_keys(transfer_dict)
+        self.print_vnodes_and_keys_trasfered(transfer_dict,"Removing_Node",True)
+     
 
         # Finally updates the node mappings in all remaining nodes to remove the deleted node
         for node in self._node_dict.values():
             node.populate_nodes(new_node_dict)
+
+
+    def print_vnodes_and_keys_trasfered(self,transfer_dict,eventname,file=False):
+        if(file):
+            file = open("VirtualNodeMap_After_"+eventname+"_keys.tmp", "a")
+            file.write(f"\nVirtualNodes and Keys trasfered from Node {self._name}:")
+            file.write("\n{")
+            for vnode, transfer_data in sorted(transfer_dict.items()):
+                file.write("\n {:>3}:".format(str(vnode))+" {\n")
+                file.write(" {:>20}:".format("target_node: ")+transfer_data["target_node"]+",\n")
+                keys=json.dumps(transfer_data["keys"])
+                file.write(" {:>12}:".format("keys ")+keys)
+                file.write("\n {:>6}".format("}"))
+            file.write("\n}\n\n")
+            file.close()
+     
+
 
     # This will write the whole vnode map in the files or print it on the screen
     # Requires eventname and file=True in case of writing to the file and file=False
@@ -208,7 +229,7 @@ class Node:
     def print_vnode_map(self,eventname,file=False):
         vnode_map=copy.deepcopy(self._vnode_map)
         if(file):
-            file = open("VirtualNodeMap_After_"+eventname+".txt", "w")
+            file = open("VirtualNodeMap_After_"+eventname+".tmp", "a")
             print(f"\nWriting VirtualNodeMapping After '{eventname}' To File.... \n",os.path.abspath(file.name),"\n\n")
             file.write(f"[-----VirtualNodeMap_After_{eventname}-----]\n")
             file.write("{\n")
@@ -222,6 +243,24 @@ class Node:
             file.write("}\n")
             #file.write(json.dumps(vnode_map.get_vnode_count().items(), indent = 3))
             file.close()
+            data1 = data2 = ""
+            file1="VirtualNodeMap_After_"+eventname+"_keys.tmp"
+            if os.path.exists(file1):
+                with open(file1) as fp:
+                    data1 = fp.read()
+                os.remove(file1)
+            file2="VirtualNodeMap_After_"+eventname+".tmp"
+            if os.path.exists(file2):
+                with open(file2) as fp:
+                    data2 = fp.read()
+                os.remove(file2)
+            data2 += "\n"
+            data2 += data1
+
+            file3="VirtualNodeMap_After_"+eventname+".txt"
+            with open (file3, 'w') as fp:
+                fp.write(data2)
+
         else:
             print(f"Printing VirtualNodeMapping After '{eventname}'.....")
             print(f"[-----VirtualNodeMap_After_{eventname}'-----]")

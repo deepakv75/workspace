@@ -36,10 +36,21 @@
         * Total Keys stored in each node
         * Random Pickup of various keys on any node
     * Generated user data
-    * Fetched user data gernerated before
+    * Fetched user data
     #### VirtualNodeMap dict saved in a 3 seperate files after each execution of all the above scenerios 
-    * ***VirtualNodeMap_After_Intialize.txt*** - Contains VirtualNodeMap after intialize and also the total vnodes assigned to each nodes after the operation.
-    * ***VirtualNodeMap_After_Adding_Node.txt*** - Contains VirtualNodeMap after adding the node and also the total vnodes assigned to each nodes after the operation.
-    * ***VirtualNodeMap_After_Removing_Node.txt*** - Contains VirtualNodeMAo after removing the node and also the total vnodes assigned to each nodes after the operation.
+    * ***VirtualNodeMap_After_Intialize.txt*** - Contains following information
+        * VirtualNodeMap after intialize 
+        * Total vnodes assigned to each nodes after intialize
+        * Vnode and Keys transfered from each node to new node
+    * ***VirtualNodeMap_After_Adding_Node.txt*** - Contains following information
+        * VirtualNodeMap after adding node 
+        * Total vnodes assigned to each nodes after adding node
+        * Vnodes and Keys transfered from each node to new node
+    * ***VirtualNodeMap_After_Removing_Node.txt*** - Contains following information
+        * VirtualNodeMap after removing node 
+        * Total vnodes assigned to each nodes after removing node
+        * Vnode and Keys transfered from deleted node to old nodes
+
+    
 
     
