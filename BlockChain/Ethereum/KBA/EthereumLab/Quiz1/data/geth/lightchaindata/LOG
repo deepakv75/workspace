@@ -1,0 +1,8 @@
+=============== Jun 16, 2022 (IST) ===============
+09:05:22.027221 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+09:05:22.081743 db@open opening
+09:05:22.083285 version@stat F·[] S·0B[] Sc·[]
+09:05:22.102306 db@janitor F·2 G·0
+09:05:22.102377 db@open done T·20.589792ms
+09:05:22.340203 db@close closing
+09:05:22.340435 db@close done T·223.375µs

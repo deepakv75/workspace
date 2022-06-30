@@ -5,9 +5,9 @@ from InfoGenerator import InfoGenerator
 from User import UserInfo, UserData
 from Node import Node
 
-TOTAL_VIRTUAL_NODES = 200
+TOTAL_VIRTUAL_NODES = 20
 DEFAULT_NUM_NODES = 4
-INITIAL_NUM_KEYS = 10000
+INITIAL_NUM_KEYS = 50
 RANDOM_STRING_LENGTH = 8
 PASSWORD_LENGTH = 32
 
@@ -30,7 +30,7 @@ first_node.initialize_vnode_map(node_names)
 vnode_map = first_node.clone_vnode_map()
 
 # Write the Vnodemapping to the file After Intialize
-first_node.print_vnode_map("Intialize",file=True)
+first_node.print_vnode_map("Intialize",file=False)
 
 
 # Creates other nodes, intializing them with the same vnode mapping
@@ -89,7 +89,7 @@ for node_name, node in node_dict.items():
     node.add_new_node(new_node_name, new_node)
 
 # Write the Vnodemapping to the file After Adding Node
-new_node.print_vnode_map("Adding_Node",file=True)
+new_node.print_vnode_map("Adding_Node",file=False)
 
 # List node names and key counts
 for node in node_dict.values():
@@ -120,7 +120,7 @@ any_node = next(node_iter)
 any_other_node = next(node_iter)
 
 # Write the Vnodemapping to the file After Removing Node
-any_node.print_vnode_map("Removing_Node",file=True)
+any_node.print_vnode_map("Removing_Node",file=False)
 
 # List node names and key counts
 for node in node_dict.values():

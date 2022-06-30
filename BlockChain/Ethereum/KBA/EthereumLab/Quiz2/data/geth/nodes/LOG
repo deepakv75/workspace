@@ -1,0 +1,26 @@
+=============== Jun 16, 2022 (IST) ===============
+13:30:33.645405 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+13:30:33.716902 db@open opening
+13:30:33.718588 version@stat F·[] S·0B[] Sc·[]
+13:30:33.756061 db@janitor F·2 G·0
+13:30:33.756092 db@open done T·39.164ms
+=============== Jun 16, 2022 (IST) ===============
+15:55:24.402898 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+15:55:24.403195 version@stat F·[] S·0B[] Sc·[]
+15:55:24.403206 db@open opening
+15:55:24.403238 journal@recovery F·1
+15:55:24.404107 journal@recovery recovering @1
+15:55:24.434546 memdb@flush created L0@2 N·2 S·181B "loc..seq,v2":"version,v1"
+15:55:24.435113 version@stat F·[1] S·181B[181B] Sc·[0.25]
+15:55:24.510905 db@janitor F·3 G·0
+15:55:24.510932 db@open done T·107.718417ms
+=============== Jun 16, 2022 (IST) ===============
+16:16:36.589931 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+16:16:36.590065 version@stat F·[1] S·181B[181B] Sc·[0.25]
+16:16:36.590078 db@open opening
+16:16:36.590117 journal@recovery F·1
+16:16:36.590474 journal@recovery recovering @3
+16:16:36.596831 memdb@flush created L0@5 N·1 S·162B "loc..seq,v4":"loc..seq,v4"
+16:16:36.597422 version@stat F·[2] S·343B[343B] Sc·[0.50]
+16:16:36.687010 db@janitor F·4 G·0
+16:16:36.687078 db@open done T·96.991542ms

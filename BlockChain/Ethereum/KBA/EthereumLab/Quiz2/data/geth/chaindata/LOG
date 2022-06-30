@@ -1,0 +1,38 @@
+=============== Jun 16, 2022 (IST) ===============
+13:30:09.381205 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+13:30:09.438551 db@open opening
+13:30:09.441368 version@stat F·[] S·0B[] Sc·[]
+13:30:09.458759 db@janitor F·2 G·0
+13:30:09.459100 db@open done T·20.516917ms
+13:30:09.680042 db@close closing
+13:30:09.680203 db@close done T·160.125µs
+=============== Jun 16, 2022 (IST) ===============
+13:30:33.503752 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+13:30:33.504599 version@stat F·[] S·0B[] Sc·[]
+13:30:33.504612 db@open opening
+13:30:33.504942 journal@recovery F·1
+13:30:33.509080 journal@recovery recovering @1
+13:30:33.530036 memdb@flush created L0@2 N·631 S·52KiB "\x02d\xfc..\x19Ba,v435":"\xfe\x88\xcf..H\xef\xcc,v367"
+13:30:33.530854 version@stat F·[1] S·52KiB[52KiB] Sc·[0.25]
+13:30:33.605262 db@janitor F·3 G·0
+13:30:33.605581 db@open done T·100.966583ms
+=============== Jun 16, 2022 (IST) ===============
+15:55:24.180051 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+15:55:24.180814 version@stat F·[1] S·52KiB[52KiB] Sc·[0.25]
+15:55:24.180828 db@open opening
+15:55:24.180861 journal@recovery F·1
+15:55:24.183274 journal@recovery recovering @3
+15:55:24.221470 memdb@flush created L0@5 N·25678 S·1MiB "Dat..ion,v634":"unc..own,v900"
+15:55:24.222411 version@stat F·[2] S·1MiB[1MiB] Sc·[0.50]
+15:55:24.303376 db@janitor F·4 G·0
+15:55:24.303657 db@open done T·122.820458ms
+=============== Jun 16, 2022 (IST) ===============
+16:16:36.414100 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+16:16:36.414508 version@stat F·[2] S·1MiB[1MiB] Sc·[0.50]
+16:16:36.414536 db@open opening
+16:16:36.414595 journal@recovery F·1
+16:16:36.415734 journal@recovery recovering @6
+16:16:36.434728 memdb@flush created L0@8 N·8 S·486B "Las..ock,v26313":"unc..own,v26315"
+16:16:36.435657 version@stat F·[3] S·1MiB[1MiB] Sc·[0.75]
+16:16:36.512949 db@janitor F·5 G·0
+16:16:36.513168 db@open done T·98.621917ms
