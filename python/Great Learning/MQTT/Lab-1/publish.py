@@ -54,6 +54,8 @@ are defined
 '''
 client.loop_start()
 
+client.publish("test", json.dumps("Coming here testing..."))
+
 clock=0
 while True:
     try:
