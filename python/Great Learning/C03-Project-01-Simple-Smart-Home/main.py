@@ -141,48 +141,8 @@ print(f"\nCommand ID {command} is executed.")
 time.sleep(WAIT_TIME)
 
 # Getting status by room type
-print("\n******************* GETTING THE STATUS BY DEVICE_TYPE *******************")
-print("\nStatus based on room: Kitchen")
-command+=1
-print(f"\nCommand ID {command} request is intiated.")
-device_status=edge_server_1.get_status("Kitchen")
-if(device_status):
-    for status in device_status:
-        print(f"\nHere is the current device-status for {status['device_id']}: {status}")
-print(f"\nCommand ID {command} is executed.")
-time.sleep(WAIT_TIME)
-
-print("\nStatus based on room: Garage")
-command+=1
-print(f"\nCommand ID {command} request is intiated.")
-device_status=edge_server_1.get_status("Garage")
-if(device_status):
-    for status in device_status:
-        print(f"\nHere is the current device-status for {status['device_id']}: {status}")
-print(f"\nCommand ID {command} is executed.")
-time.sleep(WAIT_TIME)
-
-print("\nStatus based on room: BR1")
-command+=1
-print(f"\nCommand ID {command} request is intiated.")
-device_status=edge_server_1.get_status("BR1")
-if(device_status):
-    for status in device_status:
-        print(f"\nHere is the current device-status for {status['device_id']}: {status}")
-print(f"\nCommand ID {command} is executed.")
-time.sleep(WAIT_TIME)
-
-print("\nStatus based on room: BR2")
-command+=1
-print(f"\nCommand ID {command} request is intiated.")
-device_status=edge_server_1.get_status("BR2")
-if(device_status):
-    for status in device_status:
-        print(f"\nHere is the current device-status for {status['device_id']}: {status}")
-print(f"\nCommand ID {command} is executed.")
-time.sleep(WAIT_TIME)
-
-print("\nStatus based on room: Living")
+print("\n******************* GETTING THE STATUS BY ROOM_TYPE *******************")
+print("\nStatus based on room:")
 command+=1
 print(f"\nCommand ID {command} request is intiated.")
 device_status=edge_server_1.get_status("Living")
@@ -194,11 +154,154 @@ time.sleep(WAIT_TIME)
 
 
 # Getting status by entire home
-print("\n******************* GETTING THE STATUS BY DEVICE_TYPE *******************")
+print("\n******************* GETTING THE STATUS BY ENTIRE_HOME *******************")
 print("\nStatus based on entire home:")
 command+=1
 print(f"\nCommand ID {command} request is intiated.")
-device_status=edge_server_1.get_status("all")
+device_status=edge_server_1.get_status("All")
+if(device_status):
+    for status in device_status:
+        print(f"\nHere is the current device-status for {status['device_id']}: {status}")
+print(f"\nCommand ID {command} is executed.")
+time.sleep(WAIT_TIME)
+
+# Setting up status and controlling by device id
+print("\n******************* SETTING UP THE STATUS AND CONTROLLING THE DEVICE_ID *******************")
+print("\nControlling the devices based on ID:")
+command+=1
+print(f"\nCommand ID {command} request is intiated.")
+device_status=edge_server_1.set("light_1",{"switch":"ON"})
+if(device_status):
+    for status in device_status:
+        print(f"\nHere is the current device-status for {status['device_id']}: {status}")
+print(f"\nCommand ID {command} is executed.")
+time.sleep(WAIT_TIME)
+
+command+=1
+print(f"\nCommand ID {command} request is intiated.")
+device_status=edge_server_1.set("ac_1",{"switch":"ON"})
+if(device_status):
+    for status in device_status:
+        print(f"\nHere is the current device-status for {status['device_id']}: {status}")
+print(f"\nCommand ID {command} is executed.")
+time.sleep(WAIT_TIME)
+
+command+=1
+print(f"\nCommand ID {command} request is intiated.")
+device_status=edge_server_1.set("light_1",{"intensity":"MEDIUM"})
+if(device_status):
+    for status in device_status:
+        print(f"\nHere is the current device-status for {status['device_id']}: {status}")
+print(f"\nCommand ID {command} is executed.")
+time.sleep(WAIT_TIME)
+
+command+=1
+print(f"\nCommand ID {command} request is intiated.")
+device_status=edge_server_1.set("ac_1",{"temperature":"29"})
+if(device_status):
+    for status in device_status:
+        print(f"\nHere is the current device-status for {status['device_id']}: {status}")
+print(f"\nCommand ID {command} is executed.")
+time.sleep(WAIT_TIME)
+
+command+=1
+print(f"\nCommand ID {command} request is intiated.")
+device_status=edge_server_1.set("light_2",{"switch":"ON", "intensity":"HIGH"})
+if(device_status):
+    for status in device_status:
+        print(f"\nHere is the current device-status for {status['device_id']}: {status}")
+print(f"\nCommand ID {command} is executed.")
+time.sleep(WAIT_TIME)
+
+# Setting up status and controlling by device type
+print("\n******************* SETTING UP THE STATUS AND CONTROLLING BY THE DEVICE_TYPE *******************")
+print("\nControlling the devices based on TYPE:")
+command+=1
+print(f"\nCommand ID {command} request is intiated.")
+device_status=edge_server_1.set("AC",{"switch":"ON", "temperature":"21"})
+if(device_status):
+    for status in device_status:
+        print(f"\nHere is the current device-status for {status['device_id']}: {status}")
+print(f"\nCommand ID {command} is executed.")
+time.sleep(WAIT_TIME)
+
+command+=1
+print(f"\nCommand ID {command} request is intiated.")
+device_status=edge_server_1.set("LIGHT",{"switch":"ON", "intensity":"MEDIUM"})
+if(device_status):
+    for status in device_status:
+        print(f"\nHere is the current device-status for {status['device_id']}: {status}")
+print(f"\nCommand ID {command} is executed.")
+time.sleep(WAIT_TIME)
+
+# Setting up status and controlling by room 
+print("\n******************* SETTING UP THE STATUS AND CONTROLLING BY ROOM *******************")
+print("\nControlling the devices based on room:")
+command+=1
+print(f"\nCommand ID {command} request is intiated.")
+device_status=edge_server_1.set("Living",{"switch":"ON", "temperature":"30", "intensity":"MEDIUM"})
+if(device_status):
+    for status in device_status:
+        print(f"\nHere is the current device-status for {status['device_id']}: {status}")
+print(f"\nCommand ID {command} is executed.")
+time.sleep(WAIT_TIME)
+
+command+=1
+print(f"\nCommand ID {command} request is intiated.")
+device_status=edge_server_1.set("All",{"switch":"ON", "temperature":"28", "intensity":"MEDIUM"})
+if(device_status):
+    for status in device_status:
+        print(f"\nHere is the current device-status for {status['device_id']}: {status}")
+print(f"\nCommand ID {command} is executed.")
+time.sleep(WAIT_TIME)
+
+command+=1
+print(f"\nCommand ID {command} request is intiated.")
+device_status=edge_server_1.set("Living",{"switch":"ON", "temperature":"28", "intensity":"HIGH"})
+if(device_status):
+    for status in device_status:
+        print(f"\nHere is the current device-status for {status['device_id']}: {status}")
+print(f"\nCommand ID {command} is executed.")
+time.sleep(WAIT_TIME)
+
+# Setting up status and controlling for invalid request 
+print("\n******************* SETTING UP THE STATUS AND CONTROLLING FOR INVALID REQUESTS *******************")
+print("\nControlling the devices based on room:")
+command+=1
+print(f"\nCommand ID {command} request is intiated.")
+device_status=edge_server_1.set("All",{"switch":"ON", "temperature":"16", "intensity":"MEDIUM"})
+if(device_status):
+    for status in device_status:
+        print(f"\nHere is the current device-status for {status['device_id']}: {status}")
+print(f"\nCommand ID {command} is executed.")
+time.sleep(WAIT_TIME)
+
+print("\nControlling the devices based on ID:")
+command+=1
+print(f"\nCommand ID {command} request is intiated.")
+device_status=edge_server_1.set("ac_1",{"switch":"ON", "temperature":"36"})
+if(device_status):
+    for status in device_status:
+        print(f"\nHere is the current device-status for {status['device_id']}: {status}")
+print(f"\nCommand ID {command} is executed.")
+time.sleep(WAIT_TIME)
+
+print("\nControlling the devices based on ID:")
+command+=1
+print(f"\nCommand ID {command} request is intiated.")
+device_status=edge_server_1.set("light_4",{"switch":"ON", "intensity":"VERYHIGH"})
+if(device_status):
+    for status in device_status:
+        print(f"\nHere is the current device-status for {status['device_id']}: {status}")
+print(f"\nCommand ID {command} is executed.")
+time.sleep(WAIT_TIME)
+
+# Getting status by entire home
+print("\n******************* CURRENT STATUS BEFORE CLOSING THE PROGRAM *******************")
+print("\nStatus based on room:")
+command+=1
+print(f"\nCommand ID {command} request is intiated.")
+device_status=edge_server_1.get_status("All")
 if(device_status):
     for status in device_status:
         print(f"\nHere is the current device-status for {status['device_id']}: {status}")
@@ -207,5 +310,4 @@ time.sleep(WAIT_TIME)
 
 
 print("\nSmart Home Simulation stopped.")
-#edge_server_1.terminate()
-c
+edge_server_1.terminate()

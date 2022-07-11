@@ -46,7 +46,7 @@ class AC_Device():
         self.client.unsubscribe(self._REGISTRATION_RESPONSE_TOPIC+"/"+device_id)
 
         
-        self._ALLDEVICE_TOPIC = self._SMARTHOME_MAIN_TOPIC + "/all" 
+        self._ALLDEVICE_TOPIC = self._SMARTHOME_MAIN_TOPIC + "/All" 
         self._ROOMTYPE_TOPIC = self._SMARTHOME_MAIN_TOPIC + "/" + room_type
         self._DEVICETYPE_TOPIC = self._SMARTHOME_MAIN_TOPIC + "/" + device_type
         self._DEVICE_TOPIC = self._SMARTHOME_MAIN_TOPIC + "/" + device_id
@@ -71,11 +71,14 @@ class AC_Device():
         payload=json.loads(msg.payload)
         if(topic == self._REGISTRATION_RESPONSE_TOPIC and payload["registration"] == "success"):
             self._device_registration_flag=True
-        elif('request' in payload.keys() and payload['request']=="status"):
-            self.publish_device_status()
+        elif('request' in payload.keys()): 
+            if(payload['request']=="status"):
+                self._publish_device_status()
+            elif(payload['request']=="operations"):
+                self._perform_operation(payload['operations'])
         
     # Publishing the current device status
-    def publish_device_status(self):
+    def _publish_device_status(self):
         message = {}
         message["response"]="status"
         message['status']={}
@@ -84,6 +87,26 @@ class AC_Device():
         message['status']["temperature"]=self._get_temperature()
         self.client.publish(self._SMARTHOME_MAIN_TOPIC, json.dumps(message))
 
+    # Perform operation on  the current device
+    def _perform_operation(self, operations):
+        action_performed=False
+        for action in operations:
+            if ("switch" in action):
+                action_performed=self._set_switch_status(operations[action])
+            elif ("temperature" in action):
+                action_performed=self._set_temperature(operations[action])
+            else:
+                continue
+
+        if (action_performed):
+            message = {}
+            message["response"]="status"
+            message['status']={}
+            message['status']["device_id"]=self._device_id
+            message['status']["switch_state"]=self._get_switch_status()
+            message['status']["temperature"]=self._get_temperature()
+            self.client.publish(self._SMARTHOME_MAIN_TOPIC, json.dumps(message))
+
     # Getting the current switch status of devices 
     def _get_switch_status(self):
         return self._switch_status
@@ -91,6 +114,7 @@ class AC_Device():
     # Setting the the switch of devices
     def _set_switch_status(self, switch_state):
         self._switch_status = switch_state
+        return True
 
     # Getting the temperature for the devices
     def _get_temperature(self):
@@ -98,5 +122,10 @@ class AC_Device():
 
     # Setting up the temperature of the devices
     def _set_temperature(self, temperature):
-        self._temperature = temperature
-    
+        temperature=int(temperature)
+        if (temperature >= self._MIN_TEMP and temperature <= self._MAX_TEMP):
+            self._temperature = temperature
+        else:
+            print("\nTemperature Change FAILED. Invalid temperature value received")
+        return True
+        

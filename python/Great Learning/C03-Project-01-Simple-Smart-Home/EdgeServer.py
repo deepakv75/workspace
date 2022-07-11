@@ -59,7 +59,7 @@ class Edge_Server:
         return self._registered_list
 
     # Getting the status for the connected devices
-    def get_status(self,device):
+    def get_status(self, device):
         topic=self._SMARTHOME_MAIN_TOPIC+"/"+device
 
         message = {}
@@ -73,5 +73,14 @@ class Edge_Server:
 
     # Controlling and performing the operations on the devices
     # based on the request received
-    def set(self):
-        pass
+    def set(self, device, operations={}):
+        topic=self._SMARTHOME_MAIN_TOPIC+"/"+device
+
+        message = {}
+        message["request"]="operations"
+        message["operations"]=operations
+        self.client.publish(topic, json.dumps(message))
+        time.sleep(WAIT_TIME)
+        devices_status = self._status_payload
+        self._status_payload = []
+        return devices_status

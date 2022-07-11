@@ -43,7 +43,7 @@ class Light_Device():
         print(f"LIGHT-DEVICE Registered! - Registration status is available for {device_id} : {self._device_registration_flag}")
         self.client.unsubscribe(self._REGISTRATION_RESPONSE_TOPIC+"/"+device_id)
         
-        self._ALLDEVICE_TOPIC = self._SMARTHOME_MAIN_TOPIC + "/all" 
+        self._ALLDEVICE_TOPIC = self._SMARTHOME_MAIN_TOPIC + "/All" 
         self._ROOMTYPE_TOPIC = self._SMARTHOME_MAIN_TOPIC + "/" + room_type
         self._DEVICETYPE_TOPIC = self._SMARTHOME_MAIN_TOPIC + "/" + device_type
         self._DEVICE_TOPIC = self._SMARTHOME_MAIN_TOPIC + "/" + device_id
@@ -70,11 +70,14 @@ class Light_Device():
         payload=json.loads(msg.payload)
         if(topic == self._REGISTRATION_RESPONSE_TOPIC and payload["registration"] == "success"):
             self._device_registration_flag=True
-        elif('request' in payload.keys() and payload['request']=="status"):
-            self.publish_device_status()
+        elif('request' in payload.keys()): 
+            if(payload['request']=="status"):
+                self._publish_device_status()
+            elif(payload['request']=="operations"):
+                self._perform_operation(payload['operations'])
         
     # Publishing the current device status
-    def publish_device_status(self):
+    def _publish_device_status(self):
         message = {}
         message["response"]="status"
         message['status']={}
@@ -83,6 +86,27 @@ class Light_Device():
         message['status']["intensity"]=self._get_light_intensity()
         self.client.publish(self._SMARTHOME_MAIN_TOPIC, json.dumps(message))
 
+    # Perform operation on  the current device
+    def _perform_operation(self, operations):
+        action_performed=False
+        for action in operations:
+            if ("switch" in action):
+                action_performed=self._set_switch_status(operations[action])
+            elif ("intensity" in action):
+                action_performed=self._set_light_intensity(operations[action])
+            else:
+                continue
+
+        if (action_performed):
+            message = {}
+            message["response"]="status"
+            message['status']={}
+            message['status']["device_id"]=self._device_id
+            message['status']["switch_state"]=self._get_switch_status()
+            message['status']["intensity"]=self._get_light_intensity()
+            self.client.publish(self._SMARTHOME_MAIN_TOPIC, json.dumps(message))
+        
+
     # Getting the current switch status of devices 
     def _get_switch_status(self):
         return self._switch_status
@@ -90,6 +114,7 @@ class Light_Device():
     # Setting the the switch of devices
     def _set_switch_status(self, switch_state):
         self._switch_status = switch_state
+        return True
 
     # Getting the light intensity for the devices
     def _get_light_intensity(self):
@@ -97,4 +122,9 @@ class Light_Device():
 
     # Setting the light intensity for devices
     def _set_light_intensity(self, light_intensity):
-        self._light_intensity = light_intensity    
+        if(light_intensity in self._INTENSITY):
+            self._light_intensity = light_intensity
+        else:
+            print("\nIntensity Change FAILED. Invalid Light Intensity level received")
+        return True   
+    
