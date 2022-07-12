@@ -14,7 +14,7 @@ class AC_Device():
     # main topic to subscribe for receiving all the responses from devices
     _SMARTHOME_MAIN_TOPIC = "smarthome/devices"
 
-    # Implention 1.a
+    # Implement 1.a
     # registration request topic to subscribe for receiving registration request from devices
     _SMARTHOME_DEVICE_REGISTRATION_REQUEST = _SMARTHOME_MAIN_TOPIC + "/registration/request"
     # registration response topic to  publish for sending registration response to devices
@@ -97,7 +97,9 @@ class AC_Device():
             self._send_status()
 
     # Implement 2.a, 3.b
-    # handling error            
+    # handling error, if the operation value like intensity is not in the predfined range
+    # then it will send a error message to EdgeServer. It publish the error message to
+    # EdgeServer.            
     def _handle_error(self, error_message):
         topic = self._SMARTHOME_MAIN_TOPIC
         message={}
@@ -159,6 +161,9 @@ class AC_Device():
         return self._temperature        
 
     # Setting up the temperature of the devices
+    # checking the given value of temperature is in the range of  predefined value's or not
+    # if not then it will not change anything and it will send error back to EdgeServer 
+    # by handle_error method
     def _set_temperature(self, temperature):
         temperature=int(temperature)
         if(temperature >= self._MIN_TEMP and temperature <= self._MAX_TEMP):

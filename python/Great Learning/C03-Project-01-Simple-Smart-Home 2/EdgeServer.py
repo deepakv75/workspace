@@ -13,7 +13,7 @@ class Edge_Server:
     # main topic to subscribe for receiving all the responses from devices
     _SMARTHOME_MAIN_TOPIC = "smarthome/devices"
 
-    # Implention 1.a
+    # Implement 1.a
     # registration request topic to subscribe for receiving registration request from devices
     _SMARTHOME_DEVICE_REGISTRATION_REQUEST = _SMARTHOME_MAIN_TOPIC + "/registration/request"
     # registration response topic to  publish for sending registration response to devices
@@ -59,9 +59,9 @@ class Edge_Server:
         if (topic == self._SMARTHOME_DEVICE_REGISTRATION_REQUEST):
             self._handle_registration_request(payload)
         else:
-            self._handle_status_response(payload)
+            self._handle_device_response(payload)
 
-    # Implention 1.a 
+    # Implement 1.a 
     # Method to register the respective devices on this server
     def _handle_registration_request(self, device):
         print(f"\nRegistration request is acknowledged for device {device['device_id']} in {device['room_type']}")
@@ -74,10 +74,10 @@ class Edge_Server:
         topic = self._SMARTHOME_DEVICE_REGISTRATION_RESPONSE + "/" + device['device_id']
         self.client.publish(topic, json.dumps(message))
 
-    # Implention 2.a 
+    # Implement 2.a, 2.b, 3.a, 3.b 
     # Method to handle the response from various devices and storing in the _status_reponse list
     # reponse can be a 'status' or 'error' both would be stored
-    def _handle_status_response(self, device):
+    def _handle_device_response(self, device):
         if ('status' in device):
             response= f"Here is the current device-status for {device['status']['device_id']}: {device['status']}"
         elif ('error' in device):

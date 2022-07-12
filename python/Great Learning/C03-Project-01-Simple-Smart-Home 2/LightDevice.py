@@ -13,7 +13,7 @@ class Light_Device():
     # main topic to publish for sending all the response to the EdgeServer
     _SMARTHOME_MAIN_TOPIC = "smarthome/devices"
     
-    # Implention 1.a
+    # Implement 1.a
     # registration request topic to publish for sending registration request to the EdgeServer
     _SMARTHOME_DEVICE_REGISTRATION_REQUEST = _SMARTHOME_MAIN_TOPIC + "/registration/request"
     # registrtion reponse topic to subscribe for receiving registration reponse from the EdgeServer
@@ -96,7 +96,9 @@ class Light_Device():
             self._send_status()
 
     # Implement 2.a, 3.a
-    # handling error            
+    # handling error, if the operation value like intensity is not in the predfined range
+    # then it will send a error message to EdgeServer. It publish the error message to
+    # EdgeServer.          
     def _handle_error(self, error_message):
         topic = self._SMARTHOME_MAIN_TOPIC
         message={}
@@ -161,6 +163,9 @@ class Light_Device():
         return self._light_intensity
 
     # Setting the light intensity for devices
+    # checking the given value of intensity is in predefined value's or not
+    # if not then it will not change anything and it will send error back to
+    # EdgeServer by handle_error method
     def _set_light_intensity(self, light_intensity):
         if(light_intensity in self._INTENSITY):
             self._light_intensity = light_intensity
