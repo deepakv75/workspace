@@ -24,18 +24,22 @@ class Edge_Server:
     # Device status topic to be subscribed
     _DEVICE_STATUS_TOPIC = "smarthome/device/status"
 
+    # Implementing 3.b (topic creation)
+    # Device operation error topic to be subscribed to receive error messages from device
+    _DEVICE_ERROR_TOPIC = "smarthome/device/error"
+
     # Implementing 2.a, 2.b, 3.a, 3.b (topic creation)
     # Device Request topic to be published
     # This topic will dyanmically created by append various operation request type (device_id, room,
     # device type, all) and device_id
     _DEVICE_REQUEST_TOPIC = "smarthome/device"
 
-
     def __init__(self, instance_name):
         
         self._instance_id = instance_name
         self.client = mqtt.Client(self._instance_id)
         self.client.on_connect = self._on_connect
+        self.client.on_disconnect = self._on_disconnect
         self.client.on_message = self._on_message
         self.client.connect(HOST, PORT, keepalive=60)
         self.client.loop_start()
@@ -51,11 +55,23 @@ class Edge_Server:
     # Connect method to subscribe to various topics.     
     def _on_connect(self, client, userdata, flags, result_code):
         if (result_code == 0):
+
+            # Implementing 1.a, 2.a, 2.b, 3.a, 3.b 
+            # Subscribing to topics where EdgeServer can receive message from devices
             self.client.subscribe(self._REGISTER_DEVICE_TOPIC)
             self.client.subscribe(self._REGISTER_DEVICE_ACK_TOPIC)
+            self.client.subscribe(self._DEVICE_STATUS_TOPIC)
+            self.client.subscribe(self._DEVICE_ERROR_TOPIC)
+
         else:
             print("EdgeServer not available on {0}, {1}".format(HOST, PORT))
 
+    # Disconnect method to unsubscribe to various topics.
+    def _on_disconnect(self, client, userdata, result_code):
+        self.client.unsubscribe(self._REGISTER_DEVICE_TOPIC)
+        self.client.unsubscribe(self._REGISTER_DEVICE_ACK_TOPIC)
+        self.client.unsubscribe(self._DEVICE_STATUS_TOPIC)
+        self.client.unsubscribe(self._DEVICE_ERROR_TOPIC)
         
     # method to process the recieved messages and publish them on relevant topics 
     # this method can also be used to take the action based on received commands
@@ -68,12 +84,25 @@ class Edge_Server:
             # Receiving the device details for registration. It will receive on REGISTER_DEVICE
             # Topic subscribe by EdgeServer
             self._handle_registration(message)
+            
+        elif (topic == self._REGISTER_DEVICE_ACK_TOPIC):
         
             # Implementing 1.a (Step 7)
             # Receiving the the acknowledgement from the Device on REGISTER_DEVICE_ACK Topic
             # confirming the registraion 
-        elif (topic == self._REGISTER_DEVICE_ACK_TOPIC):
             self._handle_registration_ack(message)
+        
+        elif (topic == self._DEVICE_STATUS_TOPIC):
+
+            # Implementing 2.a, 2.b, 3.a, 3.b
+            # Devices would publish the current device status response on DEVICE_STATUS Topic
+            self._handle_device_status_response(message)
+
+        elif (topic == self._DEVICE_ERROR_TOPIC):
+
+            # Implementing 3.b
+            # Devices would publish the error message on DEVICE_ERROR Topic
+            self._handle_device_error(message)
 
     # Implenting 1.a (Step 3 cont.)
     # Method will handle the device registration message. It will register the device and 
@@ -96,7 +125,7 @@ class Edge_Server:
         # device id in the topic
         registration_response = {}
         registration_response['registration'] = True
-        self.client.publish(self._REGISTER_DEVICE_RESPONSE_TOPIC + "/" + device['device_id'], json.dumps(registration_response))
+        self.client.publish(self._REGISTER_DEVICE_RESPONSE_TOPIC + "/" + device['device_id'], json.dumps(registration_response), qos=2)
 
     # Implementing 1.a (Step 7 cont. #Finished#)
     # Method will handle the device registration acknoledgement from device. It will receive the
@@ -105,17 +134,76 @@ class Edge_Server:
         if (response_ack['ack'] == True):
             print(f"{response_ack['message']} - Registration status is available for '{response_ack['device_id']}' : True")
 
+    # Implementing 2.a, 2.b, 3.a, 3.b
+    # Method will handle device status response from devices and print the status
+    def _handle_device_status_response(self, device_status):
+        
+        # Printin the device status on the screen
+        print(f"\nHere is the current device-status for {device_status['device_id']}: {device_status}")
+
+    # Implementing 3.b
+    # Method will handle device error response from devices and print the error
+    def _handle_device_error(self, device_error):
+        if (device_error['type'] == 'error'):
+            # Printin the device error on the screen
+            print(device_error['error_message'])
+
+
     # Returning the current registered list
     def get_registered_device_list(self):
         return self._registered_list
 
-    # Getting the status for the connected devices
-    def get_status(self):
-        pass
+    # Imlmenting 2.a 
+    # Getting the status for the connected devices. Following are topics Edgeserver can publish
+    # a request for the status of single device ('ligh_1'), all device in a particular roo ('Living'), 
+    # all devices of particular device type ('light') or 'all'
+    # ex - get_status(cmd, 'light_1') - to get status of particular device by device id 'light_1'
+    # ex - get_status(cmd, 'Living') - to get status of all devices in 'Living' room
+    # ex - get_status(cmd, 'light') - to get status of all devices in 'light' device type
+    # ex - get_status(cmd, 'all') - to get status of all the devices in entire smart home
+    def get_status(self, cmd, device):
+        status_request={}
+        status_request['type'] = 'get'
+        # Creating dynamic topics based on input and publish a get status request to the devices
+        if (device == 'all'):
+            # Creating the dynamic topic for all the devices in the registered_list
+            for device_id in self._registered_list:
+                topic = self._DEVICE_REQUEST_TOPIC + "/" + device_id
+                self.client.publish(topic, json.dumps(status_request), qos=2)
+        elif (device in self._registered_list or device in self._registered_room or device in self._registered_device_type):
+            # Checking the device_id, room_type and device_type already registered with 
+            # EdgeServer. If not registered that it will not send any request to the device
+            topic = self._DEVICE_REQUEST_TOPIC + "/" + device
+            self.client.publish(topic, json.dumps(status_request), qos=2)
+        else:
+            print(f"\nOperation Failed! '{device}' - Device, Room or Device type not register with the EdgeServer")
+        return cmd
 
-    # Controlling and performing the operations on the devices
-    # based on the request received
-    def set(self):
-        pass
+    # Imlmenting 2.b, 3.a, 3.b 
+    # Controlling and performing the operations on the connected devices. Following are topics Edgeserver can publish
+    # a request for the opeartion on single device ('ligh_1'), all device in a particular roo ('Living'), 
+    # all devices of particular device type ('light') or 'all'
+    # ex - set(cmd, 'light_1', 'intensity', 'MEDIUM') - to perform operation of particular device by device id 'light_1'
+    # ex - set(cmd, 'Living', 'temperature', 21) - to perform operation  of all devices in 'Living' room
+    # ex - set(cmd, 'light' , 'switch', 'ON') - to perform operation of all devices in 'light' device type
+    # ex - set(cmd, 'all', 'switch', 'OFF') - to perform operation  of all the devices in entire smart home
+    def set(self, cmd, device, operation, operation_value):
+        operation_request={}
+        operation_request['type'] = 'set'
+        operation_request[operation] = operation_value
+        # Creating dynamic topics based on input and publish a get status request to the devices
+        if (device == 'all'):
+            # Creating the dynamic topic for all the devices in the registered_list
+            for device_id in self._registered_list:
+                topic = self._DEVICE_REQUEST_TOPIC + "/" + device_id
+                self.client.publish(topic, json.dumps(operation_request), qos=2)
+        elif (device in self._registered_list or device in self._registered_room or device in self._registered_device_type):
+            # Checking the device_id, room_type and device_type already registered with 
+            # EdgeServer. If not registered that it will not send any request to the device
+            topic = self._DEVICE_REQUEST_TOPIC + "/" + device
+            self.client.publish(topic, json.dumps(operation_request), qos=2)
+        else:
+            print(f"\nOperation Failed! '{device}' - Device, Room or Device type not register with the EdgeServer")
+        return cmd
 
     

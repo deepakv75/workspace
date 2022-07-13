@@ -21,6 +21,10 @@ class Light_Device():
     # Device status topic to be published
     _DEVICE_STATUS_TOPIC = "smarthome/device/status"
 
+    # Implementing 3.b (topic creation)
+    # Device operation error topic to be publised to the EdgeServer
+    _DEVICE_ERROR_TOPIC = "smarthome/device/error"
+
     # Implementing 2.a, 2.b, 3.a, 3.b (topic creation)
     # Device Request topic to be subscribed
     # This topic will dyanmically created by append various operation request type (device_id, room,
@@ -31,6 +35,7 @@ class Light_Device():
     _INTENSITY = ["LOW", "HIGH", "MEDIUM", "OFF"]
 
     def __init__(self, device_id, room):
+        
         # Assigning device level information for each of the devices. 
         self._device_id = device_id
         self._room_type = room
@@ -38,6 +43,19 @@ class Light_Device():
         self._device_type = "LIGHT"
         self._switch_status = "OFF"
         self._device_registration_flag = False
+
+        # Implementing 1.a, 2.a, 2.b, 3.a, 3.b 
+        # Creating dynamic topics for each device to subscribe to
+        # 1. device response based topic for specifi device id 
+        # ex: smarthome/device/smarthome/device/register/response/light_1
+        self._REGISTER_DEVICE_RESPONSE_TOPIC = self._REGISTER_DEVICE_RESPONSE_TOPIC + "/" + self._device_id
+        # 2. device_id based topic, ex: smarthome/device/light_1
+        self._DEVICE_ID_BASED_TOPIC = self._DEVICE_REQUEST_TOPIC + "/" + self._device_id
+        # 3. room type based topic, ex: smarthome/device/Living
+        self._ROOM_BASED_TOPIC = self._DEVICE_REQUEST_TOPIC + "/" + self._room_type
+        # 4. device type based topic, ex: smarthome/device/ac
+        self._DEVICE_TYPE_BASED_TOPIC = self._DEVICE_REQUEST_TOPIC + "/" + self._device_type
+
         self.client = mqtt.Client(self._device_id)  
         self.client.on_connect = self._on_connect  
         self.client.on_message = self._on_message  
@@ -49,7 +67,6 @@ class Light_Device():
         # Calling register device to register on EdgeServer  
         self._register_device(self._device_id, self._room_type, self._device_type)
        
-
     # Implemeting 1.a (Step 2 cont.)
     # Publishing registration details to EdgeServer on REGISTER_DEVICE Topic 
     # subscribed by EdegeServer
@@ -60,15 +77,29 @@ class Light_Device():
         device['room'] = room_type
         device['device_type'] = device_type
         # Publish registration details
-        self.client.publish(self._REGISTER_DEVICE, json.dumps(device))
-        self.client.subscribe(self._REGISTER_DEVICE_RESPONSE + "/" + self._device_id)
-
+        self.client.publish(self._REGISTER_DEVICE_TOPIC, json.dumps(device), qos=2)
+    
     # Connect method to subscribe to various topics. 
     def _on_connect(self, client, userdata, flags, result_code):
         if (result_code == 0):
-            self.client.subscribe()
+
+            # Implementing 2.a, 2.b, 3.a, 3.b
+            # Subscribing to topics where this device can receive message from EdgeServer
+            # These topics dynamically created for each specific device
+            self.client.subscribe(self._REGISTER_DEVICE_RESPONSE_TOPIC)
+            self.client.subscribe(self._DEVICE_ID_BASED_TOPIC)
+            self.client.subscribe(self._ROOM_BASED_TOPIC)
+            self.client.subscribe(self._DEVICE_TYPE_BASED_TOPIC)
+
         else:
             print("EdgeServer not available on {0}, {1}".format(HOST, PORT))
+
+    # Disconnect method to unsubscribe to various topics. 
+    def _on_disconnect(self, client, userdata, result_code):
+        self.client.unsubscribe(self._REGISTER_DEVICE_RESPONSE_TOPIC)
+        self.client.unsubscribe(self._DEVICE_ID_BASED_TOPIC)
+        self.client.unsubscribe(self._ROOM_BASED_TOPIC)
+        self.client.unsubscribe(self._DEVICE_TYPE_BASED_TOPIC)
 
     # method to process the recieved messages and publish them on relevant topics 
     # this method can also be used to take the action based on received commands
@@ -80,11 +111,13 @@ class Light_Device():
         # Receving the response back from EdgeServer to Acknowledge. The response received on
         # REGISTER_DEVICE_RESPONSE topic subscribed specifially by this device by appending
         # device id to the topic
-        if (topic == (self._REGISTER_DEVICE_RESPONSE + "/" + self._device_id)):
-            self._handle_registration_response(message) 
+        if (topic == self._REGISTER_DEVICE_RESPONSE_TOPIC):
+            self._handle_registration_response(message)
+        elif (topic in [self._DEVICE_ID_BASED_TOPIC, self._ROOM_BASED_TOPIC, self._DEVICE_TYPE_BASED_TOPIC]):
+            self._handle_device_request(message)
 
     # Implementing 1.a (Step 5 cont.)
-    # Registration response from the EdgeServer handle in the method. 
+    # Method to handle the Registration response from the EdgeServer
     def _handle_registration_response(self, response):
         if (response['registration'] == True):
             
@@ -99,27 +132,66 @@ class Light_Device():
             response_ack['ack']=self._device_registration_flag
             response_ack['message'] = "LIGHT-DEVICE Registered!"
             response_ack['device_id'] = self._device_id
-            self.client.publish(self._REGISTER_DEVICE_ACK, json.dumps(response_ack))
+            self.client.publish(self._REGISTER_DEVICE_ACK_TOPIC, json.dumps(response_ack), qos=2)
 
-    # Connect method to subscribe to various topics. 
-    def _on_disconnect(self, client, userdata, flags, result_code):
-        pass
+    # Implementing 2.a, 2.b, 3.a, 3.b 
+    # Method to handle all Device request from the EdgeServer
+    def _handle_device_request(self, request):
+
+        # As in the case of 'get' and 'set' method we need to send the status back to
+        # EdgeServer therefore no processing is required in get 
+        if (request['type'] == 'get'):
+            pass
+        elif (request['type'] == 'set'):
+            if ('switch' in request):
+                self._set_switch_status(request['switch'])
+            elif ('intensity' in request):
+                if (self._get_switch_status() == "OFF"):
+                    self._set_switch_status("ON")
+                self._set_light_intensity(request['intensity'])
+
+        device_status = {}
+        device_status = self._get_device_status()
+        # Publishing device status for Edgeserver
+        self.client.publish(self._DEVICE_STATUS_TOPIC, json.dumps(device_status), qos=2)
+
+    # Implementing 3.b 
+    # Method to handle all Device error while performing operation and publish to 
+    # the EdgeServer
+    def _handle_device_error(self, message):
+        device_error = {}
+        device_error['type'] = 'error'
+        device_error['error_message'] = message
+        # Publishing device error for Edgeserver
+        self.client.publish(self._DEVICE_ERROR_TOPIC, json.dumps(device_error), qos=2)
+    
+    # Implementing 2.a     
+    # Getting the current status of the device  
+    def _get_device_status(self):
+        device_status = {}
+        device_status['device_id'] = self._device_id
+        device_status['switch_state'] = self._get_switch_status()
+        device_status['intenstity'] = self._get_light_intensity()
+        return device_status
 
     # Getting the current switch status of devices 
     def _get_switch_status(self):
-        pass
+        return self._switch_status
 
     # Setting the the switch of devices
     def _set_switch_status(self, switch_state):
-        pass
+        self._switch_status = switch_state
 
     # Getting the light intensity for the devices
     def _get_light_intensity(self):
-        pass
+        return self._light_intensity
 
     # Setting the light intensity for devices
     def _set_light_intensity(self, light_intensity):
-        pass    
+        if (type(light_intensity) == str and light_intensity.upper() in self._INTENSITY):
+            self._light_intensity = light_intensity.upper()
+        else:
+            self._handle_device_error("\nIntensity Change FAILED. Invalid Light Intensity level received")    
 
     
 
