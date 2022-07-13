@@ -21,9 +21,9 @@ class Light_Device():
     # Device status topic to be published
     _DEVICE_STATUS_TOPIC = "smarthome/device/status"
 
-    # Implementing 3.b (topic creation)
+    # Implementing 3.a, 3.b (topic creation)
     # Device operation error topic to be publised to the EdgeServer
-    _DEVICE_ERROR_TOPIC = "smarthome/device/error"
+    _DEVICE_RESPONSE_TOPIC = "smarthome/device/response"
 
     # Implementing 2.a, 2.b, 3.a, 3.b (topic creation)
     # Device Request topic to be subscribed
@@ -149,22 +149,24 @@ class Light_Device():
                 if (self._get_switch_status() == "OFF"):
                     self._set_switch_status("ON")
                 self._set_light_intensity(request['intensity'])
-
+             
         device_status = {}
         device_status = self._get_device_status()
         # Publishing device status for Edgeserver
         self.client.publish(self._DEVICE_STATUS_TOPIC, json.dumps(device_status), qos=2)
 
-    # Implementing 3.b 
+    # Implementing 3.a, 3.b 
     # Method to handle all Device error while performing operation and publish to 
     # the EdgeServer
-    def _handle_device_error(self, message):
-        device_error = {}
-        device_error['type'] = 'error'
-        device_error['error_message'] = message
-        # Publishing device error for Edgeserver
-        self.client.publish(self._DEVICE_ERROR_TOPIC, json.dumps(device_error), qos=2)
-    
+    def _handle_device_response(self, type, message):
+        device_response = {}
+        device_response['device_id'] = self._device_id
+        device_response['type'] = type
+        device_response['message'] = message
+
+        # Publishing device operation response for Edgeserver
+        self.client.publish(self._DEVICE_RESPONSE_TOPIC, json.dumps(device_response), qos=2)
+
     # Implementing 2.a     
     # Getting the current status of the device  
     def _get_device_status(self):
@@ -180,7 +182,13 @@ class Light_Device():
 
     # Setting the the switch of devices
     def _set_switch_status(self, switch_state):
-        self._switch_status = switch_state
+        if (switch_state in ("ON", "OFF")):
+            self._switch_status = switch_state
+            message = "Switching Change SUCCESS."
+            self._handle_device_response("success", message)
+        else:
+            message="\nSwitching Change FAILED. Invalid switch state received"
+            self._handle_device_response("error", message)
 
     # Getting the light intensity for the devices
     def _get_light_intensity(self):
@@ -190,8 +198,11 @@ class Light_Device():
     def _set_light_intensity(self, light_intensity):
         if (type(light_intensity) == str and light_intensity.upper() in self._INTENSITY):
             self._light_intensity = light_intensity.upper()
+            message = "Intensity Change SUCCESS."
+            self._handle_device_response("success", message)
         else:
-            self._handle_device_error("\nIntensity Change FAILED. Invalid Light Intensity level received")    
+            message="Intensity Change FAILED. Invalid Light Intensity level received" 
+            self._handle_device_response("error", message)
 
     
 

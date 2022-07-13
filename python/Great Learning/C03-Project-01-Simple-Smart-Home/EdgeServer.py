@@ -24,9 +24,10 @@ class Edge_Server:
     # Device status topic to be subscribed
     _DEVICE_STATUS_TOPIC = "smarthome/device/status"
 
-    # Implementing 3.b (topic creation)
-    # Device operation error topic to be subscribed to receive error messages from device
-    _DEVICE_ERROR_TOPIC = "smarthome/device/error"
+    # Implementing 3.a, 3.b (topic creation)
+    # Device operation response topic to be subscribed to receive success or error messages 
+    # from device
+    _DEVICE_RESPONSE_TOPIC = "smarthome/device/response"
 
     # Implementing 2.a, 2.b, 3.a, 3.b (topic creation)
     # Device Request topic to be published
@@ -61,7 +62,7 @@ class Edge_Server:
             self.client.subscribe(self._REGISTER_DEVICE_TOPIC)
             self.client.subscribe(self._REGISTER_DEVICE_ACK_TOPIC)
             self.client.subscribe(self._DEVICE_STATUS_TOPIC)
-            self.client.subscribe(self._DEVICE_ERROR_TOPIC)
+            self.client.subscribe(self._DEVICE_RESPONSE_TOPIC)
 
         else:
             print("EdgeServer not available on {0}, {1}".format(HOST, PORT))
@@ -71,7 +72,7 @@ class Edge_Server:
         self.client.unsubscribe(self._REGISTER_DEVICE_TOPIC)
         self.client.unsubscribe(self._REGISTER_DEVICE_ACK_TOPIC)
         self.client.unsubscribe(self._DEVICE_STATUS_TOPIC)
-        self.client.unsubscribe(self._DEVICE_ERROR_TOPIC)
+        self.client.unsubscribe(self._DEVICE_RESPONSE_TOPIC)
         
     # method to process the recieved messages and publish them on relevant topics 
     # this method can also be used to take the action based on received commands
@@ -98,11 +99,11 @@ class Edge_Server:
             # Devices would publish the current device status response on DEVICE_STATUS Topic
             self._handle_device_status_response(message)
 
-        elif (topic == self._DEVICE_ERROR_TOPIC):
+        elif (topic == self._DEVICE_RESPONSE_TOPIC):
 
-            # Implementing 3.b
+            # Implementing 3.a, 3.b
             # Devices would publish the error message on DEVICE_ERROR Topic
-            self._handle_device_error(message)
+            self._handle_device_reponse(message)
 
     # Implenting 1.a (Step 3 cont.)
     # Method will handle the device registration message. It will register the device and 
@@ -141,13 +142,14 @@ class Edge_Server:
         # Printin the device status on the screen
         print(f"\nHere is the current device-status for {device_status['device_id']}: {device_status}")
 
-    # Implementing 3.b
-    # Method will handle device error response from devices and print the error
-    def _handle_device_error(self, device_error):
-        if (device_error['type'] == 'error'):
+    # Implementing 3.a, 3.b
+    # Method will handle device operation response from devices and print the error
+    def _handle_device_reponse(self, device_response):
+        if (device_response['type'] == 'success'):
+            pass
+        elif (device_response['type'] == 'error'):
             # Printin the device error on the screen
-            print(device_error['error_message'])
-
+            print("\n"+device_response['message'])
 
     # Returning the current registered list
     def get_registered_device_list(self):
