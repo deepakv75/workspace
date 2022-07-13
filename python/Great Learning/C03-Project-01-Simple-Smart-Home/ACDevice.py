@@ -3,17 +3,31 @@ import json
 import paho.mqtt.client as mqtt
 
 
-REGISTER_STATUS = "device/register/response/"
-AC_DEVICES = "device/ac/"
-REGISTER_DEVICE = "device/register"
-DEVICE_REGISTER_MSG = "device/register_status"
-DEVICE_STATUS = "device/status"
-
 HOST = "localhost"
 PORT = 1883
     
 class AC_Device():
     
+    # Implementing 1.a (topic creation)
+    # Registration topics to be published
+    _REGISTER_DEVICE_TOPIC = "smarthome/device/register"
+    _REGISTER_DEVICE_ACK_TOPIC = "smarthome/device/register/ack"
+    
+    # Implementing 1.a (topic creation)
+    # Registration topics to be subscrible
+    # device_id would be added at the time of registration
+    _REGISTER_DEVICE_RESPONSE_TOPIC = "smarthome/device/register/response"
+
+    # Implementing 2.a (topic creation)
+    # Device status topic to be published
+    _DEVICE_STATUS_TOPIC = "smarthome/device/status"
+
+    # Implementing 2.a, 2.b, 3.a, 3.b (topic creation)
+    # Device Request topic to be subscribed
+    # This topic will dyanmically created by append various operation request type (device_id, room,
+    # device type, all) and device_id
+    _DEVICE_REQUEST_TOPIC = "smarthome/device"
+
     _MIN_TEMP = 18  
     _MAX_TEMP = 32  
 
@@ -24,97 +38,86 @@ class AC_Device():
         self._temperature = 22
         self._device_type = "AC"
         self._switch_status = "OFF"
-        self._DEVICE_ID_TOPIC = "device/" + self._device_id + "/"
-        self._ROOM_TOPIC = "device/" + self._room_type + "/"
         self._device_registration_flag = False
         self.client = mqtt.Client(self._device_id)  
         self.client.on_connect = self._on_connect  
         self.client.on_message = self._on_message  
         self.client.on_disconnect = self._on_disconnect  
         self.client.connect(HOST, PORT, keepalive=60)  
-        self.client.loop_start()  
+        self.client.loop_start() 
+
+        # Implementing 1.a (Step 2)
+        # Calling register device to register on EdgeServer  
         self._register_device(self._device_id, self._room_type, self._device_type)
         
 
-    # calling registration method to register the device
+    # Implemeting 1.a (Step 2 cont.)
+    # Publishing registration details to EdgeServer on REGISTER_DEVICE Topic 
+    # subscribed by EdegeServer
     def _register_device(self, device_id, room_type, device_type):
-        while not self.client.is_connected():
-            pass
-        ac_device = {}
-        ac_device['device_id'] = device_id
-        ac_device['room'] = room_type
-        ac_device['type'] = device_type
-
-        self.client.publish(REGISTER_DEVICE, json.dumps(ac_device))
+        # Create registration message 
+        device = {}
+        device['device_id'] = device_id
+        device['room'] = room_type
+        device['device_type'] = device_type
+        # Publish registration details
+        self.client.publish(self._REGISTER_DEVICE_TOPIC, json.dumps(device))
+        self.client.subscribe(self._REGISTER_DEVICE_RESPONSE_TOPIC + "/" + self._device_id)
 
     # Connect method to subscribe to various topics. 
     def _on_connect(self, client, userdata, flags, result_code):
         if (result_code == 0):
-            while not self.client.is_connected():
-                pass
-            self.client.subscribe(REGISTER_STATUS + self._device_id)
-            self.client.subscribe(self._DEVICE_ID_TOPIC)
-            self.client.subscribe(self._ROOM_TOPIC)
-            self.client.subscribe(AC_DEVICES)
+            pass
         else:
-            print(f'Bad Connection for {self._device_type}_instance "{self._device_id}" with result_code ={str(result_code)}')
-            if (result_code == 4):
-                print("MQTT server is unavailable. Please star MQTT server and try again.")
-
-    # Disconnect method to subscribe to various topics. 
-    def _on_disconnect(self, client, userdata, flags, result_code):
-        self.client.unsubscribe(REGISTER_STATUS + self._device_id)
-        self.client.unsubscribe(self._DEVICE_ID_TOPIC)
-        self.client.unsubscribe(self._ROOM_TOPIC)
-        self.client.unsubscribe(AC_DEVICES)
+            print("EdgeServer not available on {0}, {1}".format(HOST, PORT))
 
     # method to process the recieved messages and publish them on relevant topics 
     # this method can also be used to take the action based on received commands
-    def _on_message(self, client, userdata, msg): 
-        received_message = (msg.payload.decode('utf-8'))
-        # checking the response after the registration specific for this device
-        if (msg.topic == (REGISTER_STATUS + self._device_id)):
-            self._device_registration_flag = True
-            ac_device_register = {}
-            ac_device_register['device_id'] = self._device_id
-            ac_device_register['registered_status'] = self._device_registration_flag
-            ac_device_register['msg'] = "AC-DEVICE Registered!"
-            self.client.publish(DEVICE_REGISTER_MSG, json.dumps(ac_device_register))
-        elif (msg.topic in [self._DEVICE_ID_TOPIC, AC_DEVICES, self._ROOM_TOPIC]):
-            if (received_message == "get"):
-                # status will be published at the end for set type message as well
-                pass
-            elif (received_message in ("ON", "OFF")):
-                self._set_switch_status(received_message)
-            elif (type(received_message) == str):
-                if (self._get_switch_status() != "ON"):
-                    self._set_switch_status("ON")
-                self._set_temperature(received_message) 
-            # creating the payload to publish the status of the device
-            ac_device_status = {}
-            ac_device_status['device_id'] = self._device_id
-            ac_device_status['switch_state'] = self._get_switch_status()
-            ac_device_status['temperature'] = self._get_temperature()
-            self.client.publish(DEVICE_STATUS, json.dumps(ac_device_status)) 
+    def _on_message(self, client, userdata, msg):
+        topic = msg.topic
+        message = json.loads(msg.payload)
+        
+        # Implementing 1.a (Step 5)
+        # Receving the response back from EdgeServer to Acknowledge. The response received on
+        # REGISTER_DEVICE_RESPONSE topic subscribed specifially by this device by appending
+        # device id to the topic
+        if (topic == (self._REGISTER_DEVICE_RESPONSE_TOPIC + "/" + self._device_id)):
+            self._handle_registration_response(message) 
 
+    # Implementing 1.a (Step 5 cont.)
+    # Registration response from the EdgeServer handle in the method. 
+    def _handle_registration_response(self, response):
+        if (response['registration'] == True):
+            
+            # Updating Device registration flag to True, as device successfully register
+            self._device_registration_flag = True
+
+            # Implementing 1.a (Step 6)
+            # Creating acknowledgement message to be send to EdgeServer
+            # Publishing acknowledgement to the EdgeServer on REGISTER_DEVICE_ACK Topic 
+            # to acknowledge the registration
+            response_ack={}
+            response_ack['ack']=self._device_registration_flag
+            response_ack['message'] = "AC-DEVICE Registered!"
+            response_ack['device_id'] = self._device_id
+            self.client.publish(self._REGISTER_DEVICE_ACK_TOPIC, json.dumps(response_ack))
+
+    # Connect method to subscribe to various topics. 
+    def _on_disconnect(self, client, userdata, flags, result_code):
+        pass
     # Getting the current switch status of devices 
     def _get_switch_status(self):
-        return self._switch_status
+        pass
 
     # Setting the the switch of devices
     def _set_switch_status(self, switch_state):
-        self._switch_status = switch_state
+        pass
 
     # Getting the temperature for the devices
     def _get_temperature(self):
-        return self._temperature        
+        pass        
 
     # Setting up the temperature of the devices
     def _set_temperature(self, temperature):
-        if (temperature.isnumeric() and (self._MIN_TEMP <= int(temperature) <= self._MAX_TEMP)):
-            self._temperature = int(temperature)
-        elif (temperature.isalpha()):
-            pass
-        else:
-            print("\nTemperature Change FAILED. Invalid temperature value received")
+        pass
     
