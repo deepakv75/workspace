@@ -16,14 +16,16 @@ class Edge_Server:
     # registration topics to be published   
     _registration_response_topic = 'device/register/response'
 
-    # operation topic to be subscribed
+    # operation topic to be published
     _device_request = 'device/request'
-    # operation topic to be published
+   # operation topic to be subscibed
     _device_response = 'device/response'
+    _device_status= 'device/status'
 
-    # operation topic to be subscribed
+
+    # operation topic to be subscribed for mobileapp
     _device_operation_request = 'device/operation/request'
-    # operation topic to be published
+    # operation topic to be published form mobileapp
     _device_operation_response = 'device/operation/response'
     
     def __init__(self, instance_name):
@@ -50,6 +52,7 @@ class Edge_Server:
         self.client.subscribe(self._registration_ack_topic)
         self.client.subscribe(self._device_operation_request)
         self.client.subscribe(self._device_response)
+        self.client.subscribe(self._device_status)
         
     # method to process the recieved messages and publish them on relevant topics 
     # this method can also be used to take the action based on received commands
@@ -75,10 +78,15 @@ class Edge_Server:
             if (payload['method'] == 'get'):
                self._get_status(payload)
             elif (payload['method'] == 'set'):
-                print("set is called")
-        elif (topic == self._device_response):
+                self.set(payload)
+        elif (topic == self._device_status):
             print(f"> Received current status of device '{payload['device_id']}' : " + str(payload))
             self.client.publish(self._device_operation_response, json.dumps(payload))
+        elif (topic == self._device_response):
+            if (payload['method'] == 'success'):
+                pass
+            elif (payload['method'] == 'error'):
+                self.client.publish(self._device_operation_response, json.dumps(payload))
 
     # Returning the current registered list
     def get_registered_device_list(self):
@@ -100,8 +108,18 @@ class Edge_Server:
 
     # Controlling and performing the operations on the devices
     # based on the request received
-    def set(self):
-        pass
+    def set(self, payload):
+        if (payload['device'] == 'all'):
+            for device in self._registered_list:
+                self.client.publish(self._device_request + "/" + device, json.dumps(payload))
+            print("> Set request send to all devices")
+        elif (payload['device'] in self._registered_list or payload['device'] in self._registered_room or payload['device'] in self._registered_device_type):
+                 self.client.publish(self._device_request + "/" + payload['device'], json.dumps(payload))
+                 print(f"> Set request send to {payload['device']} devices")
+        else:
+            message="Invalid request - device_id/room/device_type not found" 
+            self._send_error_reponse(message)   
+        time.sleep(WAIT_TIME)
 
     def _send_error_reponse(self, error_message):
         message={}

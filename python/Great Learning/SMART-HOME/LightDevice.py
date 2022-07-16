@@ -1,3 +1,4 @@
+from email import message
 import json
 import paho.mqtt.client as mqtt
 import time
@@ -19,10 +20,11 @@ class Light_Device():
     # registration topics to be subscribed   
     _registration_response_topic = 'device/register/response'
 
-    # operation topic to be subscribed
+    # operation topic to be publishedd
     _device_request = 'device/request'
-    # operation topic to be published
+    # operation topic to be subscribed
     _device_response = 'device/response'
+    _device_status = 'device/status'
 
     def __init__(self, device_id, room, device_type):
         # Assigning device level information for each of the devices. 
@@ -87,14 +89,19 @@ class Light_Device():
             if (payload['method'] == 'get'):
                 print(f"> Get Status Request for {self._device_id}")
             elif (payload['method'] == 'set'):
-                print(payload)
+                if (payload['cmd'].lower() == 'switch'):
+                        self._set_switch_status(payload['cmd_value'].upper())
+                elif(payload['cmd'].lower() == 'intensity'):
+                    if(self._get_switch_status() == "OFF"):
+                        self._set_switch_status("ON")
+                    self._set_light_intensity(payload['cmd_value'].upper())
             
             message = {}
             message['device_id'] = self._device_id
             message['switch'] = self._get_switch_status()
             message['intensity'] = self._get_light_intensity()
             print("> Current status send : "+ str(message))
-            self.client.publish(self._device_response, json.dumps(message))
+            self.client.publish(self._device_status, json.dumps(message))
     
     # Getting the current registration status of devices 
     def get_registration_status(self):
@@ -106,7 +113,14 @@ class Light_Device():
 
     # Setting the the switch of devices
     def _set_switch_status(self, switch_state):
-        self._switch_status = switch_state
+        if(switch_state in ("ON", "OFF")):
+            print(f"> Switch the device : {switch_state}")
+            self._switch_status = switch_state
+            message = "Switching Change SUCCESS."
+            self._send_device_reponse('success', message)
+        else:
+            message="Switching Change FAILED. Invalid switch value received"
+            self._send_device_reponse('error', message)
 
     # Getting the light intensity for the devices
     def _get_light_intensity(self):
@@ -114,7 +128,25 @@ class Light_Device():
 
     # Setting the light intensity for devices
     def _set_light_intensity(self, light_intensity):
-        self._light_intensity = light_intensity    
+        if (type(light_intensity) == str and light_intensity in self._INTENSITY):
+            print(f"> Intensity change on device to : {light_intensity}")
+            self._light_intensity = light_intensity
+            message = "Intensity Change SUCCESS."
+            self._send_device_reponse('success', message)
+        else:
+            message = "Intensity Change FAILED. Invalid intensity value received"
+            self._send_device_reponse('error', message) 
+  
+
+    def _send_device_reponse(self, type, msg):
+        message={}
+        message['method'] = type
+        if(type == 'success'):
+            message['message'] = f"Success from {self._device_id} : {msg}"
+        else:
+            message['message'] = f"Error from {self._device_id} : {msg}"
+        print(f"> {message['message']}")
+        self.client.publish(self._device_response,json.dumps(message))
 
 
 # Creating the light device 
