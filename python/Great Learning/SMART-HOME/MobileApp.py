@@ -4,7 +4,7 @@ import json
     
 HOST = "35.154.216.120"
 PORT = 1883     
-WAIT_TIME = 0.25  
+WAIT_TIME = 0.50  
 
 # operation topic to be subscribed
 _device_operation_request = 'device/operation/request'
