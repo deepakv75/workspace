@@ -1,4 +1,5 @@
 
+from email import message
 import json
 import paho.mqtt.client as mqtt
 import time
@@ -20,10 +21,11 @@ class AC_Device():
     # registration topics to be subscribed   
     _registration_response_topic = 'device/register/response'
 
-    # operation topic to be subscribed
+    # operation topic to be publishedd
     _device_request = 'device/request'
-    # operation topic to be published
+    # operation topic to be subscribed
     _device_response = 'device/response'
+    _device_status = 'device/status'
 
     def __init__(self, device_id, room, device_type):
         
@@ -90,13 +92,20 @@ class AC_Device():
                 print(f"> Get Status Request for {self._device_id}")
             elif (payload['method'] == 'set'):
                 print(payload)
+                if (payload['cmd'].lower() == 'switch'):
+                        self._set_switch_status(payload['cmd_value'].upper())
+                elif(payload['cmd'].lower() == 'temperature'):
+                    if(self._get_switch_status() == "OFF"):
+                        self._set_switch_status("ON")
+                    self._set_temperature(payload['cmd_value'])
+                        
             
             message = {}
             message['device_id'] = self._device_id
             message['switch'] = self._get_switch_status()
             message['temperature'] = self._get_temperature()
             print("> Current status send : "+ str(message))
-            self.client.publish(self._device_response, json.dumps(message))
+            self.client.publish(self._device_status, json.dumps(message))
 
     # Getting the current registration status of devices 
     def get_registration_status(self):
@@ -108,7 +117,14 @@ class AC_Device():
 
     # Setting the the switch of devices
     def _set_switch_status(self, switch_state):
-        self._switch_status = switch_state
+        if(switch_state in ("ON", "OFF")):
+            print(f"> Switch the device : {switch_state}")
+            self._switch_status = switch_state
+            message = "Switching Change SUCCESS."
+            self._send_device_reponse('succes', message)
+        else:
+            message="Switching Change FAILED. Invalid switch value received"
+            self._send_device_reponse('error', message)
 
     # Getting the temperature for the devices
     def _get_temperature(self):
@@ -116,7 +132,25 @@ class AC_Device():
 
     # Setting up the temperature of the devices
     def _set_temperature(self, temperature):
-        self._temperature = temperature
+        if (type(temperature) == str and temperature.isnumeric() and (self._MIN_TEMP <= int(temperature) <= self._MAX_TEMP)):
+            print(f"> Temperature change on device to : {temperature}")
+            self._temperature = int(temperature)
+            message = "Temperature Change SUCCESS."
+            self._send_device_reponse('success', message)
+        else:
+            message="Temperature Change FAILED. Invalid temperature value received"
+            self._send_device_reponse('error', message)
+
+
+    def _send_device_reponse(self, type, msg):
+        message={}
+        message['method'] = type
+        if(type == 'success'):
+            message['message'] = f"Success from {self._device_id} : {msg}"
+        else:
+            message['message'] = f"Error from {self._device_id} : {msg}"
+        print(f"> {message['message']}")
+        self.client.publish(self._device_response,json.dumps(message))
     
 
 # Creating the ac device 
