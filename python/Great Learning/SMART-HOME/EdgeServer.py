@@ -4,7 +4,7 @@ import json
 import time
 import paho.mqtt.client as mqtt
 
-HOST = "localhost"
+HOST = "35.154.216.120"
 PORT = 1883     
 WAIT_TIME = 0.25 
 

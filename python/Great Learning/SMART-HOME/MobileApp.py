@@ -2,7 +2,7 @@ import paho.mqtt.client as mqtt
 import time
 import json
     
-HOST = "localhost"
+HOST = "35.154.216.120"
 PORT = 1883     
 WAIT_TIME = 0.25  
 
@@ -66,11 +66,6 @@ time.sleep(WAIT_TIME)
 
 while True:
     try:
-        time.sleep(WAIT_TIME)
-        if(len(display_message)):
-            for msg in display_message:
-                print("> "+str(msg))
-            display_message=[]
         operation=str(input("> "))
         args=operation.split(" ")
         if (len(args) >=1 and (args[0] == "exit" or args[0] == "quit")):
@@ -93,6 +88,12 @@ while True:
         else:
             print("> command not right or missing arugments")
             continue
+        
+        time.sleep(WAIT_TIME)
+        if(len(display_message)):
+            for msg in display_message:
+                print("> "+str(msg))
+            display_message=[]
 
     except KeyboardInterrupt:
         terminate()
