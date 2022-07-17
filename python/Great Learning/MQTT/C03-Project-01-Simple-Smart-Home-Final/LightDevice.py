@@ -21,7 +21,7 @@ class Light_Device():
     # Device status topic to be published
     _DEVICE_STATUS_TOPIC = "smarthome/device/status"
 
-    # Implementing 3.a, 3.b (topic creation)
+    # Implementing 2.b, 3.a, 3.b (topic creation)
     # Device operation error topic to be publised to the EdgeServer
     _DEVICE_RESPONSE_TOPIC = "smarthome/device/response"
 
