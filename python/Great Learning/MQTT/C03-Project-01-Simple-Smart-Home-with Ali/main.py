@@ -224,7 +224,7 @@ print("\n******************* SETTING UP THE STATUS AND CONTROLLING FOR INVALID R
 cmd+=1
 print("\nControlling the devices based on room:")
 print(f"\nCommand ID {cmd} request is intiated.")
-status = edge_server_1.set(cmd,'all', 'all', "IMEDIUM")
+status = edge_server_1.set(cmd,'all', 'temperature', 35)
 time.sleep(WAIT_TIME)
 print(f"\nCommand ID {status} is executed.")
 
