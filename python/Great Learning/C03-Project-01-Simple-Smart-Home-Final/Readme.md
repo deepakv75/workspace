@@ -94,7 +94,7 @@
         _DEVICE_STATUS_TOPIC ('smarthome/device/status') and then _handle_device_status_response() method would be called.
         * _handle_device_status_response() will print the device status message on the screen about that device.
     
-    * **Performing Operations on Device (2.b, 3.a, 3.b)**  -
+* **Performing Operations on Device (2.b, 3.a, 3.b)**  -
     * **Topics Defined** - 
         * **EdgeServer**
             * Subscribe
