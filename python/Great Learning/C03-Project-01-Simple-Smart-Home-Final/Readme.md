@@ -99,7 +99,7 @@
         * **EdgeServer**
             * Subscribe
                 * **_DEVICE_RESPONSE_TOPIC ('smarthome/device/response')** - To receive device operation response  message from the device.
-                * **_DEVICE_STATUS_TOPIC ('smarthome/device/status')** - To receive device status response message from the device.
+                * **_DEVICE_STATUS_TOPIC ('smarthome/device/status')** - To receive device status response message from the device after the operation performed.
             * Publish
                 * **_DEVICE_ID_BASED_TOPIC ('smarthome/device/<device_id>')** - To publish operation request to the Device. This is dynamic topic to be created by adding device_id, so that the request will be send to that specific device
                 * **_ROOM_BASED_TOPIC ('smarthome/device/<room_type>')** - To publish operation request to the Device. This is dynamic topic to be created by adding room_type, so that the request will be send to that specific device
