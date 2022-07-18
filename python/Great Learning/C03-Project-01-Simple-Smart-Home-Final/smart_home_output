@@ -1,4 +1,3 @@
-
 Smart Home Simulation started.
 
 ******************* REGSITRATION OF THE DEVICES THROUGH SERVER *******************
@@ -119,11 +118,11 @@ Status based on: LIGHT DEVICE TYPE
 
 Command ID 9 request is intiated.
 
-Here is the current device-status for light_4: {'device_id': 'light_4', 'switch_state': 'OFF', 'intenstity': 'LOW'}
-
 Here is the current device-status for light_2: {'device_id': 'light_2', 'switch_state': 'OFF', 'intenstity': 'LOW'}
 
 Here is the current device-status for light_5: {'device_id': 'light_5', 'switch_state': 'OFF', 'intenstity': 'LOW'}
+
+Here is the current device-status for light_4: {'device_id': 'light_4', 'switch_state': 'OFF', 'intenstity': 'LOW'}
 
 Here is the current device-status for light_1: {'device_id': 'light_1', 'switch_state': 'OFF', 'intenstity': 'LOW'}
 
@@ -163,21 +162,21 @@ Status based on room:
 
 Command ID 12 request is intiated.
 
-Here is the current device-status for ac_1: {'device_id': 'ac_1', 'switch_state': 'OFF', 'temperature': 22}
+Here is the current device-status for light_3: {'device_id': 'light_3', 'switch_state': 'OFF', 'intenstity': 'LOW'}
+
+Here is the current device-status for light_4: {'device_id': 'light_4', 'switch_state': 'OFF', 'intenstity': 'LOW'}
+
+Here is the current device-status for light_5: {'device_id': 'light_5', 'switch_state': 'OFF', 'intenstity': 'LOW'}
+
+Here is the current device-status for light_2: {'device_id': 'light_2', 'switch_state': 'OFF', 'intenstity': 'LOW'}
 
 Here is the current device-status for light_1: {'device_id': 'light_1', 'switch_state': 'OFF', 'intenstity': 'LOW'}
 
 Here is the current device-status for ac_3: {'device_id': 'ac_3', 'switch_state': 'OFF', 'temperature': 22}
 
-Here is the current device-status for light_4: {'device_id': 'light_4', 'switch_state': 'OFF', 'intenstity': 'LOW'}
-
 Here is the current device-status for ac_2: {'device_id': 'ac_2', 'switch_state': 'OFF', 'temperature': 22}
 
-Here is the current device-status for light_3: {'device_id': 'light_3', 'switch_state': 'OFF', 'intenstity': 'LOW'}
-
-Here is the current device-status for light_5: {'device_id': 'light_5', 'switch_state': 'OFF', 'intenstity': 'LOW'}
-
-Here is the current device-status for light_2: {'device_id': 'light_2', 'switch_state': 'OFF', 'intenstity': 'LOW'}
+Here is the current device-status for ac_1: {'device_id': 'ac_1', 'switch_state': 'OFF', 'temperature': 22}
 
 Command ID 12 is executed.
 
@@ -231,9 +230,9 @@ Command ID 18 request is intiated.
 
 Here is the current device-status for ac_1: {'device_id': 'ac_1', 'switch_state': 'ON', 'temperature': 21}
 
-Here is the current device-status for ac_2: {'device_id': 'ac_2', 'switch_state': 'ON', 'temperature': 21}
-
 Here is the current device-status for ac_3: {'device_id': 'ac_3', 'switch_state': 'ON', 'temperature': 21}
+
+Here is the current device-status for ac_2: {'device_id': 'ac_2', 'switch_state': 'ON', 'temperature': 21}
 
 Command ID 18 is executed.
 
@@ -243,13 +242,13 @@ Command ID 19 request is intiated.
 
 Here is the current device-status for light_2: {'device_id': 'light_2', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
 
-Here is the current device-status for light_4: {'device_id': 'light_4', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
+Here is the current device-status for light_1: {'device_id': 'light_1', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
 
 Here is the current device-status for light_5: {'device_id': 'light_5', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
 
-Here is the current device-status for light_1: {'device_id': 'light_1', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
-
 Here is the current device-status for light_3: {'device_id': 'light_3', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
+
+Here is the current device-status for light_4: {'device_id': 'light_4', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
 
 Command ID 19 is executed.
 
@@ -273,19 +272,19 @@ Command ID 21 request is intiated.
 
 Here is the current device-status for light_4: {'device_id': 'light_4', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
 
+Here is the current device-status for light_5: {'device_id': 'light_5', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
+
+Here is the current device-status for light_3: {'device_id': 'light_3', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
+
 Here is the current device-status for light_1: {'device_id': 'light_1', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
 
 Here is the current device-status for light_2: {'device_id': 'light_2', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
 
-Here is the current device-status for light_3: {'device_id': 'light_3', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
-
-Here is the current device-status for light_5: {'device_id': 'light_5', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
+Here is the current device-status for ac_3: {'device_id': 'ac_3', 'switch_state': 'ON', 'temperature': 28}
 
 Here is the current device-status for ac_1: {'device_id': 'ac_1', 'switch_state': 'ON', 'temperature': 28}
 
 Here is the current device-status for ac_2: {'device_id': 'ac_2', 'switch_state': 'ON', 'temperature': 28}
-
-Here is the current device-status for ac_3: {'device_id': 'ac_3', 'switch_state': 'ON', 'temperature': 28}
 
 Command ID 21 is executed.
 
@@ -307,25 +306,25 @@ Controlling the devices based on room:
 
 Command ID 23 request is intiated.
 
+Here is the current device-status for light_5: {'device_id': 'light_5', 'switch_state': 'ON', 'intenstity': 'HIGH'}
+
 Here is the current device-status for light_1: {'device_id': 'light_1', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
 
 Here is the current device-status for light_2: {'device_id': 'light_2', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
 
-Here is the current device-status for light_4: {'device_id': 'light_4', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
-
-Here is the current device-status for light_5: {'device_id': 'light_5', 'switch_state': 'ON', 'intenstity': 'HIGH'}
-
-Temperature Change FAILED. Invalid temperature value received
-
-Here is the current device-status for ac_3: {'device_id': 'ac_3', 'switch_state': 'ON', 'temperature': 28}
-
 Here is the current device-status for light_3: {'device_id': 'light_3', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
+
+Here is the current device-status for light_4: {'device_id': 'light_4', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
 
 Temperature Change FAILED. Invalid temperature value received
 
 Here is the current device-status for ac_1: {'device_id': 'ac_1', 'switch_state': 'ON', 'temperature': 28}
 
 Temperature Change FAILED. Invalid temperature value received
+
+Temperature Change FAILED. Invalid temperature value received
+
+Here is the current device-status for ac_3: {'device_id': 'ac_3', 'switch_state': 'ON', 'temperature': 28}
 
 Here is the current device-status for ac_2: {'device_id': 'ac_2', 'switch_state': 'ON', 'temperature': 28}
 
@@ -357,9 +356,11 @@ Status based on room:
 
 Command ID 26 request is intiated.
 
-Here is the current device-status for light_1: {'device_id': 'light_1', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
+Here is the current device-status for ac_1: {'device_id': 'ac_1', 'switch_state': 'ON', 'temperature': 28}
 
-Here is the current device-status for light_3: {'device_id': 'light_3', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
+Here is the current device-status for ac_3: {'device_id': 'ac_3', 'switch_state': 'ON', 'temperature': 28}
+
+Here is the current device-status for ac_2: {'device_id': 'ac_2', 'switch_state': 'ON', 'temperature': 28}
 
 Here is the current device-status for light_5: {'device_id': 'light_5', 'switch_state': 'ON', 'intenstity': 'HIGH'}
 
@@ -367,11 +368,9 @@ Here is the current device-status for light_2: {'device_id': 'light_2', 'switch_
 
 Here is the current device-status for light_4: {'device_id': 'light_4', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
 
-Here is the current device-status for ac_2: {'device_id': 'ac_2', 'switch_state': 'ON', 'temperature': 28}
+Here is the current device-status for light_3: {'device_id': 'light_3', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
 
-Here is the current device-status for ac_3: {'device_id': 'ac_3', 'switch_state': 'ON', 'temperature': 28}
-
-Here is the current device-status for ac_1: {'device_id': 'ac_1', 'switch_state': 'ON', 'temperature': 28}
+Here is the current device-status for light_1: {'device_id': 'light_1', 'switch_state': 'ON', 'intenstity': 'MEDIUM'}
 
 Command ID 26 is executed.
 

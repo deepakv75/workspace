@@ -107,6 +107,7 @@ class AC_Device():
         # device id to the topic
         if (topic == self._REGISTER_DEVICE_RESPONSE_TOPIC):
             self._handle_registration_response(message) 
+        # Implementing 2.a, 2.b, 3.a, 3.b
         elif (topic in [self._DEVICE_ID_BASED_TOPIC, self._ROOM_BASED_TOPIC, self._DEVICE_TYPE_BASED_TOPIC]):
             self._handle_device_request(message)
 
@@ -146,7 +147,6 @@ class AC_Device():
         elif (request['type'] == 'set'):
             if ('switch' in request):
                 self._set_switch_status(request['switch'])
-                operation_performed=True
             elif ('temperature' in request):
                 if (self._get_switch_status() == "OFF"):
                     self._set_switch_status("ON")

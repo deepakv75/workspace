@@ -24,7 +24,7 @@ class Edge_Server:
     # Device status topic to be subscribed
     _DEVICE_STATUS_TOPIC = "smarthome/device/status"
 
-    # Implementing 3.a, 3.b (topic creation)
+    # Implementing 2.b, 3.a, 3.b (topic creation)
     # Device operation response topic to be subscribed to receive success or error messages 
     # from device
     _DEVICE_RESPONSE_TOPIC = "smarthome/device/response"

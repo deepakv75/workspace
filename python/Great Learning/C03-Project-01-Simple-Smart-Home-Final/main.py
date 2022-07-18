@@ -5,7 +5,7 @@ from ACDevice import AC_Device
 
 WAIT_TIME = 0.25  
 
-print("\nSmart Home Simulation started.")
+print("Smart Home Simulation started.")
 # Creating the edge-server for the communication with the user
 
 edge_server_1 = Edge_Server('edge_server_1')
