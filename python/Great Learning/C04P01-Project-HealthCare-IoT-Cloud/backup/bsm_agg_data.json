@@ -1,0 +1,2876 @@
+[
+  {
+    "avg": 89.33,
+    "max": 92,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:00",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 90.2,
+    "max": 95,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:01",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 90.2,
+    "max": 94,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:02",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 90.5,
+    "max": 94,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:03",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 89,
+    "max": 96,
+    "min": 82,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:04",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 90.33,
+    "max": 93,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:05",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 88.5,
+    "max": 91,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:06",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 90,
+    "max": 93,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:07",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 90,
+    "max": 93,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:08",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 88,
+    "max": 90,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:09",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 88,
+    "max": 91,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:10",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 91.5,
+    "max": 96,
+    "min": 88,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:11",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 90,
+    "max": 92,
+    "min": 88,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:12",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 89.33,
+    "max": 97,
+    "min": 85,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:13",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 89.17,
+    "max": 93,
+    "min": 83,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:14",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 88.5,
+    "max": 94,
+    "min": 85,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:15",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 88.83,
+    "max": 92,
+    "min": 85,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:16",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 89.83,
+    "max": 93,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:17",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 90.67,
+    "max": 95,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:18",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 90.17,
+    "max": 93,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:19",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 88.67,
+    "max": 91,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:20",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 89,
+    "max": 92,
+    "min": 84,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:21",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 89.5,
+    "max": 93,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:22",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 90.5,
+    "max": 94,
+    "min": 88,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:23",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 88.83,
+    "max": 92,
+    "min": 84,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:24",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 91,
+    "max": 93,
+    "min": 88,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:25",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 91,
+    "max": 96,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:26",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 89.17,
+    "max": 92,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:27",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 88.67,
+    "max": 94,
+    "min": 83,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:28",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 90.67,
+    "max": 94,
+    "min": 88,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:29",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 88,
+    "max": 91,
+    "min": 85,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:30",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 88.17,
+    "max": 93,
+    "min": 84,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:31",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 89.83,
+    "max": 97,
+    "min": 85,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:32",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 88.5,
+    "max": 90,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:33",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 91.5,
+    "max": 95,
+    "min": 88,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:34",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 89.83,
+    "max": 95,
+    "min": 85,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:35",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 89,
+    "max": 92,
+    "min": 84,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:36",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 88.5,
+    "max": 91,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:37",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 90.67,
+    "max": 96,
+    "min": 82,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:38",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 90.33,
+    "max": 93,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:39",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 88.5,
+    "max": 93,
+    "min": 85,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:40",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 89.33,
+    "max": 94,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:41",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 88.17,
+    "max": 93,
+    "min": 85,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:42",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 89.83,
+    "max": 94,
+    "min": 85,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:43",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 89,
+    "max": 91,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:44",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 92,
+    "max": 96,
+    "min": 89,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:45",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 89,
+    "max": 91,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:46",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 88.17,
+    "max": 92,
+    "min": 83,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:47",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 89.33,
+    "max": 92,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:48",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 90.17,
+    "max": 95,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:49",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 91,
+    "max": 95,
+    "min": 88,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:50",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 89.33,
+    "max": 92,
+    "min": 88,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:51",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 89,
+    "max": 91,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:52",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 91.17,
+    "max": 94,
+    "min": 90,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:53",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 89.17,
+    "max": 94,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:54",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 90,
+    "max": 93,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:55",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 90.67,
+    "max": 94,
+    "min": 89,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:56",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 88.67,
+    "max": 91,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:57",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 88,
+    "max": 91,
+    "min": 85,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:58",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 90.33,
+    "max": 98,
+    "min": 85,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:59",
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "avg": 99.72,
+    "max": 101.1,
+    "min": 98.9,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:00",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.88,
+    "max": 100,
+    "min": 97.5,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:01",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.27,
+    "max": 99.7,
+    "min": 98.6,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:02",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.38,
+    "max": 102.3,
+    "min": 97,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:03",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.95,
+    "max": 101.5,
+    "min": 98.3,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:04",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 100.3,
+    "max": 101.4,
+    "min": 98.9,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:05",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.02,
+    "max": 99.5,
+    "min": 96.9,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:06",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.7,
+    "max": 101.2,
+    "min": 97.9,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:07",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.42,
+    "max": 100.7,
+    "min": 97.6,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:08",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.02,
+    "max": 101.3,
+    "min": 97.5,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:09",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99,
+    "max": 101.2,
+    "min": 96.6,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:10",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.85,
+    "max": 100.6,
+    "min": 96.4,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:11",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.7,
+    "max": 100.8,
+    "min": 97.8,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:12",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.82,
+    "max": 100.5,
+    "min": 97.9,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:13",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.88,
+    "max": 100.8,
+    "min": 99.2,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:14",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.58,
+    "max": 99.8,
+    "min": 97.4,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:15",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98,
+    "max": 98.7,
+    "min": 97.4,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:16",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.95,
+    "max": 101.3,
+    "min": 97.3,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:17",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.95,
+    "max": 101.8,
+    "min": 98.9,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:18",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.08,
+    "max": 100.1,
+    "min": 97.6,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:19",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.8,
+    "max": 101.5,
+    "min": 97.7,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:20",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.42,
+    "max": 99.7,
+    "min": 99,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:21",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 100.22,
+    "max": 101.3,
+    "min": 99.4,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:22",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.52,
+    "max": 101.4,
+    "min": 97.8,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:23",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.58,
+    "max": 100.3,
+    "min": 97,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:24",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.72,
+    "max": 100.3,
+    "min": 97.6,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:25",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.95,
+    "max": 102,
+    "min": 96.1,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:26",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.85,
+    "max": 101.3,
+    "min": 98.5,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:27",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.1,
+    "max": 100.3,
+    "min": 96.7,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:28",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.98,
+    "max": 101.8,
+    "min": 98.3,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:29",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.75,
+    "max": 100.6,
+    "min": 97.7,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:30",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.85,
+    "max": 100.6,
+    "min": 97.8,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:31",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 100.25,
+    "max": 102.9,
+    "min": 99.2,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:32",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.3,
+    "max": 101.3,
+    "min": 97.3,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:33",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.72,
+    "max": 101.1,
+    "min": 96.3,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:34",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.02,
+    "max": 99.8,
+    "min": 97.1,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:35",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.5,
+    "max": 99.2,
+    "min": 97.4,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:36",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.52,
+    "max": 99.9,
+    "min": 99.1,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:37",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.78,
+    "max": 100.9,
+    "min": 96.7,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:38",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 100,
+    "max": 101.6,
+    "min": 98.4,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:39",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  }
+,
+  {
+    "avg": 99.85,
+    "max": 101.4,
+    "min": 98.5,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:40",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 100.1,
+    "max": 101.1,
+    "min": 98.6,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:41",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.92,
+    "max": 99.4,
+    "min": 98.3,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:42",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 100.08,
+    "max": 101.3,
+    "min": 98.4,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:43",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.25,
+    "max": 100.2,
+    "min": 95.8,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:44",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.98,
+    "max": 100.8,
+    "min": 96.4,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:45",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.72,
+    "max": 99.6,
+    "min": 98.2,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:46",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 97.62,
+    "max": 99.4,
+    "min": 95.7,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:47",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.12,
+    "max": 98.4,
+    "min": 97.7,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:48",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 100.3,
+    "max": 102.1,
+    "min": 98.9,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:49",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.65,
+    "max": 100.3,
+    "min": 97.2,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:50",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.18,
+    "max": 100.4,
+    "min": 98.2,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:51",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.62,
+    "max": 102.5,
+    "min": 96.6,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:52",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.55,
+    "max": 100.1,
+    "min": 97.2,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:53",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.25,
+    "max": 102.1,
+    "min": 97.8,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:54",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.38,
+    "max": 101.5,
+    "min": 98.2,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:55",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 97.9,
+    "max": 98.8,
+    "min": 95.8,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:56",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.35,
+    "max": 100.6,
+    "min": 97.5,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:57",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 99.02,
+    "max": 101.6,
+    "min": 97.8,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:58",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 98.75,
+    "max": 99.7,
+    "min": 97.5,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:59",
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "avg": 86.22,
+    "max": 118,
+    "min": 56,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:00",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 82.42,
+    "max": 110,
+    "min": 57,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:01",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 87.98,
+    "max": 121,
+    "min": 56,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:02",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 86.32,
+    "max": 117,
+    "min": 56,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:03",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 83.8,
+    "max": 109,
+    "min": 61,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:04",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 81.23,
+    "max": 114,
+    "min": 61,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:05",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 84.73,
+    "max": 113,
+    "min": 58,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:06",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 86.17,
+    "max": 114,
+    "min": 59,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:07",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 83.5,
+    "max": 104,
+    "min": 61,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:08",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 84.67,
+    "max": 114,
+    "min": 57,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:09",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 86.53,
+    "max": 116,
+    "min": 61,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:10",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 84.48,
+    "max": 109,
+    "min": 58,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:11",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 82.72,
+    "max": 112,
+    "min": 35,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:12",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 85.12,
+    "max": 122,
+    "min": 54,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:13",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 86.22,
+    "max": 116,
+    "min": 64,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:14",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 85.77,
+    "max": 114,
+    "min": 58,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:15",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 86.67,
+    "max": 108,
+    "min": 58,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:16",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 86.98,
+    "max": 106,
+    "min": 62,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:17",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 83.28,
+    "max": 108,
+    "min": 49,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:18",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 83.77,
+    "max": 112,
+    "min": 60,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:19",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 86.25,
+    "max": 118,
+    "min": 53,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:20",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 83.27,
+    "max": 111,
+    "min": 60,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:21",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 83.83,
+    "max": 111,
+    "min": 59,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:22",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 85.98,
+    "max": 110,
+    "min": 56,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:23",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 82.65,
+    "max": 105,
+    "min": 57,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:24",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 86.02,
+    "max": 108,
+    "min": 56,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:25",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 86.55,
+    "max": 120,
+    "min": 59,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:26",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 86.93,
+    "max": 111,
+    "min": 64,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:27",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 82.73,
+    "max": 113,
+    "min": 46,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:28",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 85.03,
+    "max": 117,
+    "min": 61,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:29",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 84.78,
+    "max": 110,
+    "min": 61,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:30",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 84.7,
+    "max": 107,
+    "min": 57,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:31",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 84.5,
+    "max": 114,
+    "min": 56,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:32",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 81.97,
+    "max": 118,
+    "min": 62,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:33",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 86.3,
+    "max": 109,
+    "min": 60,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:34",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 83.13,
+    "max": 108,
+    "min": 58,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:35",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 84.77,
+    "max": 112,
+    "min": 60,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:36",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 85.65,
+    "max": 109,
+    "min": 47,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:37",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 85.42,
+    "max": 109,
+    "min": 62,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:38",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 84.55,
+    "max": 112,
+    "min": 57,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:39",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 82.5,
+    "max": 105,
+    "min": 58,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:40",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 83.22,
+    "max": 111,
+    "min": 61,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:41",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 86.12,
+    "max": 114,
+    "min": 63,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:42",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 86.08,
+    "max": 114,
+    "min": 54,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:43",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 85.43,
+    "max": 117,
+    "min": 48,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:44",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 84.1,
+    "max": 112,
+    "min": 55,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:45",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 84.07,
+    "max": 111,
+    "min": 56,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:46",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 82.52,
+    "max": 103,
+    "min": 61,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:47",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 85.25,
+    "max": 118,
+    "min": 59,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:48",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 87.48,
+    "max": 117,
+    "min": 71,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:49",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 85.7,
+    "max": 112,
+    "min": 62,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:50",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 84.08,
+    "max": 106,
+    "min": 55,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:51",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 83.9,
+    "max": 111,
+    "min": 52,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:52",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 82.05,
+    "max": 102,
+    "min": 60,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:53",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 86.23,
+    "max": 121,
+    "min": 55,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:54",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 83.65,
+    "max": 110,
+    "min": 61,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:55",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 83.53,
+    "max": 104,
+    "min": 60,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:56",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 84.4,
+    "max": 120,
+    "min": 48,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:57",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 86.83,
+    "max": 110,
+    "min": 60,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:58",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 84.28,
+    "max": 111,
+    "min": 63,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:59",
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "avg": 90.8,
+    "max": 92,
+    "min": 88,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:00",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 90.6,
+    "max": 92,
+    "min": 88,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:01",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 89.33,
+    "max": 95,
+    "min": 84,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:02",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 92,
+    "max": 96,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:03",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 87.67,
+    "max": 93,
+    "min": 82,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:04",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 90.17,
+    "max": 98,
+    "min": 84,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:05",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 88.33,
+    "max": 93,
+    "min": 84,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:06",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 87.33,
+    "max": 96,
+    "min": 81,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:07",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 89,
+    "max": 91,
+    "min": 88,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:08",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 87.83,
+    "max": 92,
+    "min": 85,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:09",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 90.33,
+    "max": 93,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:10",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 89.67,
+    "max": 94,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:11",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 90.5,
+    "max": 94,
+    "min": 88,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:12",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 91,
+    "max": 94,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:13",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 90.17,
+    "max": 95,
+    "min": 88,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:14",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 89.17,
+    "max": 93,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:15",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 91.33,
+    "max": 94,
+    "min": 88,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:16",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 91,
+    "max": 94,
+    "min": 89,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:17",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 91.33,
+    "max": 93,
+    "min": 90,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:18",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 89.17,
+    "max": 93,
+    "min": 82,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:19",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 90.33,
+    "max": 94,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:20",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 89.5,
+    "max": 94,
+    "min": 85,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:21",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 90.5,
+    "max": 94,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:22",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 88.83,
+    "max": 95,
+    "min": 84,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:23",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 88,
+    "max": 90,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:24",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 89,
+    "max": 92,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:25",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 87.33,
+    "max": 91,
+    "min": 85,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:26",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 92.33,
+    "max": 96,
+    "min": 90,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:27",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 90.67,
+    "max": 95,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:28",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 89.67,
+    "max": 93,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:29",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 91.33,
+    "max": 96,
+    "min": 88,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:30",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 88.83,
+    "max": 94,
+    "min": 83,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:31",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 87.17,
+    "max": 90,
+    "min": 84,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:32",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 88.67,
+    "max": 91,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:33",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 91.5,
+    "max": 93,
+    "min": 89,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:34",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 90,
+    "max": 93,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:35",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 88.33,
+    "max": 93,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:36",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 87.67,
+    "max": 92,
+    "min": 84,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:37",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 88.5,
+    "max": 95,
+    "min": 83,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:38",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 90.5,
+    "max": 93,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:39",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 89.17,
+    "max": 92,
+    "min": 85,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:40",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 87.67,
+    "max": 97,
+    "min": 82,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:41",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 89.67,
+    "max": 93,
+    "min": 88,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:42",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 89.67,
+    "max": 93,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:43",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 91.17,
+    "max": 96,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:44",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 90.33,
+    "max": 93,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:45",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 89,
+    "max": 91,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:46",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 89.67,
+    "max": 93,
+    "min": 85,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:47",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 91.33,
+    "max": 95,
+    "min": 84,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:48",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 89,
+    "max": 91,
+    "min": 88,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:49",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 91.33,
+    "max": 96,
+    "min": 85,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:50",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 89.5,
+    "max": 94,
+    "min": 84,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:51",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 89.67,
+    "max": 93,
+    "min": 85,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:52",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 89.33,
+    "max": 92,
+    "min": 85,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:53",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 89.5,
+    "max": 94,
+    "min": 83,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:54",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 90.33,
+    "max": 96,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:55",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 89.83,
+    "max": 95,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:56",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 90.5,
+    "max": 93,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:57",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 89.33,
+    "max": 92,
+    "min": 87,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:58",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 89.17,
+    "max": 92,
+    "min": 86,
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:59",
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "avg": 85.47,
+    "max": 119,
+    "min": 59,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:00",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 84.94,
+    "max": 109,
+    "min": 58,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:01",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 83.98,
+    "max": 115,
+    "min": 59,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:02",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 82.1,
+    "max": 112,
+    "min": 53,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:03",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 82.45,
+    "max": 109,
+    "min": 60,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:04",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 84.38,
+    "max": 111,
+    "min": 57,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:05",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 85.03,
+    "max": 108,
+    "min": 58,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:06",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 84.7,
+    "max": 108,
+    "min": 61,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:07",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 82.07,
+    "max": 106,
+    "min": 50,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:08",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 86.85,
+    "max": 110,
+    "min": 55,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:09",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 82.05,
+    "max": 116,
+    "min": 54,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:10",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 83.22,
+    "max": 115,
+    "min": 50,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:11",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 82.32,
+    "max": 119,
+    "min": 59,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:12",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 84.17,
+    "max": 106,
+    "min": 52,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:13",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 83.6,
+    "max": 106,
+    "min": 63,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:14",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 81.35,
+    "max": 118,
+    "min": 55,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:15",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 85.3,
+    "max": 123,
+    "min": 54,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:16",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 83.82,
+    "max": 108,
+    "min": 50,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:17",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 87.05,
+    "max": 125,
+    "min": 63,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:18",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 83.55,
+    "max": 111,
+    "min": 55,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:19",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 82.87,
+    "max": 117,
+    "min": 58,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:20",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 83.53,
+    "max": 112,
+    "min": 55,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:21",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 83.2,
+    "max": 107,
+    "min": 47,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:22",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 83.4,
+    "max": 111,
+    "min": 53,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:23",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 82.73,
+    "max": 104,
+    "min": 53,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:24",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 86.6,
+    "max": 108,
+    "min": 61,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:25",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 83.15,
+    "max": 106,
+    "min": 57,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:26",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 85.65,
+    "max": 123,
+    "min": 53,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:27",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 87.03,
+    "max": 107,
+    "min": 61,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:28",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 82.7,
+    "max": 117,
+    "min": 53,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:29",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 82.53,
+    "max": 106,
+    "min": 60,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:30",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 84.73,
+    "max": 115,
+    "min": 45,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:31",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 83.2,
+    "max": 105,
+    "min": 55,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:32",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 84.25,
+    "max": 111,
+    "min": 61,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:33",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 82.03,
+    "max": 104,
+    "min": 50,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:34",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 84.93,
+    "max": 110,
+    "min": 66,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:35",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 84.02,
+    "max": 117,
+    "min": 56,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:36",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 83.02,
+    "max": 106,
+    "min": 61,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:37",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 86.6,
+    "max": 110,
+    "min": 54,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:38",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 82.07,
+    "max": 113,
+    "min": 49,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:39",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 84.07,
+    "max": 118,
+    "min": 64,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:40",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 84.88,
+    "max": 115,
+    "min": 64,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:41",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 82.08,
+    "max": 123,
+    "min": 53,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:42",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 84.58,
+    "max": 105,
+    "min": 59,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:43",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 86.5,
+    "max": 111,
+    "min": 55,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:44",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 83.5,
+    "max": 109,
+    "min": 59,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:45",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 83.78,
+    "max": 116,
+    "min": 51,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:46",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 83.98,
+    "max": 113,
+    "min": 57,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:47",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 82.67,
+    "max": 124,
+    "min": 56,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:48",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 84.9,
+    "max": 109,
+    "min": 54,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:49",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 85.6,
+    "max": 106,
+    "min": 60,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:50",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 86.93,
+    "max": 113,
+    "min": 63,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:51",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 86.73,
+    "max": 119,
+    "min": 65,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:52",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 82.58,
+    "max": 114,
+    "min": 62,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:53",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 83.65,
+    "max": 111,
+    "min": 59,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:54",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 84.73,
+    "max": 110,
+    "min": 55,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:55",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 83.17,
+    "max": 105,
+    "min": 58,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:56",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 81.37,
+    "max": 105,
+    "min": 63,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:57",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 84.18,
+    "max": 111,
+    "min": 56,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:58",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 84.35,
+    "max": 104,
+    "min": 66,
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:59",
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "avg": 98.53,
+    "max": 99.5,
+    "min": 97.2,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:00",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.3,
+    "max": 98.9,
+    "min": 97.7,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:02",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.95,
+    "max": 100.6,
+    "min": 96.9,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:03",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 100.08,
+    "max": 102.5,
+    "min": 97.6,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:04",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99.22,
+    "max": 100,
+    "min": 98.4,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:05",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.92,
+    "max": 101,
+    "min": 97.3,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:06",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99.72,
+    "max": 100.7,
+    "min": 98.6,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:07",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.98,
+    "max": 101.2,
+    "min": 97.9,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:08",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99,
+    "max": 100.3,
+    "min": 97.2,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:09",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99.72,
+    "max": 100.1,
+    "min": 99,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:10",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 97.85,
+    "max": 102.3,
+    "min": 93.9,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:11",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.42,
+    "max": 99.4,
+    "min": 97.9,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:12",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99.32,
+    "max": 100.1,
+    "min": 98.5,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:13",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.92,
+    "max": 100,
+    "min": 98.1,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:14",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 97.72,
+    "max": 98.1,
+    "min": 97.4,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:15",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99.68,
+    "max": 100.5,
+    "min": 98.3,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:16",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.15,
+    "max": 100.3,
+    "min": 95.9,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:17",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99.18,
+    "max": 100.5,
+    "min": 97.9,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:18",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99.78,
+    "max": 101.4,
+    "min": 98.5,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:19",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.98,
+    "max": 100.9,
+    "min": 98,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:20",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98,
+    "max": 99.3,
+    "min": 96.1,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:21",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99.32,
+    "max": 103,
+    "min": 97.2,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:22",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99.72,
+    "max": 101.8,
+    "min": 97.2,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:23",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.7,
+    "max": 101,
+    "min": 96.4,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:24",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 97.1,
+    "max": 98.2,
+    "min": 96.2,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:25",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.48,
+    "max": 100.1,
+    "min": 97.1,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:26",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.35,
+    "max": 99.6,
+    "min": 96.7,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:27",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 100,
+    "max": 102,
+    "min": 98.4,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:28",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.5,
+    "max": 100.3,
+    "min": 97.6,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:29",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99.92,
+    "max": 101,
+    "min": 98.4,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:30",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.42,
+    "max": 100,
+    "min": 95.4,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:31",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.68,
+    "max": 100.7,
+    "min": 95.8,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:32",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99.75,
+    "max": 101.2,
+    "min": 98.5,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:33",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.32,
+    "max": 99.1,
+    "min": 96.9,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:34",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99.25,
+    "max": 102.7,
+    "min": 96.7,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:35",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99.32,
+    "max": 102.1,
+    "min": 97.4,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:36",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99.2,
+    "max": 100,
+    "min": 98.3,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:37",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.92,
+    "max": 100.4,
+    "min": 98.2,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:38",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99.92,
+    "max": 101.5,
+    "min": 97.6,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:39",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.28,
+    "max": 99.3,
+    "min": 97.7,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:40",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.8,
+    "max": 99.6,
+    "min": 98.1,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:41",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.18,
+    "max": 100.2,
+    "min": 95.8,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:42",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.9,
+    "max": 100,
+    "min": 97.8,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:43",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.35,
+    "max": 99.7,
+    "min": 97.1,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:44",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 97.68,
+    "max": 98.7,
+    "min": 97.1,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:45",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99.45,
+    "max": 101.7,
+    "min": 97,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:46",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99.18,
+    "max": 100.1,
+    "min": 97.2,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:47",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.82,
+    "max": 99.5,
+    "min": 98,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:48",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99.3,
+    "max": 102,
+    "min": 96.6,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:49",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99.42,
+    "max": 100.7,
+    "min": 98.3,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:50",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  }
+,
+  {
+    "avg": 100.68,
+    "max": 101.3,
+    "min": 100,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:51",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99.8,
+    "max": 100.4,
+    "min": 99,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:52",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 99.58,
+    "max": 100.4,
+    "min": 98.4,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:53",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 100,
+    "max": 101,
+    "min": 98.5,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:54",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.68,
+    "max": 101.1,
+    "min": 96.2,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:55",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.4,
+    "max": 102.4,
+    "min": 96.5,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:56",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.25,
+    "max": 101.1,
+    "min": 96.5,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:57",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.55,
+    "max": 99.7,
+    "min": 97.2,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:58",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "avg": 98.8,
+    "max": 100.7,
+    "min": 97.2,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:59",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  }
+]

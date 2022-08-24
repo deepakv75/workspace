@@ -3,7 +3,7 @@
         {
             "rule_no" : "Rule_101",
             "type": "HeartRate",
-            "avg_min": 58,
+            "avg_min": 60,
             "avg_max": 110,
             "trigger_count" : 5
         },
@@ -17,9 +17,9 @@
         {
             "rule_no" : "Rule_103",
             "type": "Temperature",
-            "avg_min": 97,
+            "avg_min": 98,
             "avg_max": 102,
-            "trigger_count" : 5
+            "trigger_count" : 4
         }
     ]
 }

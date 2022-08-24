@@ -1,0 +1,178 @@
+[
+  {
+    "breach_type": "min",
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:13",
+    "start_time": "2022-08-24 22:13",
+    "trigger_count": 5,
+    "end_time": "2022-08-24 22:17",
+    "rule_no": "Rule_102",
+    "breach_value": 87,
+    "deviceid_sensortype": "BSM_G102#SPO2"
+  },
+  {
+    "breach_type": "min",
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:06",
+    "start_time": "2022-08-24 22:06",
+    "trigger_count": 4,
+    "end_time": "2022-08-24 22:09",
+    "rule_no": "Rule_103",
+    "breach_value": 98,
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "breach_type": "min",
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:10",
+    "start_time": "2022-08-24 22:10",
+    "trigger_count": 4,
+    "end_time": "2022-08-24 22:13",
+    "rule_no": "Rule_103",
+    "breach_value": 98,
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "breach_type": "min",
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:23",
+    "start_time": "2022-08-24 22:23",
+    "trigger_count": 4,
+    "end_time": "2022-08-24 22:26",
+    "rule_no": "Rule_103",
+    "breach_value": 98,
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "breach_type": "min",
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:33",
+    "start_time": "2022-08-24 22:33",
+    "trigger_count": 4,
+    "end_time": "2022-08-24 22:36",
+    "rule_no": "Rule_103",
+    "breach_value": 98,
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "breach_type": "min",
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:56",
+    "start_time": "2022-08-24 22:56",
+    "trigger_count": 4,
+    "end_time": "2022-08-24 22:59",
+    "rule_no": "Rule_103",
+    "breach_value": 98,
+    "deviceid_sensortype": "BSM_G102#Temperature"
+  },
+  {
+    "breach_type": "min",
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:22",
+    "start_time": "2022-08-24 22:22",
+    "trigger_count": 5,
+    "end_time": "2022-08-24 22:26",
+    "rule_no": "Rule_101",
+    "breach_value": 60,
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "breach_type": "max",
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:41",
+    "start_time": "2022-08-24 22:41",
+    "trigger_count": 5,
+    "end_time": "2022-08-24 22:45",
+    "rule_no": "Rule_101",
+    "breach_value": 110,
+    "deviceid_sensortype": "BSM_G101#HeartRate"
+  },
+  {
+    "breach_type": "min",
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:36",
+    "start_time": "2022-08-24 22:36",
+    "trigger_count": 5,
+    "end_time": "2022-08-24 22:40",
+    "rule_no": "Rule_102",
+    "breach_value": 87,
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "breach_type": "min",
+    "datatype": "SPO2",
+    "timestamp": "2022-08-24 22:50",
+    "start_time": "2022-08-24 22:50",
+    "trigger_count": 5,
+    "end_time": "2022-08-24 22:54",
+    "rule_no": "Rule_102",
+    "breach_value": 87,
+    "deviceid_sensortype": "BSM_G101#SPO2"
+  },
+  {
+    "breach_type": "min",
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:08",
+    "start_time": "2022-08-24 22:08",
+    "trigger_count": 5,
+    "end_time": "2022-08-24 22:12",
+    "rule_no": "Rule_101",
+    "breach_value": 60,
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "breach_type": "min",
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:19",
+    "start_time": "2022-08-24 22:19",
+    "trigger_count": 5,
+    "end_time": "2022-08-24 22:23",
+    "rule_no": "Rule_101",
+    "breach_value": 60,
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "breach_type": "min",
+    "datatype": "HeartRate",
+    "timestamp": "2022-08-24 22:42",
+    "start_time": "2022-08-24 22:42",
+    "trigger_count": 5,
+    "end_time": "2022-08-24 22:46",
+    "rule_no": "Rule_101",
+    "breach_value": 60,
+    "deviceid_sensortype": "BSM_G102#HeartRate"
+  },
+  {
+    "breach_type": "min",
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:21",
+    "start_time": "2022-08-24 22:21",
+    "trigger_count": 4,
+    "end_time": "2022-08-24 22:24",
+    "rule_no": "Rule_103",
+    "breach_value": 98,
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "breach_type": "min",
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:42",
+    "start_time": "2022-08-24 22:42",
+    "trigger_count": 4,
+    "end_time": "2022-08-24 22:45",
+    "rule_no": "Rule_103",
+    "breach_value": 98,
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "breach_type": "min",
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:55",
+    "start_time": "2022-08-24 22:55",
+    "trigger_count": 4,
+    "end_time": "2022-08-24 22:58",
+    "rule_no": "Rule_103",
+    "breach_value": 98,
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  }
+]
