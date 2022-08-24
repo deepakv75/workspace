@@ -48,7 +48,7 @@ class AlertDataModel:
                     trigger_min_counter=0
                     #current_time = str(datetime.datetime.now())
                     data = {
-                            'deviceid' : deviceid,
+                            'deviceid_sensortype' : deviceid+"#"+sensortype,
                             'timestamp' : data['timestamp'],
                             'datatype' : sensortype,
                             'rule_no' :  rule_no,
