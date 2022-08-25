@@ -39,6 +39,7 @@ class AggregateModel:
         # Iterating the raw_data and clubbig together minute by minute data in a groupby object of itertools 
         items_by_minute = itertools.groupby(raw_data, key=lambda x: x["timestamp"][:16])
 
+        list_of_values=[]
         # Looping the items_by_minute, aggregating and putting items in "bsm_agg_data" table
         for minute, items in items_by_minute:
             values_per_minute = [item["value"] for item in items]
@@ -53,7 +54,9 @@ class AggregateModel:
                     'min' : min_value,
                     'max' : max_value
                     }
-            self._db.insert_single_data(data)
+            #self._db.insert_single_data(data)
+            list_of_values.append(data)
+        self._db.insert_all(list_of_values, 'deviceid_sensortype', 'timestamp')
 
     # This function is use to aggregate data for all the sensors of all the devices with in the time range 
     def aggregate_all(self, deviceids, starttime, endtime):
