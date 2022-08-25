@@ -1,0 +1,12 @@
+Aggregating data for device BSM_G101
+--- 9.264032125473022 seconds ---
+Aggregating data for device BSM_G102
+--- 7.8866798877716064 seconds ---
+Processing rules for device BSM_G101
+Alert for device_id BSM_G101 on rule Rule_101 starting at 2022-08-24 22:41 with breach type max
+Alert for device_id BSM_G101 on rule Rule_102 starting at 2022-08-24 22:36 with breach type min
+Alert for device_id BSM_G101 on rule Rule_102 starting at 2022-08-24 22:50 with breach type min
+--- 3.0295488834381104 seconds ---
+Processing rules for device BSM_G102
+Alert for device_id BSM_G102 on rule Rule_102 starting at 2022-08-24 22:13 with breach type min
+--- 1.7412469387054443 seconds ---
