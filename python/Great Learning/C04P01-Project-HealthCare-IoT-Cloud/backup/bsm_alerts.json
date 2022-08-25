@@ -145,6 +145,17 @@
   {
     "breach_type": "min",
     "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:01",
+    "start_time": "2022-08-24 22:01",
+    "trigger_count": 4,
+    "end_time": "2022-08-24 22:04",
+    "rule_no": "Rule_103",
+    "breach_value": 98,
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
+    "breach_type": "min",
+    "datatype": "Temperature",
     "timestamp": "2022-08-24 22:21",
     "start_time": "2022-08-24 22:21",
     "trigger_count": 4,

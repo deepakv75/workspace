@@ -35,24 +35,24 @@
 
     #### Output
     <br />  
-    Aggregating data for device BSM_G101<br />
-    Aggregating data for device BSM_G102<br />
-    Processing rules for device BSM_G101<br />
-    Alert for device_id BSM_G101 on rule Rule_101 starting at 2022-08-24 22:22 with breach type min<br /> 
-    Alert for device_id BSM_G101 on rule Rule_101 starting at 2022-08-24 22:41 with breach type max<br /> 
-    Alert for device_id BSM_G101 on rule Rule_102 starting at 2022-08-24 22:36 with breach type min<br />
-    Alert for device_id BSM_G101 on rule Rule_102 starting at 2022-08-24 22:50 with breach type min<br /> 
-    Alert for device_id BSM_G101 on rule Rule_103 starting at 2022-08-24 22:21 with breach type min<br />
-    Alert for device_id BSM_G101 on rule Rule_103 starting at 2022-08-24 22:42 with breach type min<br />
-    Alert for device_id BSM_G101 on rule Rule_103 starting at 2022-08-24 22:55 with breach type min<br /> 
-    Processing rules for device BSM_G102<br />
-    Alert for device_id BSM_G102 on rule Rule_101 starting at 2022-08-24 22:08 with breach type min<br />
-    Alert for device_id BSM_G102 on rule Rule_101 starting at 2022-08-24 22:19 with breach type min<br />
-    Alert for device_id BSM_G102 on rule Rule_101 starting at 2022-08-24 22:42 with breach type min<br />
-    Alert for device_id BSM_G102 on rule Rule_102 starting at 2022-08-24 22:13 with breach type min<br />
-    Alert for device_id BSM_G102 on rule Rule_103 starting at 2022-08-24 22:06 with breach type min<br />
-    Alert for device_id BSM_G102 on rule Rule_103 starting at 2022-08-24 22:10 with breach type min<br />
-    Alert for device_id BSM_G102 on rule Rule_103 starting at 2022-08-24 22:23 with breach type min<br />
-    Alert for device_id BSM_G102 on rule Rule_103 starting at 2022-08-24 22:33 with breach type min<br />
-    Alert for device_id BSM_G102 on rule Rule_103 starting at 2022-08-24 22:56 with breach type min<br />
-    
+    Aggregating data for device BSM_G101 <br />  
+    Aggregating data for device BSM_G102 <br />  
+    Processing rules for device BSM_G101 <br />  
+    Alert for device_id BSM_G101 on rule Rule_101 starting at 2022-08-24 22:22 with breach type min <br />  
+    Alert for device_id BSM_G101 on rule Rule_101 starting at 2022-08-24 22:41 with breach type max <br />  
+    Alert for device_id BSM_G101 on rule Rule_102 starting at 2022-08-24 22:36 with breach type min <br />  
+    Alert for device_id BSM_G101 on rule Rule_102 starting at 2022-08-24 22:50 with breach type min <br />  
+    Alert for device_id BSM_G101 on rule Rule_103 starting at 2022-08-24 22:01 with breach type min <br />  
+    Alert for device_id BSM_G101 on rule Rule_103 starting at 2022-08-24 22:21 with breach type min <br />  
+    Alert for device_id BSM_G101 on rule Rule_103 starting at 2022-08-24 22:42 with breach type min <br />  
+    Alert for device_id BSM_G101 on rule Rule_103 starting at 2022-08-24 22:55 with breach type min <br />  
+    Processing rules for device BSM_G102 <br />  
+    Alert for device_id BSM_G102 on rule Rule_101 starting at 2022-08-24 22:08 with breach type min <br />  
+    Alert for device_id BSM_G102 on rule Rule_101 starting at 2022-08-24 22:19 with breach type min <br />  
+    Alert for device_id BSM_G102 on rule Rule_101 starting at 2022-08-24 22:42 with breach type min <br />  
+    Alert for device_id BSM_G102 on rule Rule_102 starting at 2022-08-24 22:13 with breach type min <br />  
+    Alert for device_id BSM_G102 on rule Rule_103 starting at 2022-08-24 22:06 with breach type min <br />  
+    Alert for device_id BSM_G102 on rule Rule_103 starting at 2022-08-24 22:10 with breach type min <br />  
+    Alert for device_id BSM_G102 on rule Rule_103 starting at 2022-08-24 22:23 with breach type min <br />  
+    Alert for device_id BSM_G102 on rule Rule_103 starting at 2022-08-24 22:33 with breach type min <br />  
+    Alert for device_id BSM_G102 on rule Rule_103 starting at 2022-08-24 22:56 with breach type min <br />  

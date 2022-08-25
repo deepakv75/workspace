@@ -2409,6 +2409,14 @@
     "deviceid_sensortype": "BSM_G101#Temperature"
   },
   {
+    "avg": 98.75,
+    "max": 100.6,
+    "min": 97,
+    "datatype": "Temperature",
+    "timestamp": "2022-08-24 22:01",
+    "deviceid_sensortype": "BSM_G101#Temperature"
+  },
+  {
     "avg": 98.3,
     "max": 98.9,
     "min": 97.7,
@@ -2791,7 +2799,8 @@
     "datatype": "Temperature",
     "timestamp": "2022-08-24 22:49",
     "deviceid_sensortype": "BSM_G101#Temperature"
-  },
+  }
+,
   {
     "avg": 99.42,
     "max": 100.7,
@@ -2799,8 +2808,7 @@
     "datatype": "Temperature",
     "timestamp": "2022-08-24 22:50",
     "deviceid_sensortype": "BSM_G101#Temperature"
-  }
-,
+  },
   {
     "avg": 100.68,
     "max": 101.3,
