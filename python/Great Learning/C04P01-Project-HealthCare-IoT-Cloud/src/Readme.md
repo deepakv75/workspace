@@ -4,11 +4,11 @@
 
 * **Database.py** - This file is the Database class file to perform all Database operation on DynamoDB.
 * **RawDataModel.py** - This file is the Model class for performing the operations on "bsm_data" table. This will process the raw data that was created and pushed in the "bsm_data" table by BedSideMonitor.py
-* **AggregateModel.py** - This file is the Model class for performing the operations on "bsm_agg_data" table. This file will have implementationrelated to theaggregation on the raw data.
-* **AlertDataModel.py** - This file is the Model class for performing the operations on "bsm_agg_data" table. This is a file that will accessthe created rules and willdetect the anomaly values based on the parsed rule. The detected output willthen be pushed in the "bsm_alerts".
-* **Main.py** - This file is main execution file to aggregate data and generates alerts for particular device and a particular sensor type with in the time range.
+* **AggregateModel.py** - This file is the Model class for performing the operations on "bsm_agg_data" table. This file will have implementation related to the aggregation on the raw data.
+* **AlertDataModel.py** - This file is the Model class for performing the operations on "bsm_agg_data" table. This is a file that will access the created rules and will detect the anomaly values based on the parsed rule. The detected output will then be pushed in the "bsm_alerts".
+* **Main.py** - This file is main execution file to aggregate data and generates alerts for particular sensortype for a particular device with in the time range.
 * **BedSideMonitor-BSM-G101.py** - This file is to generate random sensor data for each senortype for device "BSM-G101" and pushed to "bsm_data".
-* **BedSideMonitor-BSM-G102.py** - This file is to generate random sensor data for each senortype for device "BSM-G101" and pushed to "bsm_data".
+* **BedSideMonitor-BSM-G102.py** - This file is to generate random sensor data for each senortype for device "BSM-G102" and pushed to "bsm_data".
 * **rules.json** - This file contains all the rules for different sensor type with their min and max threshold value along with breach trigger_count to generate alerts.
 * **actual_output.txt** - This file contains the actual output after running the Main.py.
 * **ACSE_MAR22_DEEPAK_VERMA_PROJECT1.pdf** - This file contains all the screenshorts of AWS implementation of the project in different sections
