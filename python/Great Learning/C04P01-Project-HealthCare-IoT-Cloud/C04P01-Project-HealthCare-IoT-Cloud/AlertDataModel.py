@@ -67,7 +67,7 @@ class AlertDataModel:
     def _send_alert(self, deviceid, sensortype, current_trigger_count, max_trigger_count, rule_no, breach_type, breach_value, breach_start_time, breach_end_time):
         print(f"Alert for device_id {deviceid} on rule {rule_no} starting at {breach_start_time} with breach type {breach_type}")
         data = {
-                'deviceid_sensortype' : deviceid+"#"+sensortype,
+                'deviceid_sensortype_ruletype' : deviceid+"#"+sensortype+"#"+breach_type,
                 'timestamp' :breach_start_time,
                 'datatype' : sensortype,
                 'rule_no' :  rule_no,
