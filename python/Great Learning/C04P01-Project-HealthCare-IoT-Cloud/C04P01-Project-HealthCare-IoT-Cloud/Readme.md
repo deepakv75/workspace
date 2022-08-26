@@ -31,7 +31,7 @@
     <br />   
     #### Run the project (ex - time range "2022-08-24 22:00:00" to "2022-08-24 23:00:00")
 
-    ```> python3 main.py```
+    ```> python3 Main.py```
 
     #### Output
     <br />  
