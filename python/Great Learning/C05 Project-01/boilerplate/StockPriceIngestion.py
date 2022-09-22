@@ -1,51 +1,31 @@
-from datetime import datetime
-import yfinance as yf
-import datetime
+import json
 import boto3
+import sys
+import yfinance as yf
 
+import time
+import random
+import datetime
+
+
+# Your goal is to get per-hour stock price data for a time range for the ten stocks specified in the doc. 
+# Further, you should call the static info api for the stocks to get their current 52WeekHigh and 52WeekLow values.
+# You should craft individual data records with information about the stockid, price, price timestamp, 52WeekHigh and 52WeekLow values and push them individually on the Kinesis stream
+
+kinesis = boto3.client('kinesis', region_name = "us-east-1") #Modify this line of code according to your requirement.
 
 today = datetime.date.today()
 yesterday = datetime.date.today() - datetime.timedelta(1)
 
-#stocks=["MSFT", "MVIS", "GOOG", "SPOT", "INO", "OCGN", "ABML", "RLLCF", "JNJ", "PSFE"]
-
 # Example of pulling the data between 2 dates from yfinance API
-#df1 = yf.download(stocks, start=yesterday, end=today, interval='1h', group_by=stocks)
-#print(df1.items())
-#for date, row in df1.T.items():
-#    print("date-",date.replace(tzinfo=None),"row-",row['MSFT']['Close'])'
-    
-    
-stocks=["MSFT", "MVIS", "GOOG", "SPOT", "INO", "OCGN", "ABML", "RLLCF", "JNJ", "PSFE"]
-df1 = yf.download(stocks, start=yesterday, end=today, interval='1h')
-#df2 = yf.Tickers(stocks)
+data = yf.download("MSFT", start= yesterday, end= today, interval = '1h' )
 
-for stock in stocks:
-    #print(df1['Close'][stock])
-    df2 = yf.Ticker(stock)
-    #fiftyTwoWeekHigh=df2.tickers[stock].info['fiftyTwoWeekHigh']
-    #fiftyTwoWeekLow=df2.tickers[stock].info['fiftyTwoWeekLow']
-    fiftyTwoWeekHigh=df2.info['fiftyTwoWeekHigh']
-    fiftyTwoWeekLow=df2.info['fiftyTwoWeekLow']
-    for date,row in df1['Close'][stock].items():
-        #print(type(date))
-        #timestamp=date.to_pydatetime().strftime("%Y-%m-%d %H:%M:%S")
-        timestamp=str(date.to_pydatetime().replace(tzinfo=None))
-        price=row
-        data = { 
-                    'timestamp' : timestamp,
-                     'stock_id' : stock,
-                     'price' : format(round(price,2),".2f"),
-                     '52weekhigh' : format(round(fiftyTwoWeekHigh,2),".2f"),
-                     'fifty_week_low' : format(round(fiftyTwoWeekLow,2),".2f")
-                }
-        print(data)
+## Add code to pull the data for the stocks specified in the doc
 
-        #putting data in kinesis
-        kinesis = boto3.client('kinesis', region_name = "us-east-1")
-        kinesis.put_record(StreamName='stock_data_stream_kinesis',
-                       Data=json.dumps(data),
-                       PartitionKey=stock)
 
+## Add additional code to call 'info' API to get 52WeekHigh and 52WeekLow refering this this link - https://pypi.org/project/yfinance/
+
+
+## Add your code here to push data records to Kinesis stream.
 
 
