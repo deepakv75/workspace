@@ -1,0 +1,116 @@
+{
+    "Records": [
+      {
+        "kinesis": {
+          "partitionKey": "partitionKey-03",
+          "kinesisSchemaVersion": "1.0",
+          "data": "eyJ0aW1lc3RhbXAiOiAiMjAyMi0wOS0yMCAxNDozMDowMCIsICJzdG9ja19pZCI6ICJNU0ZUIiwgInByaWNlIjogIjI0Mi4yNiIsICJmaWZ0eV93ZWVrX2hpZ2giOiAiMzQ5LjY3IiwgImZpZnR5X3dlZWtfbG93IjogIjIzOC45MCJ9",
+          "sequenceNumber": "49545115243490985018280067714973144582180062593244200961",
+          "approximateArrivalTimestamp": 1428537600
+        },
+        "eventSource": "aws:kinesis",
+        "eventID": "shardId-000000000000:49545115243490985018280067714973144582180062593244200961",
+        "invokeIdentityArn": "arn:aws:iam::EXAMPLE",
+        "eventVersion": "1.0",
+        "eventName": "aws:kinesis:record",
+        "eventSourceARN": "arn:aws:kinesis:EXAMPLE",
+        "awsRegion": "us-east-1"
+      },
+      {
+        "kinesis": {
+          "partitionKey": "partitionKey-03",
+          "kinesisSchemaVersion": "1.0",
+          "data": "eyJ0aW1lc3RhbXAiOiAiMjAyMi0wOS0yMCAxNTozMDowMCIsICJzdG9ja19pZCI6ICJNU0ZUIiwgInByaWNlIjogIjI0Mi40NSIsICJmaWZ0eV93ZWVrX2hpZ2giOiAiMzQ5LjY3IiwgImZpZnR5X3dlZWtfbG93IjogIjIzOC45MCJ9",
+          "sequenceNumber": "49545115243490985018280067714973144582180062593244200961",
+          "approximateArrivalTimestamp": 1428537600
+        },
+        "eventSource": "aws:kinesis",
+        "eventID": "shardId-000000000000:49545115243490985018280067714973144582180062593244200961",
+        "invokeIdentityArn": "arn:aws:iam::EXAMPLE",
+        "eventVersion": "1.0",
+        "eventName": "aws:kinesis:record",
+        "eventSourceARN": "arn:aws:kinesis:EXAMPLE",
+        "awsRegion": "us-east-1"
+      },
+      {
+        "kinesis": {
+          "partitionKey": "partitionKey-03",
+          "kinesisSchemaVersion": "1.0",
+          "data": "eyJ0aW1lc3RhbXAiOiAiMjAyMi0wOS0yMSAwOTozMDowMCIsICJzdG9ja19pZCI6ICJNU0ZUIiwgInByaWNlIjogIjI0NC43MSIsICJmaWZ0eV93ZWVrX2hpZ2giOiAiMzQ5LjY3IiwgImZpZnR5X3dlZWtfbG93IjogIjIzOC45MCJ9",
+          "sequenceNumber": "49545115243490985018280067714973144582180062593244200961",
+          "approximateArrivalTimestamp": 1428537600
+        },
+        "eventSource": "aws:kinesis",
+        "eventID": "shardId-000000000000:49545115243490985018280067714973144582180062593244200961",
+        "invokeIdentityArn": "arn:aws:iam::EXAMPLE",
+        "eventVersion": "1.0",
+        "eventName": "aws:kinesis:record",
+        "eventSourceARN": "arn:aws:kinesis:EXAMPLE",
+        "awsRegion": "us-east-1"
+      },
+      {
+        "kinesis": {
+          "partitionKey": "partitionKey-03",
+          "kinesisSchemaVersion": "1.0",
+          "data": "eyJ0aW1lc3RhbXAiOiAiMjAyMi0wOS0yMSAxMDozMDowMCIsICJzdG9ja19pZCI6ICJNU0ZUIiwgInByaWNlIjogIjI0My44NCIsICJmaWZ0eV93ZWVrX2hpZ2giOiAiMzQ5LjY3IiwgImZpZnR5X3dlZWtfbG93IjogIjIzOC45MCJ9",
+          "sequenceNumber": "49545115243490985018280067714973144582180062593244200961",
+          "approximateArrivalTimestamp": 1428537600
+        },
+        "eventSource": "aws:kinesis",
+        "eventID": "shardId-000000000000:49545115243490985018280067714973144582180062593244200961",
+        "invokeIdentityArn": "arn:aws:iam::EXAMPLE",
+        "eventVersion": "1.0",
+        "eventName": "aws:kinesis:record",
+        "eventSourceARN": "arn:aws:kinesis:EXAMPLE",
+        "awsRegion": "us-east-1"
+      },
+      {
+        "kinesis": {
+          "partitionKey": "partitionKey-03",
+          "kinesisSchemaVersion": "1.0",
+          "data": "eyJ0aW1lc3RhbXAiOiAiMjAyMi0wOS0yMSAxMTozMDowMCIsICJzdG9ja19pZCI6ICJNU0ZUIiwgInByaWNlIjogIjI0NS4yMCIsICJmaWZ0eV93ZWVrX2hpZ2giOiAiMzQ5LjY3IiwgImZpZnR5X3dlZWtfbG93IjogIjIzOC45MCJ9",
+          "sequenceNumber": "49545115243490985018280067714973144582180062593244200961",
+          "approximateArrivalTimestamp": 1428537600
+        },
+        "eventSource": "aws:kinesis",
+        "eventID": "shardId-000000000000:49545115243490985018280067714973144582180062593244200961",
+        "invokeIdentityArn": "arn:aws:iam::EXAMPLE",
+        "eventVersion": "1.0",
+        "eventName": "aws:kinesis:record",
+        "eventSourceARN": "arn:aws:kinesis:EXAMPLE",
+        "awsRegion": "us-east-1"
+      },
+      {
+        "kinesis": {
+          "partitionKey": "partitionKey-03",
+          "kinesisSchemaVersion": "1.0",
+          "data": "eyJ0aW1lc3RhbXAiOiAiMjAyMi0wOS0yMSAxMjozMDowMCIsICJzdG9ja19pZCI6ICJNU0ZUIiwgInByaWNlIjogIjI0NS4wMyIsICJmaWZ0eV93ZWVrX2hpZ2giOiAiMzQ5LjY3IiwgImZpZnR5X3dlZWtfbG93IjogIjIzOC45MCJ9",
+          "sequenceNumber": "49545115243490985018280067714973144582180062593244200961",
+          "approximateArrivalTimestamp": 1428537600
+        },
+        "eventSource": "aws:kinesis",
+        "eventID": "shardId-000000000000:49545115243490985018280067714973144582180062593244200961",
+        "invokeIdentityArn": "arn:aws:iam::EXAMPLE",
+        "eventVersion": "1.0",
+        "eventName": "aws:kinesis:record",
+        "eventSourceARN": "arn:aws:kinesis:EXAMPLE",
+        "awsRegion": "us-east-1"
+      },
+      {
+        "kinesis": {
+          "partitionKey": "partitionKey-03",
+          "kinesisSchemaVersion": "1.0",
+          "data": "eyJ0aW1lc3RhbXAiOiAiMjAyMi0wOS0yMSAxMzozMDowMCIsICJzdG9ja19pZCI6ICJNU0ZUIiwgInByaWNlIjogIjI0MS44NiIsICJmaWZ0eV93ZWVrX2hpZ2giOiAiMzQ5LjY3IiwgImZpZnR5X3dlZWtfbG93IjogIjIzOC45MCJ9",
+          "sequenceNumber": "49545115243490985018280067714973144582180062593244200961",
+          "approximateArrivalTimestamp": 1428537600
+        },
+        "eventSource": "aws:kinesis",
+        "eventID": "shardId-000000000000:49545115243490985018280067714973144582180062593244200961",
+        "invokeIdentityArn": "arn:aws:iam::EXAMPLE",
+        "eventVersion": "1.0",
+        "eventName": "aws:kinesis:record",
+        "eventSourceARN": "arn:aws:kinesis:EXAMPLE",
+        "awsRegion": "us-east-1"
+      }
+    ]
+  }
