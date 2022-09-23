@@ -30,7 +30,7 @@
         3) Create a role 'store-pois-ec2-role' for EC2 and give a 'KinessiFullAccess' to role
         4) SSH to pem file downloaded.
         5) Run 'chmod 400 store-data-ec2-key.pem'
-        6) Run 'ssh -i store-pois-ec2-key.pem ubuntu@44.32.44.123'
+        6) Run 'ssh -i stock-pois-ec2-keys.pem ec2-user@ec2-54-226-204-236.compute-1.amazonaws.com'
         7) Run 'sudo yum update' in ssh after connecting
         8) Run 'sudo yum install python3-pip' to install pip
         9) Run 'pip3 install boto3' boto3 pkg for AWS
