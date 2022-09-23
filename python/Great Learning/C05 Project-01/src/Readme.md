@@ -57,4 +57,4 @@
 
     #### Output
     <br />  
-    ![output StockPriceIngestion.py!](/assets/images/2.a.png "StockPriceIngestion.py")
+    ![output StockPriceIngestion.py!](/assets/images/2a.png "StockPriceIngestion.py")
