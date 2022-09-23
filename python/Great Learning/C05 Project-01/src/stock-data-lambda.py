@@ -29,7 +29,7 @@ def lambda_handler(event, context):
             dynamodb = boto3.resource('dynamodb', region_name='us-east-1')
             
             # Creating dyamodb table object
-            stock_pois_table = dynamodb.Table('stock_pois')
+            stock_pois_table = dynamodb.Table('stock-pois')
             
             # Query dyamodb table for records already exist for the date for that stock
             query = stock_pois_table.query(
@@ -43,7 +43,7 @@ def lambda_handler(event, context):
                 sns = boto3.client('sns', region_name='us-east-1')
                 
                 # Topic ARN for SNS
-                topic_arn = "arn:aws:sns:us-east-1:848880885953:stock_poi_sns"
+                topic_arn = "arn:aws:sns:us-east-1:848880885953:stock-data-sns"
                 
                 # Creating and Formating the Message
                 sub = f"Stock POI found for stock : {stock_data['stockid']} at {stock_data['timestamp']}"

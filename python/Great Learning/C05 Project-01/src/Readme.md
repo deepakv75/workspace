@@ -1,58 +1,60 @@
-# C04P01-Project-HealthCare-IoT-Cloud
+# C05 - Project 1 - Finding Stock POI's
 
 ## Project Structure
 
-* **Database.py** - This file is the Database class file to perform all Database operation on DynamoDB.
-* **RawDataModel.py** - This file is the Model class for performing the operations on "bsm_data" table. This will process the raw data that was created and pushed in the "bsm_data" table by BedSideMonitor.py
-* **AggregateModel.py** - This file is the Model class for performing the operations on "bsm_agg_data" table. This file will have implementation related to the aggregation on the raw data.
-* **AlertDataModel.py** - This file is the Model class for performing the operations on "bsm_agg_data" table. This is a file that will access the created rules and will detect the anomaly values based on the parsed rule. The detected output will then be pushed in the "bsm_alerts".
-* **Main.py** - This file is main execution file to aggregate data and generates alerts for particular sensortype for a particular device with in the time range.
-* **BedSideMonitor-BSM-G101.py** - This file is to generate random sensor data for each senortype for device "BSM-G101" and pushed to "bsm_data".
-* **BedSideMonitor-BSM-G102.py** - This file is to generate random sensor data for each senortype for device "BSM-G102" and pushed to "bsm_data".
-* **rules.json** - This file contains all the rules for different sensor type with their min and max threshold value along with breach trigger_count to generate alerts.
-* **actual_output.txt** - This file contains the actual output after running the Main.py.
-* **ACSE_MAR22_DEEPAK_VERMA_PROJECT1.pdf** - This file contains all the screenshorts of AWS implementation of the project in different sections
-    *  Section - A 
-        1)	Screenshot of successfully create thing type
-        2)	Screenshot of successfully created group
-        3)	Screenshot of successfully created policy page
-        4)	Screenshot of successfully created thing
-    *  Section - B
-        1)	Screenshot of successfully created table to hold the raw data. (Empty table)
-        2)  Screenshot of successfully created table to hold the aggregated/ data. (Empty table)
-        3)  Screenshot of successfully created table to hold the anomaly data. (Empty table)
-    *  Section - C
-        1)	Screenshot of successfully created rule to push the raw data
-        2)  Screenshot of data available in the AWS MQTT
-    *  Section - D
-        1)	Screenshot of populated raw data in the table
-        2)  Screenshot of populated aggregated data in the table
-        3)  Screenshot of populated anomaly data in the table  
-    <br />   
-    #### Run the project (ex - time range "2022-08-24 22:00:00" to "2022-08-24 23:00:00")
+* **StockPriceIngestion.py** - This file is the producer file for the flow, which will pulled stocks data for previous data like price, 52week High and low and stream it to Kinesis data stream for further processing. In this python script, we are using 'yfinance' to get the data, then construct the json data for each stock for each day and then push it to kinesis individually. This script would be running in EC2 instance on AWS cloud. Expected output would be displaying the datetime wise data of each record including timestamp, stockid, price,52week High and 52week Low.
+* **stock-data-lambda.py** - This file contains the python code for lambda function. The python script will receive the data from kinesis stream as soon as it is available in Kinesis Data Stream. It will process the records and convert in to dict so that we can perform operation. This script finding out POI's on each individual record of the stock, then storing those POI's to dynamodb and sending message to SNS. The business rule to find out individual POI's is (>=80%) of 52WeekHigh or (<=) 120% of 52WeekLow. The alert would be sent only once for a stock on a particular day by checking data for that day for that stock is available, if so then don't send the message.
 
-    ```> python3 main.py```
+* **ACSEMAR22_DEEPAK_VERMA_PROJECT1.pdf** - This file contains all the screenshorts of AWS implementation of the project in different sections
+    *  Section - 1 
+        1)	Screenshot of successfully EC2 Instance Creation
+        2)	Screenshot of successfully EC2 login from SSH
+    *  Section - 2
+        1)	Screenshot of successfully execution of StockPriceIngestion.py
+    *  Section - 3
+        1)	Screenshot of successfully Kinesis Data Stream Creation
+        2)  Screenshot of data send to Kinesis Data Stream
+    *  Section - 4
+        1)	Screenshot of successfully Lamda Handler Creation
+        2) Screenshot of successfully SNS ARN Creation
+        3) Screenshot of confirmation mail for SNS Subscription
+        4) Screenshot of POI's mail received
+        5) Screenshot of successfully DynamoDB Empty Table
+        6) Screenshot of succssfullly DyanmoDB POI's stored data
+
+    <br />
+* **Steps to Setup AWS Cloud for the project**   
+    *   Steps
+        1)  Create a EC2 Instance name 'store-data-EC2' 
+        2)  Setup 'Security Group' to access SSH
+        3) Create a role 'store-data-ec2-role' for EC2 and give a 'KinessiFullAccess' to role
+        4) SSH to pem file downloaded.
+        5) Run 'chmod 400 store-data-ec2-key.pem'
+        6) Run 'ssh -i store-data-ec2-key.pem ubuntu@44.32.44.123'
+        7) Run 'sudo apt update' in ssh after connecting
+        8) Run 'sudo apt install python3-pip' to install pip
+        9) Run 'pip3 install boto3' boto3 pkg for AWS
+        10) Run 'pip3 install yfinance' yfinace pkg for yahoo finance
+        11) Make a directory 'store-data' and cd to it
+        12) Create 'vim StockPriceIngestion.py' cut copy paste the code fro IDE and save the file
+        13) Create a Kinesis Data Stream name 'store-data-kinesis' keep provisioned with 1 shard
+        14) Now run and test your StockPriceIngestion.py, and check the monitor section of kinesis whether u r receiving the data
+        15) Create a lambda function name 'store-data-lambda'
+        16) Cut copy paste the code from IDE to lambda function and save it
+        17) Create a trigger to Kinesis by going to configuration->trigger section of lambda function
+        18) Create a SNS topic name 'store-data-sns' and subscribe to the topic
+        19) Confirm the subscription by clicking on the link received in mail
+        20) Create Dynamodb table 'stock-pois' with 'stockid' as partition key and 'timestamp' as sort key
+        21) Come back to lambda function configuration, goto permission and click on the role
+        22) Now assign policy 'KinesisFullAccess', 'DynamoFullAccess' and 'SNSFullAccess' to the role
+        23) Come back to EC2 instance and run StockPriceIngestion.py again
+        24) Now you see your data is getting in to 'stock-pios' table and you will be receiving the mail
+
+    <br />   
+    #### Run the project (ex - time range "2022-08-21" to "2022-09-22")
+
+    ```> python3 StockPriceIngestion.py```
 
     #### Output
     <br />  
-    Aggregating data for device BSM_G101 <br />  
-    Aggregating data for device BSM_G102 <br />  
-    Processing rules for device BSM_G101 <br />  
-    Alert for device_id BSM_G101 on rule Rule_101 starting at 2022-08-24 22:22 with breach type min <br />  
-    Alert for device_id BSM_G101 on rule Rule_101 starting at 2022-08-24 22:41 with breach type max <br />  
-    Alert for device_id BSM_G101 on rule Rule_102 starting at 2022-08-24 22:36 with breach type min <br />  
-    Alert for device_id BSM_G101 on rule Rule_102 starting at 2022-08-24 22:50 with breach type min <br />  
-    Alert for device_id BSM_G101 on rule Rule_103 starting at 2022-08-24 22:01 with breach type min <br />  
-    Alert for device_id BSM_G101 on rule Rule_103 starting at 2022-08-24 22:21 with breach type min <br />  
-    Alert for device_id BSM_G101 on rule Rule_103 starting at 2022-08-24 22:42 with breach type min <br />  
-    Alert for device_id BSM_G101 on rule Rule_103 starting at 2022-08-24 22:55 with breach type min <br />  
-    Processing rules for device BSM_G102 <br />  
-    Alert for device_id BSM_G102 on rule Rule_101 starting at 2022-08-24 22:08 with breach type min <br />  
-    Alert for device_id BSM_G102 on rule Rule_101 starting at 2022-08-24 22:19 with breach type min <br />  
-    Alert for device_id BSM_G102 on rule Rule_101 starting at 2022-08-24 22:42 with breach type min <br />  
-    Alert for device_id BSM_G102 on rule Rule_102 starting at 2022-08-24 22:13 with breach type min <br />  
-    Alert for device_id BSM_G102 on rule Rule_103 starting at 2022-08-24 22:06 with breach type min <br />  
-    Alert for device_id BSM_G102 on rule Rule_103 starting at 2022-08-24 22:10 with breach type min <br />  
-    Alert for device_id BSM_G102 on rule Rule_103 starting at 2022-08-24 22:23 with breach type min <br />  
-    Alert for device_id BSM_G102 on rule Rule_103 starting at 2022-08-24 22:33 with breach type min <br />  
-    Alert for device_id BSM_G102 on rule Rule_103 starting at 2022-08-24 22:56 with breach type min <br />  
+    ![output StockPriceIngestion.py!](/assets/images/2.a.png "StockPriceIngestion.py")
