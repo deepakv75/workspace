@@ -61,12 +61,12 @@
     [*********************100%***********************]  10 of 10 completed<br /> 
     Start Sending Data to Kinesis for : Stock ID MSFT<br /> 
     Timestamp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Stock&nbsp;ID&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Price&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;52WeekHigh&nbsp;&nbsp;&nbsp;52WeekLow<br />
-    2022-09-22&nbsp;14:30:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;&nbsp;241.6300048828125&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
-    2022-09-22&nbsp;15:30:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;&nbsp;238.9600067138672&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
-    2022-09-23&nbsp;09:30:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;240.00999450683594&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
-    2022-09-23&nbsp;10:30:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;239.75999450683594&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
-    2022-09-23&nbsp;11:30:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;240.82940673828125&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
-    2022-09-23&nbsp;12:30:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;240.36000061035156&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
-    2022-09-23&nbsp;13:30:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;240.27999877929688&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
-    2022-09-23&nbsp;16:00:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;240.97999572753906&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
+    2022-09-22 09:30:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;&nbsp;240.00999450683594&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
+    2022-09-22 10:30:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;&nbsp;239.75999450683594&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
+    2022-09-22 11:30:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;240.82940673828125&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
+    2022-09-22 12:30:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;240.36000061035156&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
+    2022-09-22 13:30:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;240.27999877929688&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
+    2022-09-22 14:30:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;242.83009338378906&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
+    2022-09-22 15:30:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;240.77999877929688&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
+    2022-09-22 16:00:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;240.97999572753906&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
     
