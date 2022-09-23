@@ -53,7 +53,7 @@ for stock in stocks:
         try:
             # Sending individual stock data to kinesis
             kinesis = boto3.client('kinesis', region_name = "us-east-1")
-            response=kinesis.put_record(StreamName='kinesis_stock_data_stream',
+            response=kinesis.put_record(StreamName='stock-data-kinesis',
                             Data=json.dumps(data),
                             PartitionKey=stock)
             #print(response)
