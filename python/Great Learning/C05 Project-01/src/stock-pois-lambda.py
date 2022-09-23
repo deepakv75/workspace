@@ -43,7 +43,7 @@ def lambda_handler(event, context):
                 sns = boto3.client('sns', region_name='us-east-1')
                 
                 # Topic ARN for SNS
-                topic_arn = "arn:aws:sns:us-east-1:848880885953:stock-data-sns"
+                topic_arn = "arn:aws:sns:us-east-1:848880885953:stock-pois-sns"
                 
                 # Creating and Formating the Message
                 sub = f"Stock POI found for stock : {stock_data['stockid']} at {stock_data['timestamp']}"
