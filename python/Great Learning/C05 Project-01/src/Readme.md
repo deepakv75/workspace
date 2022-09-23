@@ -55,7 +55,7 @@
 
     ```> python3 StockPriceIngestion.py```
 
-    #### Output
+    #### Output (refer output.txt)
     <br />  
     [*********************100%***********************]  10 of 10 completed<br /> 
     Start Sending Data to Kinesis for : Stock ID MSFT<br /> 
