@@ -57,4 +57,15 @@
 
     #### Output
     <br />  
-    ![output StockPriceIngestion.py!](/assets/images/2a.png "StockPriceIngestion.py")
+    [*********************100%***********************]  10 of 10 completed<br /> 
+    Start Sending Data to Kinesis for : Stock ID MSFT<br /> 
+    Timestamp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Stock&nbsp;ID&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Price&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;52WeekHigh&nbsp;&nbsp;&nbsp;52WeekLow<br />
+    2022-09-21&nbsp;14:30:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;&nbsp;241.6300048828125&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
+    2022-09-21&nbsp;15:30:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;&nbsp;238.9600067138672&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
+    2022-09-22&nbsp;09:30:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;240.00999450683594&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
+    2022-09-22&nbsp;10:30:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;239.75999450683594&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
+    2022-09-22&nbsp;11:30:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;240.82940673828125&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
+    2022-09-22&nbsp;12:30:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;240.36000061035156&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
+    2022-09-22&nbsp;13:30:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;240.27999877929688&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
+    2022-09-22&nbsp;16:00:00-04:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MSFT&nbsp;&nbsp;240.97999572753906&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;349.67&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;237.57<br />
+    
