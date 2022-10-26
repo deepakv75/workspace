@@ -1,0 +1,43 @@
+docker run -it -p 1883:1883 -p 9001:9001 -v /home/ubuntu/mqtt-practice/mosquitto-docker/config:/mosquitto/config eclipse-mosquitto
+
+docker run -it --network host eclipse-mosquitto
+
+docker-compse up -d 
+
+# mapping current working director
+docker run -it -p 1883:1883 -p 9001:9001 -v /$(pwd):/mosquitto/config -v /dmosquitto/data -v /mosquitto/log eclipse-mosquitto
+
+docker run -d -p 1883:1883 -p 9001:9001 -v /$(pwd):/mosquitto/config -v /dmosquitto/data -v /mosquitto/log eclipse-mosquitto
+
+ aws dynamodb create-table --cli-input-json file://create_table.json 
+
+Sudo apt install docker.io
+
+sudo usermod -aG docker ubuntu
+
+Docker version
+
+Docker ps -a - to check running containers
+
+Docker image ls - to check the images
+
+Docker rm <id> to remove container
+
+Docker rmi -f <id> to remove the image
+
+Docker stop <id>
+
+Docker exec -it <id> bash - to get in the docker
+
+Docker exec -it <id> <command> to run the command inside docker
+
+Docker log <id> to see the docker log
+
+
+
+https://docs.aws.amazon.com/codepipeline/latest/userguide/tutorials-simple-codecommit.html
+
+https://docs.aws.amazon.com/codepipeline/latest/userguide/tutorials.html
+
+
+docker run -it -p 1880:1880 -v node_red_data:/data --name mynodered nodered/node-red

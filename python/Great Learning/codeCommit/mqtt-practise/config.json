@@ -1,0 +1,24 @@
+{
+    "broker_host": "localhost",
+    "broker_port": 1883,
+    "devices": [
+        {
+            "sensor_type": "body_temp",
+            "publish_frequency": 5,
+            "std_val": 99,
+            "std_dev" : 1.5
+        },
+        {
+            "sensor_type": "body_o2",
+            "publish_frequency": 10,
+            "std_val": 90,
+            "std_dev" : 3.0
+        },
+        {
+            "sensor_type": "body_co2",
+            "publish_frequency": 5,
+            "std_val": 85,
+            "std_dev" : 12
+        }
+    ]
+}

@@ -1,0 +1,52 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2639
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fnil\fcharset0 .AppleSystemUIFontMonospaced-Regular;}
+{\colortbl;\red255\green255\blue255;\red27\green31\blue35;}
+{\*\expandedcolortbl;;\cssrgb\c14118\c16078\c18431;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 https://github.com/aws/aws-codedeploy-agent/issues/301\
+\
+\
+\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\
+\
+\pard\pardeftab720\partightenfactor0
+
+\f1\fs23\fsmilli11900 \cf2 \expnd0\expndtw0\kerning0
+#!/bin/bash\
+# This installs the CodeDeploy agent and its prerequisites on Ubuntu 22.04.\
+\
+sudo apt-get update\
+sudo apt-get install ruby-full ruby-webrick wget -y\
+cd /tmp\
+wget https://aws-codedeploy-us-east-1.s3.us-east-1.amazonaws.com/releases/codedeploy-agent_1.3.2-1902_all.deb\
+mkdir codedeploy-agent_1.3.2-1902_ubuntu22\
+dpkg-deb -R codedeploy-agent_1.3.2-1902_all.deb codedeploy-agent_1.3.2-1902_ubuntu22\
+sed 's/Depends:.*/Depends:ruby3.0/' -i ./codedeploy-agent_1.3.2-1902_ubuntu22/DEBIAN/control\
+dpkg-deb -b codedeploy-agent_1.3.2-1902_ubuntu22/\
+sudo dpkg -i codedeploy-agent_1.3.2-1902_ubuntu22.deb\
+systemctl list-units --type=service | grep codedeploy\
+sudo service codedeploy-agent status\
+\
+\'97\'97\'97\'97\'97\'97\'97\
+\
+\
+New one\
+\
+\'97\'97\'97\'97\'97\
+\
+#!/bin/bash\
+# This installs the CodeDeploy agent and its prerequisites on Ubuntu 22.04.\
+\
+sudo apt-get update\
+sudo apt-get install ruby-full ruby-webrick wget -y\
+cd /tmp\
+wget https://aws-codedeploy-us-east-1.s3.us-east-1.amazonaws.com/latest/codedeploy-agent_all.deb\
+mkdir codedeploy-agent_all_ubuntu22\
+dpkg-deb -R codedeploy-agent_all.deb codedeploy-agent_all_ubuntu22\
+sed 's/Depends:.*/Depends:ruby3.0/' -i ./codedeploy-agent_all_ubuntu22/DEBIAN/control\
+dpkg-deb -b codedeploy-agent_all_ubuntu22/\
+sudo dpkg -i codedeploy-agent_all_ubuntu22.deb\
+systemctl list-units --type=service | grep codedeploy\
+sudo service codedeploy-agent status\
+}

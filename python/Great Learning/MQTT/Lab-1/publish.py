@@ -3,7 +3,7 @@ import time
 import json
 import numpy as np
 import datetime
-    
+
 # Callback function - executed when the program successfully connects to the broker
 def on_connect(client, userdata, flags, rc):
     print("Connected with result code "+str(rc))
@@ -13,7 +13,7 @@ def on_connect(client, userdata, flags, rc):
 def on_disconnect(client, userdata, rc):
     print("Disconnected with result code "+str(rc))
 
-#Callback function - executed whenever a message is published to the topics that 
+#Callback function - executed whenever a message is published to the topics that
 #this program is subscribed to
 def on_message(client, userdata, msg):
     print(msg.topic,str(msg.payload), "retain", msg.retain, "qos", msg.qos, str(userdata) )
@@ -48,8 +48,8 @@ for devices in config['devices']:
 client.connect(host=config["broker_host"], port=config["broker_port"], keepalive=60)
 
 '''
-Start the MQTT client non-blocking loop to listen the broker for messages 
-in subscribed topics and other operations for which the callback functions 
+Start the MQTT client non-blocking loop to listen the broker for messages
+in subscribed topics and other operations for which the callback functions
 are defined
 '''
 client.loop_start()
@@ -60,7 +60,7 @@ clock=0
 while True:
     try:
         # Iterating through the items in device configuration dictionary, every second
-        time.sleep(1) 
+        time.sleep(1)
         clock = clock+1
         for devices in device_config:
             if clock%devices['publish_frequency']==0:
@@ -71,12 +71,12 @@ while True:
                 message["timestamp"] = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
                 message["device_id"] = devices["device_id"]
                 message["device_type"] = devices["device_type"]
-                #Generate a random value using normal distribution function of the 
+                #Generate a random value using normal distribution function of the
                 # configured standard value for the given device type
                 message["value"] = round(np.random.normal(devices["std_val"],2),2)
                 #Publish the message
                 client.publish(devices["publish_topic"], json.dumps(message))
-    #Disconnect the client from MQTT broker and stop the loop gracefully at 
+    #Disconnect the client from MQTT broker and stop the loop gracefully at
     # Keyboard interrupt (Ctrl+C)
     except KeyboardInterrupt:
         client.disconnect()
