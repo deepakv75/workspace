@@ -140,10 +140,36 @@
                     }
                 }
             }
+        },
+        "KinesisStream": {
+            "Type": "AWS::Kinesis::Stream", 
+            "Properties": {
+                "Name": "m03p02_raw_data_stream", 
+                "ShardCount": 2,
+                "StreamModeDetails": { 
+                    "StreamMode": "PROVISIONED"
+                    }, 
+                "Tags": [ {
+                    "Key": "Name", 
+                    "Value": "m03p02_raw_data_stream" } ] 
+            } 
+        },
+        "SNSTopic": {
+            "Type": "AWS::SNS::Topic",
+            "Properties": {
+                "DisplayName" : "m03p02_anomaly_alerts",
+                "Subscription": [
+                    {
+                        "Endpoint": "deepakv75@gmail.com",
+                        "Protocol": "email"
+                    }
+                ],
+                "TopicName": "m03p02_anomaly_alerts"
+            }
         }
     },
     "Outputs": {
-        "KeyID": {
+        "EC2KeyPairID": {
             "Description": "EC2 Key Pair",
             "Value": {
                 "Fn::Join": [
@@ -162,7 +188,7 @@
                 ]
             }
         },
-        "InstancePublicIP" : {
+        "EC2InstancePublicIP" : {
             "Description": "The Instance Public IP",  
             "Value" : {
                 
@@ -172,6 +198,29 @@
                     ]
                
             }
+        },
+        "KinesisArn" : {
+            "Description": "Kinesis Stream Arn",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "KinesisStream",
+                        "Arn"
+                    ]
+               
+            }
+        },
+        "SNSArn" : {
+            "Description": "SNS Topic Arn",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "SNSTopic",
+                        "TopicArn"
+                    ]
+               
+            }
         }
+        
     }
 }
