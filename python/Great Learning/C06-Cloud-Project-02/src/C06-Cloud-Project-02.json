@@ -166,6 +166,36 @@
                 ],
                 "TopicName": "m03p02_anomaly_alerts"
             }
+        },
+        "DynamoTable": {
+            "Type": "AWS::DynamoDB::Table",
+            "Properties": {
+                "TableName": "m03p02_anomaly_data",
+                "AttributeDefinitions": [
+                    {
+                        "AttributeName": "deviceid",
+                        "AttributeType": "S"
+                    },
+                    {
+                        "AttributeName": "timestamp",
+                        "AttributeType": "S"
+                    }
+                ],
+                "KeySchema": [
+                    {
+                        "AttributeName": "deviceid",
+                        "KeyType": "HASH"
+                    },
+                    {
+                        "AttributeName" : "timestamp",
+                        "KeyType" : "RANGE"
+                    }
+                ],
+                "ProvisionedThroughput": {
+                    "ReadCapacityUnits": 5,
+                    "WriteCapacityUnits": 5
+                }
+            }
         }
     },
     "Outputs": {
@@ -217,6 +247,17 @@
                     "Fn::GetAtt": [
                         "SNSTopic",
                         "TopicArn"
+                    ]
+               
+            }
+        },
+        "DynamoDBArn" : {
+            "Description": "DynamoDB Arn",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "DynamoTable",
+                        "Arn"
                     ]
                
             }
