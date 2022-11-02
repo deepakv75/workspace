@@ -144,14 +144,22 @@
     },
     "Outputs": {
         "KeyID": {
-            "Description": "EC2 Key - aws ssm get-parameter --name /ec2/keypair/{key-id} --with-decryption --region us-east-1 | jq -r '.Parameter.Value' > ec2-server-key.pem",
+            "Description": "EC2 Key Pair",
             "Value": {
-                
-                        "Fn::GetAtt": [
-                            "EC2ServerKey",
-                            "KeyPairId"
-                        ]
-                       
+                "Fn::Join": [
+                    "",
+                    [
+                        "aws ssm get-parameter --name /ec2/keypair/",
+                        {
+                            "Fn::GetAtt": [
+                                "EC2ServerKey",
+                                "KeyPairId"
+                            ]
+                        },
+                        " --with-decryption --region us-east-1 | jq -r '.Parameter.Value' > ec2-server-key.pem"
+
+                    ]
+                ]
             }
         },
         "InstancePublicIP" : {
@@ -163,7 +171,7 @@
                         "PublicIp"
                     ]
                
-    }
+            }
         }
     }
 }
