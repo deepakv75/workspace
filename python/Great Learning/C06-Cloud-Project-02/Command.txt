@@ -1,1 +1,16 @@
 aws ssm get-parameter --name /ec2/keypair/{key-id} --with-decryption --region us-east-1 | jq -r '.Parameter.Value' > ec2-server-key.pem
+
+
+
+
+
+while True :
+	try :
+    		scheduler.enterabs(now+loopCount, 1, publishDummyData, (loopCount,))
+		loopCount += 1
+		scheduler.run()
+	except KeyboardInterrupt:
+		break
+
+print("Data push to kinesis stream has stopped")
+

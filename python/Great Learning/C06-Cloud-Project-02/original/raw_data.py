@@ -44,13 +44,11 @@ loopCount = 0
 print("Data push to kinesis stream started")
 
 while True:
-    try :
-    	scheduler.enterabs(now+loopCount, 1, publishDummyData, (loopCount,))
-    	loopCount += 1
-    	scheduler.run()
-    except KeyboardInterrupt:
-        break
+	try :
+		scheduler.enterabs(now+loopCount, 1, publishDummyData, (loopCount,))
+		loopCount += 1
+		scheduler.run()
+	except KeyboardInterrupt:
+		break
 
 print("Data push to kinesis stream has stopped")
-
-
