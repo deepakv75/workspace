@@ -21,11 +21,6 @@
             "Description": "VPC Subnet Id",
             "Type": "AWS::EC2::Subnet::Id",
             "Default": "subnet-0b4abdb5207bd2029"
-        },
-        "S3CodeZip": {
-            "Description": "S3 Bucket Code Zip",
-            "Type": "String",
-            "Default": "m03p02.zip"
         }
     },
     "Resources": {
@@ -227,39 +222,6 @@
                     "Key": "Name", 
                     "Value": "m03p02-bucket" } ]
             }
-        },
-        "CodeDeployServiceRole": {
-            "Type": "AWS::IAM::Role",
-            "Properties": {
-                "RoleName": "CodeDeployServiceRole",
-                "AssumeRolePolicyDocument": {
-                    "Version": "2012-10-17",
-                    "Statement": [
-                        {
-                            "Sid": "",
-                            "Effect": "Allow",
-                            "Principal": {
-                                "Service": "codedeploy.amazonaws.com"
-                            },
-                            "Action": "sts:AssumeRole"
-                        }
-                    ]
-                },
-                "ManagedPolicyArns": [
-                    "arn:aws:iam::aws:policy/service-role/AWSCodeDeployRole"
-                   ],
-                "Tags" : [ {"Key" : "Name", "Value" : "CodeDeployServiceRole"} ]
-            }
-        },
-        "CodeDeployApplication": { 
-            "Type": "AWS::CodeDeploy::Application",
-            "Properties": {
-                "ApplicationName": "m03p02-codedeploy-app",
-                "ComputePlatform": "Server",
-                "Tags": [ {
-                    "Key": "Name", 
-                    "Value": "m03p02-codedeploy-app" } ] 
-            } 
         }
     },
     "Outputs": {
@@ -326,12 +288,12 @@
                
             }
         },
-        "CodeDeployServiceRoleArn" : {
+        "S3BucketArn" : {
             "Description": "DynamoDB Arn",  
             "Value" : {
                 
                     "Fn::GetAtt": [
-                        "CodeDeployServiceRole",
+                        "S3Bucket",
                         "Arn"
                     ]
                
