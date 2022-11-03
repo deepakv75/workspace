@@ -1,11 +1,11 @@
 #!/bin/bash
 
-if [ ! -d "/home/ubuntu/C06-Cloud-Project-02" ]
+if [ ! -d "/home/ubuntu/m03p02" ]
 then
-	sudo mkdir /home/ubuntu/C06-Cloud-Project-02
+	sudo mkdir /home/ubuntu/m03p02
 fi
 
 sudo pwd
-sudo mv /raw_data.py /home/ubuntu/C06-Cloud-Project-02/
+sudo mv /raw_data.py /home/ubuntu/m03p02/
 sudo rm -rf /scripts
 sudo rm /appspec.yml

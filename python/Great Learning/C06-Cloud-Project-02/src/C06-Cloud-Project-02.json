@@ -21,6 +21,11 @@
             "Description": "VPC Subnet Id",
             "Type": "AWS::EC2::Subnet::Id",
             "Default": "subnet-0b4abdb5207bd2029"
+        },
+        "S3CodeZip": {
+            "Description": "S3 Bucket Code Zip",
+            "Type": "AWS::CodeDeploy::DeploymentGroup RevisionLocation",
+            "Default": "s3://m03p02-bucket/m03p02.zip"
         }
     },
     "Resources": {
@@ -202,6 +207,37 @@
                     "Key": "Name", 
                     "Value": "m03p02_anomaly_data" } ]
             }
+        },
+        "S3Bucket": {
+            "DeletionPolicy": "Retain",
+            "Type": "AWS::S3::Bucket",
+            "Properties": {
+                "BucketName": "m03p02-bucket",
+                "AccessControl": "Private",
+                "PublicAccessBlockConfiguration": {
+                    "BlockPublicAcls": true,
+                    "BlockPublicPolicy": true,
+                    "IgnorePublicAcls": true,
+                    "RestrictPublicBuckets": true
+                },
+               
+                "VersioningConfiguration": {
+                    "Status": "Suspended"
+                },
+                "Tags": [ {
+                    "Key": "Name", 
+                    "Value": "m03p02-bucket" } ]
+            }
+        },
+        "CodeDeployApplication": { 
+            "Type": "AWS::CodeDeploy::Application",
+            "Properties": {
+                "ApplicationName": "m03p02-codedeploy-app",
+                "ComputePlatform": "Server",
+                "Tags": [ {
+                    "Key": "Name", 
+                    "Value": "m03p02-codedeploy-app" } ] 
+            } 
         }
     },
     "Outputs": {
@@ -267,7 +303,17 @@
                     ]
                
             }
+        },
+        "S3BucketArn" : {
+            "Description": "DynamoDB Arn",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "S3Bucket",
+                        "Arn"
+                    ]
+               
+            }
         }
-        
     }
 }
