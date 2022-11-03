@@ -164,7 +164,10 @@
                         "Protocol": "email"
                     }
                 ],
-                "TopicName": "m03p02_anomaly_alerts"
+                "TopicName": "m03p02_anomaly_alerts",
+                "Tags": [ {
+                    "Key": "Name", 
+                    "Value": "m03p02_anomaly_alerts" } ]
             }
         }
     },

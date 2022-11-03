@@ -163,8 +163,12 @@
                         "Endpoint": "deepakv75@gmail.com",
                         "Protocol": "email"
                     }
+                    
                 ],
-                "TopicName": "m03p02_anomaly_alerts"
+                "TopicName": "m03p02_anomaly_alerts",
+                "Tags": [ {
+                    "Key": "Name", 
+                    "Value": "m03p02_anomaly_alerts" } ]
             }
         },
         "DynamoTable": {
@@ -194,7 +198,10 @@
                 "ProvisionedThroughput": {
                     "ReadCapacityUnits": 5,
                     "WriteCapacityUnits": 5
-                }
+                },
+                "Tags": [ {
+                    "Key": "Name", 
+                    "Value": "m03p02_anomaly_data" } ]
             }
         }
     },
