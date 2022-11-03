@@ -15,7 +15,7 @@
         "S3Bucket": {
             "Description": "S3 Bucket",
             "Type": "String",
-            "Default": "m03p02"
+            "Default": "m03p02-bucket"
         },
         "S3CodeZip": {
             "Description": "S3 Bucket Code Zip",
@@ -59,11 +59,14 @@
         },
         "CodeDeploymentGroup":{
             "Type":"AWS::CodeDeploy::DeploymentGroup",
-            "DependsOn":"CodeDeployApplication",
+            "DependsOn": [
+                "CodeDeployApplication",
+                "CodeDeployServiceRole"
+            ],
             "Properties":{
                 "DeploymentGroupName": "m03p02-codedeploy-group",
                 "ApplicationName":{
-                "Ref":"CodeDeployApplication"
+                    "Ref":"CodeDeployApplication"
                 },
                 "Deployment":{
                     "Revision":{
@@ -77,10 +80,7 @@
                             "Ref":"S3CodeZip"
                         }
                     }
-                    },
-                    "Tags": [ {
-                        "Key": "Name", 
-                        "Value": "m03p02-codedeploy-group" } ] 
+                    }
                 },
                 "Ec2TagFilters":[
                     {
@@ -98,17 +98,6 @@
         }
     },
     "Outputs": {
-        "CodeDeployApplicationArn" : {
-            "Description": "Code Application Arn",  
-            "Value" : {
-                
-                    "Fn::GetAtt": [
-                        "CodeDeployApplication",
-                        "Arn"
-                    ]
-               
-            }
-        },
         "CodeDeployServiceRoleArn" : {
             "Description": "Code Deployment Arn",  
             "Value" : {

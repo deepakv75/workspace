@@ -289,7 +289,7 @@
             }
         },
         "S3BucketArn" : {
-            "Description": "DynamoDB Arn",  
+            "Description": "S3 Bucket Arn",  
             "Value" : {
                 
                     "Fn::GetAtt": [
