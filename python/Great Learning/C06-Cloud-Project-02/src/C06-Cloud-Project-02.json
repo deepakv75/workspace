@@ -24,8 +24,8 @@
         },
         "S3CodeZip": {
             "Description": "S3 Bucket Code Zip",
-            "Type": "AWS::CodeDeploy::DeploymentGroup RevisionLocation",
-            "Default": "s3://m03p02-bucket/m03p02.zip"
+            "Type": "String",
+            "Default": "m03p02.zip"
         }
     },
     "Resources": {
@@ -209,7 +209,6 @@
             }
         },
         "S3Bucket": {
-            "DeletionPolicy": "Retain",
             "Type": "AWS::S3::Bucket",
             "Properties": {
                 "BucketName": "m03p02-bucket",
@@ -227,6 +226,29 @@
                 "Tags": [ {
                     "Key": "Name", 
                     "Value": "m03p02-bucket" } ]
+            }
+        },
+        "CodeDeployServiceRole": {
+            "Type": "AWS::IAM::Role",
+            "Properties": {
+                "RoleName": "CodeDeployServiceRole",
+                "AssumeRolePolicyDocument": {
+                    "Version": "2012-10-17",
+                    "Statement": [
+                        {
+                            "Sid": "",
+                            "Effect": "Allow",
+                            "Principal": {
+                                "Service": "codedeploy.amazonaws.com"
+                            },
+                            "Action": "sts:AssumeRole"
+                        }
+                    ]
+                },
+                "ManagedPolicyArns": [
+                    "arn:aws:iam::aws:policy/service-role/AWSCodeDeployRole"
+                   ],
+                "Tags" : [ {"Key" : "Name", "Value" : "CodeDeployServiceRole"} ]
             }
         },
         "CodeDeployApplication": { 
@@ -304,12 +326,12 @@
                
             }
         },
-        "S3BucketArn" : {
+        "CodeDeployServiceRoleArn" : {
             "Description": "DynamoDB Arn",  
             "Value" : {
                 
                     "Fn::GetAtt": [
-                        "S3Bucket",
+                        "CodeDeployServiceRole",
                         "Arn"
                     ]
                

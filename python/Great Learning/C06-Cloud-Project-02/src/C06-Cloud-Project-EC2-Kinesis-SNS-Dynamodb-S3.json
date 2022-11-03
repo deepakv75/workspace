@@ -204,7 +204,6 @@
             }
         },
         "S3Bucket": {
-            "DeletionPolicy": "Retain",
             "Type": "AWS::S3::Bucket",
             "Properties": {
                 "BucketName": "m03p02-bucket",
