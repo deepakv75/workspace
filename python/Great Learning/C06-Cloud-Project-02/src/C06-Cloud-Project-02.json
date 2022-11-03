@@ -21,6 +21,11 @@
             "Description": "VPC Subnet Id",
             "Type": "AWS::EC2::Subnet::Id",
             "Default": "subnet-0b4abdb5207bd2029"
+        },
+        "LambdaFuncName": {
+            "Description": "Lambda Function Name",
+            "Type": "String",
+            "Default": "anomaly-detection"
         }
     },
     "Resources": {
@@ -222,6 +227,81 @@
                     "Key": "Name", 
                     "Value": "m03p02-bucket" } ]
             }
+        },
+        "LambdaLogGroup": {
+            "Type": "AWS::Logs::LogGroup",
+            "Properties": {
+                "LogGroupName" : { "Fn::Sub": "/aws/lambda/${LambdaFuncName}" },
+                "Tags": [ {
+                    "Key": "Name", 
+                    "Value": { "Fn::Sub": "${LambdaFuncName}-log-group" } 
+                    } ]
+            }
+        },
+        "LambdaExecutionManagedPolicy": {
+            "Type": "AWS::IAM::ManagedPolicy",
+            "Properties": {
+                "ManagedPolicyName": "AWSLambdaBasicExecutionRole-custom-policy",
+                "PolicyDocument": {
+                    "Version": "2012-10-17",
+                    "Statement": [
+                        {
+                            "Effect": "Allow",
+                            "Action": "logs:CreateLogGroup",
+                            "Resource": "arn:aws:logs:us-east-1:848880885953:*"
+                        },
+                        {
+                            "Effect": "Allow",
+                            "Action": [
+                                "logs:CreateLogStream",
+                                "logs:PutLogEvents"
+                            ],
+                            "Resource": [
+                                { "Fn::Sub": "arn:aws:logs:us-east-1:848880885953:log-group:/aws/lambda/${LambdaFuncName}:*" }
+                            ]
+                        }
+                    ]
+                },
+                "Tags": [ {
+                    "Key": "Name", 
+                    "Value": { "Fn::Sub": "AWSLambdaBasicExecutionRole-custom-policy" } 
+                    } ]
+            }
+        },
+        "LambdaExecutionRole": {
+            "Type": "AWS::IAM::Role",
+            "DependsOn": [
+                "LambdaExecutionManagedPolicy",
+                "LambdaLogGroup"
+            ],
+            "Properties": {
+                "RoleName": "LambdaExecutionRole",
+                "AssumeRolePolicyDocument": {
+                    "Version": "2012-10-17",
+                    "Statement": [
+                    {
+                        "Effect": "Allow",
+                        "Principal": {
+                        "Service": [
+                            "lambda.amazonaws.com"
+                        ]
+                        },
+                        "Action": [
+                        "sts:AssumeRole"
+                        ]
+                    }
+                    ]
+                },
+                "ManagedPolicyArns": [
+                    "arn:aws:iam::aws:policy/AmazonDynamoDBFullAccess",
+                    "arn:aws:iam::aws:policy/AmazonSNSFullAccess",
+                    "arn:aws:iam::aws:policy/AmazonKinesisFullAccess",
+                    "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+                    {"Ref": "LambdaExecutionManagedPolicy"}
+                    ],
+                
+                "Tags" : [ {"Key" : "Name", "Value" : "LambdaExecutionRole"} ]
+            }
         }
     },
     "Outputs": {
@@ -289,11 +369,33 @@
             }
         },
         "S3BucketArn" : {
-            "Description": "DynamoDB Arn",  
+            "Description": "S3 Bucket Arn",  
             "Value" : {
                 
                     "Fn::GetAtt": [
                         "S3Bucket",
+                        "Arn"
+                    ]
+               
+            }
+        },
+        "LambdaLogGroup" : {
+            "Description": "Lambda Log Group Arn",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "LambdaLogGroup",
+                        "Arn"
+                    ]
+               
+            }
+        },
+        "LambdaExecutionRole" : {
+            "Description": "Lambda Execution Role Arn",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "LambdaExecutionRole",
                         "Arn"
                     ]
                
