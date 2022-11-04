@@ -300,6 +300,12 @@
         },
         "LambdaFunction" : {
             "Type" : "AWS::Lambda::Function",
+            "DependsOn": [
+                "SNSTopic",
+                "DynamoTable",
+                "LambdaExecutionRole",
+                "KinesisStream"
+            ],
             "Properties" : {
                 "Description" : "This lambda function is for detecting anomalies",
                 "FunctionName" : { "Ref": "LambdaFuncName" },
@@ -367,7 +373,30 @@
                 "Runtime" : "python3.9",
                 "Tags" : [ {"Key" : "Name", "Value" : { "Ref": "LambdaFuncName" }} ]
             }
-          }
+        },
+        "LambdaKinesisTrigger": {
+            "Type": "AWS::Lambda::EventSourceMapping",
+            "DependsOn": [
+                "LambdaFunction",
+                "KinesisStream"
+            ],
+            "Properties": {
+                "FunctionName": {
+                    "Fn::GetAtt": [
+                        "LambdaFunction",
+                        "Arn"
+                    ]
+                },
+                "Enabled": true,
+                "EventSourceArn": {
+                    "Fn::GetAtt": [
+                        "KinesisStream",
+                        "Arn"
+                    ]
+                },
+                "StartingPosition": "LATEST"
+            }
+        }
     },
     "Outputs": {
         "EC2KeyPairID": {
@@ -473,6 +502,17 @@
                     "Fn::GetAtt": [
                         "LambdaFunction",
                         "Arn"
+                    ]
+               
+            }
+        },
+        "LambdaKinesisTrigger" : {
+            "Description": "LambdaKinesisTrigger  ID",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "LambdaKinesisTrigger",
+                        "Id"
                     ]
                
             }

@@ -1,0 +1,481 @@
+{
+    "AWSTemplateFormatVersion": "2010-09-09",
+    "Description": "C06-Cloud-Project-02 - Stack",
+    "Parameters": {
+        "InstanceType": {
+            "Description": "EC2 server instance type",
+            "Type": "String",
+            "Default": "t2.micro"
+        },
+        "InstanceAMI": {
+            "Description": "EC2 instance AMI",
+            "Type": "String",
+            "Default": "ami-0ee23bfc74a881de5"
+        },
+        "VPCId": {
+            "Description": "Default VPC Id",
+            "Type": "AWS::EC2::VPC::Id",
+            "Default": "vpc-0c94af4a58f4d853d"
+        },
+        "SubnetId": {
+            "Description": "VPC Subnet Id",
+            "Type": "AWS::EC2::Subnet::Id",
+            "Default": "subnet-0b4abdb5207bd2029"
+        },
+        "LambdaFuncName": {
+            "Description": "Lambda Function Name",
+            "Type": "String",
+            "Default": "anomaly-detection"
+        }
+    },
+    "Resources": {
+        "ECServerSecurityGroup": {
+            "Type": "AWS::EC2::SecurityGroup",
+            "Properties": {
+                "GroupDescription": "Enable SSH",
+                "VpcId": {
+                    "Ref": "VPCId"
+                },
+                "SecurityGroupIngress": [
+                    {
+                        "IpProtocol": "tcp",
+                        "FromPort": "22",
+                        "ToPort": "22",
+                        "CidrIp": "0.0.0.0/0"
+                    }
+                ],
+                "Tags" : [ {"Key" : "Name", "Value" : "ECServerSecurityGroup"} ]
+            }
+        },
+        "EC2ServerKey": {
+            "Type": "AWS::EC2::KeyPair",
+            "Properties": {
+                "KeyName": "ec2-server-key",
+                "Tags" : [ {"Key" : "Name", "Value" : "EC2ServerKey"} ]
+            }
+        },
+        "EC2ServerInstanceProfile": {
+            "Type": "AWS::IAM::InstanceProfile",
+            "Properties": {
+                "InstanceProfileName": "EC2ServerInstanceProfile",
+                "Path": "/",
+                "Roles": [
+                    {
+                        "Ref": "EC2ServerInstanceRole"
+                    }
+                ]
+            }
+        },
+        "EC2ServerInstanceRole": {
+            "Type": "AWS::IAM::Role",
+            "Properties": {
+                "RoleName": "EC2ServerInstanceRole",
+                "AssumeRolePolicyDocument": {
+                    "Version": "2012-10-17",
+                    "Statement": [
+                    {
+                        "Effect": "Allow",
+                        "Principal": {
+                        "Service": [
+                            "ec2.amazonaws.com"
+                        ]
+                        },
+                        "Action": [
+                        "sts:AssumeRole"
+                        ]
+                    }
+                    ]
+                },
+                "ManagedPolicyArns": [
+                    "arn:aws:iam::aws:policy/AWSCodeDeployFullAccess",
+                    "arn:aws:iam::aws:policy/AWSCodePipelineFullAccess",
+                    "arn:aws:iam::aws:policy/AmazonS3FullAccess",
+                    "arn:aws:iam::aws:policy/AmazonKinesisFullAccess",
+                    "arn:aws:iam::aws:policy/AWSCodePipeline_FullAccess"
+                    ],
+                "Tags" : [ {"Key" : "Name", "Value" : "EC2ServerInstanceRole"} ]
+            }
+        },
+        "EC2Server": {
+            "Type": "AWS::EC2::Instance",
+            "Properties": {
+                "InstanceType": {
+                    "Ref": "InstanceType"
+                },
+                "ImageId": {
+                    "Ref": "InstanceAMI"
+                },
+                "KeyName": {
+                    "Ref": "EC2ServerKey"
+                },
+                "NetworkInterfaces": [
+                    {
+                        "GroupSet": [
+                            {
+                                "Ref": "ECServerSecurityGroup"
+                            }
+                        ],
+                        "DeviceIndex": "0",
+                        "DeleteOnTermination": "true",
+                        "SubnetId": {
+                            "Ref": "SubnetId"
+                        }
+                    }
+                ],
+                "IamInstanceProfile" : {
+                    "Ref" : "EC2ServerInstanceProfile"
+                },
+                "Tags" : [ {"Key" : "Name", "Value" : "EC2Server"} ],
+                "UserData": {
+                    "Fn::Base64": {
+                        "Fn::Join": [
+                            "\n",
+                            [
+                                "#!/bin/bash",
+                                "sudo apt-get update -y",
+                                "sudo apt install ruby-full -y",
+                                "sudo apt install wget -y",
+                                "cd /home/ubuntu",
+                                "wget https://aws-codedeploy-us-east-1.s3.us-east-1.amazonaws.com/latest/install",
+                                "chmod +x ./install",
+                                "sudo ./install auto",
+                                "sudo service codedeploy-agent start"
+                            ]
+                        ]
+                    }
+                }
+            }
+        },
+        "KinesisStream": {
+            "Type": "AWS::Kinesis::Stream", 
+            "Properties": {
+                "Name": "m03p02_raw_data_stream", 
+                "ShardCount": 2,
+                "StreamModeDetails": { 
+                    "StreamMode": "PROVISIONED"
+                    }, 
+                "Tags": [ {
+                    "Key": "Name", 
+                    "Value": "m03p02_raw_data_stream" } ] 
+            } 
+        },
+        "SNSTopic": {
+            "Type": "AWS::SNS::Topic",
+            "Properties": {
+                "DisplayName" : "m03p02_anomaly_alerts",
+                "Subscription": [
+                    {
+                        "Endpoint": "deepakv75@gmail.com",
+                        "Protocol": "email"
+                    }
+                ],
+                "TopicName": "m03p02_anomaly_alerts",
+                "Tags": [ {
+                    "Key": "Name", 
+                    "Value": "m03p02_anomaly_alerts" } ]
+            }
+        },
+        "DynamoTable": {
+            "Type": "AWS::DynamoDB::Table",
+            "Properties": {
+                "TableName": "m03p02_anomaly_data",
+                "AttributeDefinitions": [
+                    {
+                        "AttributeName": "deviceid",
+                        "AttributeType": "S"
+                    },
+                    {
+                        "AttributeName": "timestamp",
+                        "AttributeType": "S"
+                    }
+                ],
+                "KeySchema": [
+                    {
+                        "AttributeName": "deviceid",
+                        "KeyType": "HASH"
+                    },
+                    {
+                        "AttributeName" : "timestamp",
+                        "KeyType" : "RANGE"
+                    }
+                ],
+                "ProvisionedThroughput": {
+                    "ReadCapacityUnits": 5,
+                    "WriteCapacityUnits": 5
+                },
+                "Tags": [ {
+                    "Key": "Name", 
+                    "Value": "m03p02_anomaly_data" } ]
+            }
+        },
+        "S3Bucket": {
+            "Type": "AWS::S3::Bucket",
+            "Properties": {
+                "BucketName": "m03p02-bucket",
+                "AccessControl": "Private",
+                "PublicAccessBlockConfiguration": {
+                    "BlockPublicAcls": true,
+                    "BlockPublicPolicy": true,
+                    "IgnorePublicAcls": true,
+                    "RestrictPublicBuckets": true
+                },
+               
+                "VersioningConfiguration": {
+                    "Status": "Suspended"
+                },
+                "Tags": [ {
+                    "Key": "Name", 
+                    "Value": "m03p02-bucket" } ]
+            }
+        },
+        "LambdaLogGroup": {
+            "Type": "AWS::Logs::LogGroup",
+            "Properties": {
+                "LogGroupName" : { "Fn::Sub": "/aws/lambda/${LambdaFuncName}" },
+                "Tags": [ {
+                    "Key": "Name", 
+                    "Value": { "Fn::Sub": "${LambdaFuncName}-log-group" } 
+                    } ]
+            }
+        },
+        "LambdaExecutionManagedPolicy": {
+            "Type": "AWS::IAM::ManagedPolicy",
+            "Properties": {
+                "ManagedPolicyName": "AWSLambdaBasicExecutionRole-custom-policy",
+                "PolicyDocument": {
+                    "Version": "2012-10-17",
+                    "Statement": [
+                        {
+                            "Effect": "Allow",
+                            "Action": "logs:CreateLogGroup",
+                            "Resource": "arn:aws:logs:us-east-1:848880885953:*"
+                        },
+                        {
+                            "Effect": "Allow",
+                            "Action": [
+                                "logs:CreateLogStream",
+                                "logs:PutLogEvents"
+                            ],
+                            "Resource": [
+                                { "Fn::Sub": "arn:aws:logs:us-east-1:848880885953:log-group:/aws/lambda/${LambdaFuncName}:*" }
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        "LambdaExecutionRole": {
+            "Type": "AWS::IAM::Role",
+            "DependsOn": [
+                "LambdaExecutionManagedPolicy",
+                "LambdaLogGroup"
+            ],
+            "Properties": {
+                "RoleName": "LambdaExecutionRole",
+                "AssumeRolePolicyDocument": {
+                    "Version": "2012-10-17",
+                    "Statement": [
+                    {
+                        "Effect": "Allow",
+                        "Principal": {
+                        "Service": [
+                            "lambda.amazonaws.com"
+                        ]
+                        },
+                        "Action": [
+                        "sts:AssumeRole"
+                        ]
+                    }
+                    ]
+                },
+                "ManagedPolicyArns": [
+                    "arn:aws:iam::aws:policy/AmazonDynamoDBFullAccess",
+                    "arn:aws:iam::aws:policy/AmazonSNSFullAccess",
+                    "arn:aws:iam::aws:policy/AmazonKinesisFullAccess",
+                    "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+                    {"Ref": "LambdaExecutionManagedPolicy"}
+                    ],
+                "Tags" : [ {"Key" : "Name", "Value" : "LambdaExecutionRole"} ]
+            }
+        },
+        "LambdaFunction" : {
+            "Type" : "AWS::Lambda::Function",
+            "Properties" : {
+                "Description" : "This lambda function is for detecting anomalies",
+                "FunctionName" : { "Ref": "LambdaFuncName" },
+                "Handler" : "index.lambda_handler",
+                "Role" : {"Fn::GetAtt" : ["LambdaExecutionRole", "Arn"]},
+                "Code" : {
+                    "ZipFile" : { "Fn::Join" : ["\n", [
+                        "from pprint import pprint",
+                        "import boto3",
+                        "import json",
+                        "import csv",
+                        "import datetime",
+                        "import os",
+                        "import random",
+                        "import base64",
+                        "from decimal import Decimal",
+                        "from botocore.exceptions import ClientError",
+                        "",
+                        "",
+                        "def lambda_handler(event, context):",
+                        "",
+                        "    AWS_REGION = 'us-east-1'",
+                        "    #print(event)",
+                        "",
+                        "    dynamodb_res = boto3.resource('dynamodb', region_name=AWS_REGION)",
+                        "    anomaly_table = dynamodb_res.Table('m03p02_anomaly_data')",
+                        "",
+                        "    sns_client = boto3.client('sns', region_name=AWS_REGION)",
+                        {"Fn::Sub": [
+                            "    topic_arn = '${snsArn}'",
+                            {"snsArn": {"Fn::GetAtt": ["SNSTopic","TopicArn"]}}
+                        ]},
+                        "",
+                        "    for record in event['Records']:",
+                        "        data_point = base64.b64decode(record['kinesis']['data'])",
+                        "        data_point = str(data_point, 'utf-8')",
+                        "        pprint(data_point, sort_dicts=False)",
+                        "        data_point = json.loads(data_point)",
+                        "",
+                        "        anomaly_type = {}",
+                        "",
+                        "        if data_point['value'] <= (1.1 * float(data_point['lowest_temp'])):",
+                        "            anomaly_type = 'Cold'",
+                        "        elif data_point['value'] >= (0.9 * float(data_point['highest_point'])):",
+                        "            anomaly_type = 'Hot'",
+                        "",
+                        "        anomaly_data = {'deviceid': data_point['deviceid'], ",
+                        "                            'anomalyDate': data_point['date'], ",
+                        "                            'timestamp': data_point['timestamp'], ",
+                        "                            'value': data_point['value'],",
+                        "                            'anomalyType': anomaly_type}",
+                        "",        
+                        "        anomaly_data = json.loads(json.dumps(anomaly_data), parse_float=Decimal)",
+                        "        response = anomaly_table.put_item(Item=anomaly_data)",
+                        "        #pprint('DB Response Data: ', response)",
+                        "        sns_client.publish(TopicArn=topic_arn, ",
+                        "                            Message=str('Anomaly value = ' + str(anomaly_data['value']) + ' is detected. ' + 'Detcted temperature can be categorized as ' + anomaly_data['anomalyType']) , ",
+                        "                            Subject=str(anomaly_data['anomalyType'] + ' temperature is detected.')",
+                        "                            )",
+                        "    return 1"
+                    ]]}
+                },
+                "Timeout" : "60",
+                "MemorySize" : "512",
+                "Runtime" : "python3.9",
+                "Tags" : [ {"Key" : "Name", "Value" : { "Ref": "LambdaFuncName" }} ]
+            }
+          }
+    },
+    "Outputs": {
+        "EC2KeyPairID": {
+            "Description": "EC2 Key Pair",
+            "Value": {
+                "Fn::Join": [
+                    "",
+                    [
+                        "aws ssm get-parameter --name /ec2/keypair/",
+                        {
+                            "Fn::GetAtt": [
+                                "EC2ServerKey",
+                                "KeyPairId"
+                            ]
+                        },
+                        " --with-decryption --region us-east-1 | jq -r '.Parameter.Value' > ec2-server-key.pem"
+
+                    ]
+                ]
+            }
+        },
+        "EC2InstancePublicIP" : {
+            "Description": "The Instance Public IP",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "EC2Server",
+                        "PublicIp"
+                    ]
+               
+            }
+        },
+        "KinesisArn" : {
+            "Description": "Kinesis Stream Arn",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "KinesisStream",
+                        "Arn"
+                    ]
+               
+            }
+        },
+        "SNSArn" : {
+            "Description": "SNS Topic Arn",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "SNSTopic",
+                        "TopicArn"
+                    ]
+               
+            }
+        },
+        "DynamoDBArn" : {
+            "Description": "DynamoDB Arn",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "DynamoTable",
+                        "Arn"
+                    ]
+               
+            }
+        },
+        "S3BucketArn" : {
+            "Description": "S3 Bucket Arn",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "S3Bucket",
+                        "Arn"
+                    ]
+               
+            }
+        },
+        "LambdaLogGroup" : {
+            "Description": "Lambda Log Group Arn",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "LambdaLogGroup",
+                        "Arn"
+                    ]
+               
+            }
+        },
+        "LambdaExecutionRole" : {
+            "Description": "Lambda Execution Role Arn",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "LambdaExecutionRole",
+                        "Arn"
+                    ]
+               
+            }
+        },
+        "LambdaFunction" : {
+            "Description": "Lambda Function  Arn",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "LambdaFunction",
+                        "Arn"
+                    ]
+               
+            }
+        }
+    }
+}
