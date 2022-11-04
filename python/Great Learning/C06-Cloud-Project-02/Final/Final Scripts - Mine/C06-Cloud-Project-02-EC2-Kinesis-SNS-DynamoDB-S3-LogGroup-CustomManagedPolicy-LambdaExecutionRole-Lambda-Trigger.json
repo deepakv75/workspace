@@ -2,11 +2,6 @@
     "AWSTemplateFormatVersion": "2010-09-09",
     "Description": "C06-Cloud-Project-02 - Stack",
     "Parameters": {
-        "KeyName": {
-            "Description": "Name of an existing EC2 KeyPair to enable SSH access to the instance",
-            "Type": "AWS::EC2::KeyPair::KeyName",
-            "Default": "m03p02-ec2-key"
-        },
         "InstanceType": {
             "Description": "EC2 server instance type",
             "Type": "String",
@@ -26,6 +21,11 @@
             "Description": "VPC Subnet Id",
             "Type": "AWS::EC2::Subnet::Id",
             "Default": "subnet-0b4abdb5207bd2029"
+        },
+        "LambdaFuncName": {
+            "Description": "Lambda Function Name",
+            "Type": "String",
+            "Default": "anomaly-detection"
         }
     },
     "Resources": {
@@ -47,11 +47,15 @@
                 "Tags" : [ {"Key" : "Name", "Value" : "ECServerSecurityGroup"} ]
             }
         },
+        "EC2ServerKey": {
+            "Type": "AWS::EC2::KeyPair",
+            "Properties": {
+                "KeyName": "ec2-server-key",
+                "Tags" : [ {"Key" : "Name", "Value" : "EC2ServerKey"} ]
+            }
+        },
         "EC2ServerInstanceProfile": {
             "Type": "AWS::IAM::InstanceProfile",
-            "DependsOn": [
-                "EC2ServerInstanceRole"
-            ],
             "Properties": {
                 "InstanceProfileName": "EC2ServerInstanceProfile",
                 "Path": "/",
@@ -94,11 +98,6 @@
         },
         "EC2Server": {
             "Type": "AWS::EC2::Instance",
-            "DependsOn": [
-                "EC2ServerInstanceProfile",
-                "ECServerSecurityGroup",
-                "KinesisStream"
-            ],
             "Properties": {
                 "InstanceType": {
                     "Ref": "InstanceType"
@@ -107,7 +106,7 @@
                     "Ref": "InstanceAMI"
                 },
                 "KeyName": {
-                    "Ref": "KeyName"
+                    "Ref": "EC2ServerKey"
                 },
                 "NetworkInterfaces": [
                     {
@@ -301,6 +300,12 @@
         },
         "LambdaFunction" : {
             "Type" : "AWS::Lambda::Function",
+            "DependsOn": [
+                "SNSTopic",
+                "DynamoTable",
+                "LambdaExecutionRole",
+                "KinesisStream"
+            ],
             "Properties" : {
                 "Description" : "This lambda function is for detecting anomalies",
                 "FunctionName" : { "Ref": "LambdaFuncName" },
@@ -368,9 +373,51 @@
                 "Runtime" : "python3.9",
                 "Tags" : [ {"Key" : "Name", "Value" : { "Ref": "LambdaFuncName" }} ]
             }
+        },
+        "LambdaKinesisTrigger": {
+            "Type": "AWS::Lambda::EventSourceMapping",
+            "DependsOn": [
+                "LambdaFunction",
+                "KinesisStream"
+            ],
+            "Properties": {
+                "FunctionName": {
+                    "Fn::GetAtt": [
+                        "LambdaFunction",
+                        "Arn"
+                    ]
+                },
+                "Enabled": true,
+                "EventSourceArn": {
+                    "Fn::GetAtt": [
+                        "KinesisStream",
+                        "Arn"
+                    ]
+                },
+                "StartingPosition": "LATEST"
+            }
         }
     },
     "Outputs": {
+        "EC2KeyPairID": {
+            "Description": "EC2 Key Pair",
+            "Value": {
+                "Fn::Join": [
+                    "",
+                    [
+                        "aws ssm get-parameter --name /ec2/keypair/",
+                        {
+                            "Fn::GetAtt": [
+                                "EC2ServerKey",
+                                "KeyPairId"
+                            ]
+                        },
+                        " --with-decryption --region us-east-1 | jq -r '.Parameter.Value' > ec2-server-key.pem"
+
+                    ]
+                ]
+            }
+        },
         "EC2InstancePublicIP" : {
             "Description": "The Instance Public IP",  
             "Value" : {
@@ -458,7 +505,17 @@
                     ]
                
             }
+        },
+        "LambdaKinesisTrigger" : {
+            "Description": "LambdaKinesisTrigger  ID",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "LambdaKinesisTrigger",
+                        "Id"
+                    ]
+               
+            }
         }
-        
     }
 }

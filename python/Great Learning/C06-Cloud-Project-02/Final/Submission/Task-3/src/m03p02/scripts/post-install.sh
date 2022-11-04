@@ -10,4 +10,4 @@ sudo mv /raw_data.py /home/ubuntu/m03p02/
 sudo mv /requirements.txt /home/ubuntu/m03p02/
 sudo rm -rf /scripts
 sudo rm /appspec.yml
-sudo pip3 insall -r /home/ubuntu/m03p02/requirements.txt
+sudo pip3 install -r /home/ubuntu/m03p02/requirements.txt

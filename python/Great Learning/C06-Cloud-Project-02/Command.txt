@@ -3,5 +3,5 @@ aws ssm get-parameter --name /ec2/keypair/{key-id} --with-decryption --region us
 
 
 
-
+zip -r -X Archive.zip *
 
