@@ -1,0 +1,291 @@
+{
+    "AWSTemplateFormatVersion": "2010-09-09",
+    "Description": "C06-Cloud-Project-02 - Stack",
+    "Parameters": {
+        "KeyName": {
+            "Description": "Name of an existing EC2 KeyPair to enable SSH access to the instance",
+            "Type": "AWS::EC2::KeyPair::KeyName",
+            "Default": "m03p02-ec2-key"
+        },
+        "InstanceType": {
+            "Description": "EC2 server instance type",
+            "Type": "String",
+            "Default": "t2.micro"
+        },
+        "InstanceAMI": {
+            "Description": "EC2 instance AMI",
+            "Type": "String",
+            "Default": "ami-0ee23bfc74a881de5"
+        },
+        "VPCId": {
+            "Description": "Default VPC Id",
+            "Type": "AWS::EC2::VPC::Id",
+            "Default": "vpc-0c94af4a58f4d853d"
+        },
+        "SubnetId": {
+            "Description": "VPC Subnet Id",
+            "Type": "AWS::EC2::Subnet::Id",
+            "Default": "subnet-0b4abdb5207bd2029"
+        }
+    },
+    "Resources": {
+        "ECServerSecurityGroup": {
+            "Type": "AWS::EC2::SecurityGroup",
+            "Properties": {
+                "GroupDescription": "Enable SSH",
+                "VpcId": {
+                    "Ref": "VPCId"
+                },
+                "SecurityGroupIngress": [
+                    {
+                        "IpProtocol": "tcp",
+                        "FromPort": "22",
+                        "ToPort": "22",
+                        "CidrIp": "0.0.0.0/0"
+                    }
+                ],
+                "Tags" : [ {"Key" : "Name", "Value" : "ECServerSecurityGroup"} ]
+            }
+        },
+        "EC2ServerInstanceProfile": {
+            "Type": "AWS::IAM::InstanceProfile",
+            "DependsOn": [
+                "EC2ServerInstanceRole"
+            ],
+            "Properties": {
+                "InstanceProfileName": "EC2ServerInstanceProfile",
+                "Path": "/",
+                "Roles": [
+                    {
+                        "Ref": "EC2ServerInstanceRole"
+                    }
+                ]
+            }
+        },
+        "EC2ServerInstanceRole": {
+            "Type": "AWS::IAM::Role",
+            "Properties": {
+                "RoleName": "EC2ServerInstanceRole",
+                "AssumeRolePolicyDocument": {
+                    "Version": "2012-10-17",
+                    "Statement": [
+                    {
+                        "Effect": "Allow",
+                        "Principal": {
+                        "Service": [
+                            "ec2.amazonaws.com"
+                        ]
+                        },
+                        "Action": [
+                        "sts:AssumeRole"
+                        ]
+                    }
+                    ]
+                },
+                "ManagedPolicyArns": [
+                    "arn:aws:iam::aws:policy/AWSCodeDeployFullAccess",
+                    "arn:aws:iam::aws:policy/AWSCodePipelineFullAccess",
+                    "arn:aws:iam::aws:policy/AmazonS3FullAccess",
+                    "arn:aws:iam::aws:policy/AmazonKinesisFullAccess",
+                    "arn:aws:iam::aws:policy/AWSCodePipeline_FullAccess"
+                    ],
+                "Tags" : [ {"Key" : "Name", "Value" : "EC2ServerInstanceRole"} ]
+            }
+        },
+        "EC2Server": {
+            "Type": "AWS::EC2::Instance",
+            "DependsOn": [
+                "EC2ServerInstanceProfile",
+                "ECServerSecurityGroup",
+                "KinesisStream"
+            ],
+            "Properties": {
+                "InstanceType": {
+                    "Ref": "InstanceType"
+                },
+                "ImageId": {
+                    "Ref": "InstanceAMI"
+                },
+                "KeyName": {
+                    "Ref": "KeyName"
+                },
+                "NetworkInterfaces": [
+                    {
+                        "GroupSet": [
+                            {
+                                "Ref": "ECServerSecurityGroup"
+                            }
+                        ],
+                        "DeviceIndex": "0",
+                        "DeleteOnTermination": "true",
+                        "SubnetId": {
+                            "Ref": "SubnetId"
+                        }
+                    }
+                ],
+                "IamInstanceProfile" : {
+                    "Ref" : "EC2ServerInstanceProfile"
+                },
+                "Tags" : [ {"Key" : "Name", "Value" : "EC2Server"} ],
+                "UserData": {
+                    "Fn::Base64": {
+                        "Fn::Join": [
+                            "\n",
+                            [
+                                "#!/bin/bash",
+                                "sudo apt-get update -y",
+                                "sudo apt install ruby-full -y",
+                                "sudo apt install wget -y",
+                                "cd /home/ubuntu",
+                                "wget https://aws-codedeploy-us-east-1.s3.us-east-1.amazonaws.com/latest/install",
+                                "chmod +x ./install",
+                                "sudo ./install auto",
+                                "sudo service codedeploy-agent start"
+                            ]
+                        ]
+                    }
+                }
+            }
+        },
+        "KinesisStream": {
+            "Type": "AWS::Kinesis::Stream", 
+            "Properties": {
+                "Name": "m03p02_raw_data_stream", 
+                "ShardCount": 2,
+                "StreamModeDetails": { 
+                    "StreamMode": "PROVISIONED"
+                    }, 
+                "Tags": [ {
+                    "Key": "Name", 
+                    "Value": "m03p02_raw_data_stream" } ] 
+            } 
+        },
+        "SNSTopic": {
+            "Type": "AWS::SNS::Topic",
+            "Properties": {
+                "DisplayName" : "m03p02_anomaly_alerts",
+                "Subscription": [
+                    {
+                        "Endpoint": "deepakv75@gmail.com",
+                        "Protocol": "email"
+                    }
+                ],
+                "TopicName": "m03p02_anomaly_alerts",
+                "Tags": [ {
+                    "Key": "Name", 
+                    "Value": "m03p02_anomaly_alerts" } ]
+            }
+        },
+        "DynamoTable": {
+            "Type": "AWS::DynamoDB::Table",
+            "Properties": {
+                "TableName": "m03p02_anomaly_data",
+                "AttributeDefinitions": [
+                    {
+                        "AttributeName": "deviceid",
+                        "AttributeType": "S"
+                    },
+                    {
+                        "AttributeName": "timestamp",
+                        "AttributeType": "S"
+                    }
+                ],
+                "KeySchema": [
+                    {
+                        "AttributeName": "deviceid",
+                        "KeyType": "HASH"
+                    },
+                    {
+                        "AttributeName" : "timestamp",
+                        "KeyType" : "RANGE"
+                    }
+                ],
+                "ProvisionedThroughput": {
+                    "ReadCapacityUnits": 5,
+                    "WriteCapacityUnits": 5
+                },
+                "Tags": [ {
+                    "Key": "Name", 
+                    "Value": "m03p02_anomaly_data" } ]
+            }
+        },
+        "S3Bucket": {
+            "Type": "AWS::S3::Bucket",
+            "Properties": {
+                "BucketName": "m03p02-bucket",
+                "AccessControl": "Private",
+                "PublicAccessBlockConfiguration": {
+                    "BlockPublicAcls": true,
+                    "BlockPublicPolicy": true,
+                    "IgnorePublicAcls": true,
+                    "RestrictPublicBuckets": true
+                },
+               
+                "VersioningConfiguration": {
+                    "Status": "Suspended"
+                },
+                "Tags": [ {
+                    "Key": "Name", 
+                    "Value": "m03p02-bucket" } ]
+            }
+        }
+    },
+    "Outputs": {
+        "EC2InstancePublicIP" : {
+            "Description": "The Instance Public IP",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "EC2Server",
+                        "PublicIp"
+                    ]
+               
+            }
+        },
+        "KinesisArn" : {
+            "Description": "Kinesis Stream Arn",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "KinesisStream",
+                        "Arn"
+                    ]
+               
+            }
+        },
+        "SNSArn" : {
+            "Description": "SNS Topic Arn",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "SNSTopic",
+                        "TopicArn"
+                    ]
+               
+            }
+        },
+        "DynamoDBArn" : {
+            "Description": "DynamoDB Arn",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "DynamoTable",
+                        "Arn"
+                    ]
+               
+            }
+        },
+        "S3BucketArn" : {
+            "Description": "S3 Bucket Arn",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "S3Bucket",
+                        "Arn"
+                    ]
+               
+            }
+        }
+        
+    }
+}

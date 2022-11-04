@@ -1,0 +1,113 @@
+{
+    "AWSTemplateFormatVersion": "2010-09-09",
+    "Description": "C06-Cloud-Project-02 - Stack",
+    "Parameters": {
+        "TagKey": {
+            "Description": "Tag Key",
+            "Type": "String",
+            "Default": "Name"
+        },
+        "TagValue": {
+            "Description": "Tag Key Value",
+            "Type": "String",
+            "Default": "EC2Server"
+        },
+        "S3Bucket": {
+            "Description": "S3 Bucket",
+            "Type": "String",
+            "Default": "m03p02-bucket"
+        },
+        "S3CodeZip": {
+            "Description": "S3 Bucket Code Zip",
+            "Type": "String",
+            "Default": "m03p02.zip"
+        }
+    },
+    "Resources": {
+        "CodeDeployServiceRole": {
+            "Type": "AWS::IAM::Role",
+            "Properties": {
+                "RoleName": "CodeDeployServiceRole",
+                "AssumeRolePolicyDocument": {
+                    "Version": "2012-10-17",
+                    "Statement": [
+                        {
+                            "Sid": "",
+                            "Effect": "Allow",
+                            "Principal": {
+                                "Service": "codedeploy.amazonaws.com"
+                            },
+                            "Action": "sts:AssumeRole"
+                        }
+                    ]
+                },
+                "ManagedPolicyArns": [
+                    "arn:aws:iam::aws:policy/service-role/AWSCodeDeployRole"
+                   ],
+                "Tags" : [ {"Key" : "Name", "Value" : "CodeDeployServiceRole"} ]
+            }
+        },
+        "CodeDeployApplication": { 
+            "Type": "AWS::CodeDeploy::Application",
+            "Properties": {
+                "ApplicationName": "m03p02-codedeploy-app",
+                "ComputePlatform": "Server",
+                "Tags": [ {
+                    "Key": "Name", 
+                    "Value": "m03p02-codedeploy-app" } ] 
+            } 
+        },
+        "CodeDeploymentGroup":{
+            "Type":"AWS::CodeDeploy::DeploymentGroup",
+            "DependsOn": [
+                "CodeDeployApplication",
+                "CodeDeployServiceRole"
+            ],
+            "Properties":{
+                "DeploymentGroupName": "m03p02-codedeploy-group",
+                "ApplicationName":{
+                    "Ref":"CodeDeployApplication"
+                },
+                "Deployment":{
+                    "Revision":{
+                    "RevisionType":"S3",
+                    "S3Location":{
+                        "Bucket":{
+                            "Ref":"S3Bucket"
+                        },
+                        "BundleType":"Zip",
+                        "Key":{
+                            "Ref":"S3CodeZip"
+                        }
+                    }
+                    }
+                },
+                "Ec2TagFilters":[
+                    {
+                        "Key":{
+                            "Ref":"TagKey"
+                          },
+                          "Value":{
+                            "Ref":"TagValue"
+                          },
+                          "Type":"KEY_AND_VALUE"
+                    }
+                ],
+                "ServiceRoleArn":{"Fn::GetAtt" : ["CodeDeployServiceRole", "Arn"] }
+            }
+        }
+    },
+    "Outputs": {
+        "CodeDeployServiceRoleArn" : {
+            "Description": "Code Deployment Arn",  
+            "Value" : {
+                
+                    "Fn::GetAtt": [
+                        "CodeDeployServiceRole",
+                        "Arn"
+                    ]
+               
+            }
+        }
+    }
+}
