@@ -261,11 +261,7 @@
                             ]
                         }
                     ]
-                },
-                "Tags": [ {
-                    "Key": "Name", 
-                    "Value": { "Fn::Sub": "AWSLambdaBasicExecutionRole-custom-policy" } 
-                    } ]
+                }
             }
         },
         "LambdaExecutionRole": {
