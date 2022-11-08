@@ -136,7 +136,7 @@
 * **Steps for creating cloud formation stack on AWS Cli**   
     *   Steps
         1) Replace 'VPCId' and 'SubnetId' with your AWS account default VPC and Subnet ID's 
-        2) aws cloudformation create-stack --stack-name mp03p02 --template-body file://mm03p02-cloudformation-Task-3.template --capabilities CAPABILITY_NAMED_IAM
+        2) ```aws cloudformation create-stack --stack-name mp03p02 --template-body file://mm03p02-cloudformation-Task-3.template --capabilities CAPABILITY_NAMED_IAM```
         3) AWS stack would be creating 
 
 * **Steps for deleteing cloud formation stack on AWS Console**   
@@ -148,7 +148,7 @@
 
 * **Steps for deleteing cloud formation stack on AWS Cli**   
     *   Steps
-        1) aws cloudformation delete-stack --stack-name mp03p02
+        1) ```aws cloudformation delete-stack --stack-name mp03p02```
         2) Stack would be deleted
 
 <br />   
