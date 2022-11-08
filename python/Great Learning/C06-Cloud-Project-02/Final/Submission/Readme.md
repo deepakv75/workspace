@@ -5,6 +5,7 @@
 * **Task-1** - This folder comprises of the files for Task-1 - Cloud formation of EC2, Kinesis data stream, DynamoDB and SNS on AWS
 
     * **m03p02-cloudformation-Task-1.template** - Cloud formation template file for creating - 
+
         *  Security Group for EC2
         *  Instance Profile for EC2
         *  Instance Role witn Managed Policy
@@ -155,7 +156,7 @@
 
 ```> python3 raw_data.py```
 
-    Lambda Handler would initated by Kinesis trigger when Kinsis received data from raw_data.py. Lambda Handler would start finding the anomalies, stored in Dynamodb table and send a SNS notification
+Lambda Handler would initated by Kinesis trigger when Kinsis received data from raw_data.py. Lambda Handler would start finding the anomalies, stored in Dynamodb table and send a SNS notification
 
     
  
