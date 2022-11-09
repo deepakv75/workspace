@@ -254,7 +254,7 @@
                         {
                             "Effect": "Allow",
                             "Action": "logs:CreateLogGroup",
-                            "Resource": "arn:aws:logs:us-east-1:848880885953:*"
+                            "Resource": "arn:aws:logs:us-east-1:681382823620:*"
                         },
                         {
                             "Effect": "Allow",
@@ -263,7 +263,7 @@
                                 "logs:PutLogEvents"
                             ],
                             "Resource": [
-                                { "Fn::Sub": "arn:aws:logs:us-east-1:848880885953:log-group:/aws/lambda/${LambdaFuncName}:*" }
+                                { "Fn::Sub": "arn:aws:logs:us-east-1:681382823620:log-group:/aws/lambda/${LambdaFuncName}:*" }
                             ]
                         }
                     ]

@@ -1,0 +1,111 @@
+Ubuntu Disk
+
+df -h - to get disk space
+
+du -ax <folder-name> to get file size of each file
+
+du -hs <folder-name> to get the folder size 
+
+zip -r <zipfile name> <folder name>
+
+tar cvzf file.tar.gz *.c
+
+
+tar xvzf file.tar.gz
+
+https://www.geeksforgeeks.org/tar-command-linux-examples/
+
+
+
+
+
+
+
+
+
+
+For git-hub
+
+
+https://gitprotect.io/blog/how-to-migrate-from-bitbucket-to-github/
+
+
+copy ssh 
+
+cat ~/.ssh/id_rsa.pub | pbcopy
+
+
+
+ATBBsJ9b7SU3EtnjLWYPNYmwnFBqAF6E439F - app password -bitbucket
+
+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 - bithub
+
+
+https://www.devopsschool.com/blog/how-to-move-repository-from-bitbucket-to-github-with-all-branches-and-commits/
+
+
+
+
+
+
+deepak@Deepaks-MacBook-Air carzso % git push –tags upstream
+error: src refspec upstream does not match any
+error: failed to push some refs to '–tags'
+deepak@Deepaks-MacBook-Air carzso % git push -mirror
+error: did you mean `--mirror` (with two dashes)?
+deepak@Deepaks-MacBook-Air carzso % git push --mirror
+Total 0 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://bitbucket.org/carzso/carzso.git
+ - [deleted]         main
+ - [deleted]         release/1.0
+ - [deleted]         release/1.1
+ - [deleted]         release/1.2
+ - [deleted]         release/1.3
+ - [deleted]         release/1.4
+   5181225..3a46d12  origin/release/1.1 -> origin/release/1.1
+ * [new reference]   origin/HEAD -> origin/HEAD
+ * [new reference]   origin/main -> origin/main
+ * [new reference]   origin/master -> origin/master
+ * [new reference]   origin/release/1.0 -> origin/release/1.0
+ * [new reference]   origin/release/1.2 -> origin/release/1.2
+ * [new reference]   origin/release/1.3 -> origin/release/1.3
+ * [new reference]   origin/release/1.4 -> origin/release/1.4
+ * [new reference]   upstream/master -> upstream/master
+deepak@Deepaks-MacBook-Air carzso % git push upstream
+Everything up-to-date
+deepak@Deepaks-MacBook-Air carzso % git push upstream main
+error: src refspec main does not match any
+error: failed to push some refs to 'https://github.com/deepakv75/carzso.git'
+deepak@Deepaks-MacBook-Air carzso % git branch -a
+* master
+  remotes/origin/HEAD -> origin/master
+  remotes/origin/master
+  remotes/upstream/master
+deepak@Deepaks-MacBook-Air carzso % git branch -a
+* master
+  remotes/origin/HEAD -> origin/master
+  remotes/origin/master
+  remotes/upstream/master
+deepak@Deepaks-MacBook-Air carzso % 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
