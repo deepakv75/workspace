@@ -1,0 +1,13 @@
+
+{
+    "applicationName": "demo-codedeploy-app",
+    "deploymentGroupName": "demo-codedeploy-group",
+    "revision": {
+        "revisionType": "S3",
+        "s3Location": {
+            "bucket": "s3-demo-bucket-terraform",
+            "key": "raw-data-application.zip",
+            "bundleType": "zip"
+        }
+    }
+}
