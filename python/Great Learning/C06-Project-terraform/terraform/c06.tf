@@ -314,7 +314,8 @@ resource "aws_lambda_function" "LambdaFunction" {
   function_name    = var.LambdaFuncName
   role             = aws_iam_role.LambdaExecutionRole.arn
   handler          = "index.lambda_handler"
-  source_code_hash = filebase64sha256("${data.archive_file.LambdaInline.output_path}")
+  #source_code_hash = filebase64sha256("${data.archive_file.LambdaInline.output_path}")
+  source_code_hash = data.archive_file.LambdaInline.output_base64sha256
   runtime          = "python3.9"
   timeout          = "60"
   memory_size      = "512"
@@ -322,7 +323,9 @@ resource "aws_lambda_function" "LambdaFunction" {
     Name = "LambdaFunction"
   }
   description = "This lambda function is for detecting anomalies"
-
+  depends_on = [
+    data.archive_file.LambdaInline
+  ]
 }
 
 resource "aws_lambda_event_source_mapping" "LambdaKinesisTrigger" {
