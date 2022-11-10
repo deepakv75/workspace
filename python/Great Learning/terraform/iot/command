@@ -22,3 +22,6 @@ Use terraform output command
 
 terraform output -raw token_value
 
+https://stackoverflow.com/questions/63845957/terraform-saving-output-to-file
+
+
