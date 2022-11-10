@@ -309,6 +309,7 @@ resource "aws_lambda_function" "LambdaFunction" {
 
   # If the file is not in the current working directory you will need to include a
   # path.module in the filename.
+  
   filename         = data.archive_file.LambdaInline.output_path
   function_name    = var.LambdaFuncName
   role             = aws_iam_role.LambdaExecutionRole.arn

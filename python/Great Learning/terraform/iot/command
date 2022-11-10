@@ -1,0 +1,24 @@
+https://gist.github.com/noahcoad/d2ac692b487200559a6a0a0b8762a690#file-create_aws_iot_thing_from_command_line-md
+
+https://support.hashicorp.com/hc/en-us/articles/5175257151891-How-to-output-sensitive-data-with-Terraform
+
+Solution 1:
+
+Use the nonsensitive function in the output
+output "token_value" {
+ value = nonsensitive(tfe_team_token.test.token)
+}
+Solution 2:
+
+Output the data raw
+
+Add the sensitive option to the output
+output "token_value" {
+ value = tfe_team_token.test.token
+ sensitive = true
+}
+ 
+Use terraform output command
+
+terraform output -raw token_value
+

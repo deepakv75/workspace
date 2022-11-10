@@ -10,3 +10,17 @@ python/Great Learning/C06-Project-terraform/terraform/.terraform/providers/regis
 python/Great Learning/C06-Project-terraform/terraform/.terraform/providers/registry.terraform.io/hashicorp/aws/4.38.0/darwin_arm64/terraform-provider-aws_v4.38.0_x5
 python/Great Learning/C06-Project-terraform/terraform/.terraform.lock.hcl
 python/Great Learning/C06-Project-terraform/terraform/.terraform/
+*.0_x5
+*.3_x5
+*.4_x5
+*.hcl
+*.backup
+*.backup
+*.tfstate
+python/Great Learning/.DS_Store
+python/.DS_Store
+.DS_Store
+.DS_Store
+.DS_Store
+python/.DS_Store
+python/Great Learning/.DS_Store
