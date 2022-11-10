@@ -22,6 +22,11 @@ resource "aws_codedeploy_deployment_group" "CodeDeploymentGroup" {
   provisioner "local-exec" {
     command = "aws deploy create-deployment --cli-input-json file://code-deployment.json --profile carzso --region us-east-1"
   }
+  depends_on = [
+    aws_instance.EC2Server,
+    aws_codedeploy_app.CodeDeployApplication,
+    aws_s3_object.S3BucketObject
+  ]
 }
 
 resource "aws_iam_role" "CodeDeployServiceRole" {
