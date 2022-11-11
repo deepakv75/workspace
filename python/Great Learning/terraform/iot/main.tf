@@ -2,14 +2,15 @@ provider "aws" {
   profile = "carzso"
 }
 
-resource "aws_iot_certificate" "iot_certificate" {
-  active = true
+resource "null_resource" "folder_cert" {
   provisioner "local-exec" {
-    command = "wget https://www.amazontrust.com/repository/AmazonRootCA1.pem"
+    command = "mkdir ${path.module}/cert"
+    
   }
   provisioner "local-exec" {
     when    = destroy
-    command = "rm AmazonRootCA1.pem"
+    command = "rm -rf ${path.module}/cert"
   }
+  
 }
 
