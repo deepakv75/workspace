@@ -1,13 +1,13 @@
 variable "VPCId" {
   description = "Default VPC Id"
   type        = string
-  default     = "vpc-0c94af4a58f4d853d"
+  default     = "vpc-0e2225937c9dca39d"
 }
 
 variable "SubnetId" {
   description = "Default Subnet Id"
   type        = string
-  default     = "subnet-01dc81651b368db2b"
+  default     = "subnet-0e42ad10002d72f2e"
 }
 
 variable "InstanceAMI" {

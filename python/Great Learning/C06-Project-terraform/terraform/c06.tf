@@ -1,5 +1,6 @@
 provider "aws" {
   region = "us-east-1"
+  profile = "carzso"
 }
 
 resource "aws_security_group" "ECServerSecurityGroup" {
