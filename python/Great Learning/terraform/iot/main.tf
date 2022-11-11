@@ -14,6 +14,20 @@ resource "null_resource" "folder_cert" {
   
 }
 
+resource "aws_iot_thing_type" "iot-thing-type" {
+  name = "iot-thing-type"
+}
+
+resource "aws_iot_thing_group" "iot-thing-group" {
+  name = "iot-thing-group"
+}
+
+resource "aws_iot_thing_group" "iot-thing-subgroup" {
+  name = "iot-thing-subgroup"
+  parent_group_name = aws_iot_thing_group.iot-thing-group.name
+}
+
+
 resource "aws_iot_policy" "iot-device-policy" {
   name = "iot-device-policy"
 
@@ -30,3 +44,5 @@ resource "aws_iot_policy" "iot-device-policy" {
   ]
 })
 }
+
+data "aws_iot_endpoint" "aws-account" {}

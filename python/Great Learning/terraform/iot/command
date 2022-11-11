@@ -32,3 +32,9 @@ https://stackoverflow.com/questions/18393498/gitignore-all-the-ds-store-files-in
 git reset --soft HEAD~1
 
 
+Flow
+
+Thing Type->Group->SubGroup
+Thing-<-Thing Type-<-SubGroup
+Thing Certficate->add to->Thing
+Thing Policy->attached to->Thing Certficate
