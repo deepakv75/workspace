@@ -1,50 +1,50 @@
 
-output "iot_certificate_device_1_arn" {
-  description = "iot_certificate_arn"
-  value       = aws_iot_certificate.iot_certificate_device_1.arn
+output "iot-device-1-certificate-arn" {
+  description = "iot-device-1-certificatearn"
+  value       = aws_iot_certificate.iot-device-1-certificate.arn
 
 }
 
-output "iot_certificate_certificate_device_1_pem" {
-  description = "iot_certificate_certificate_pem"
-  value       = aws_iot_certificate.iot_certificate_device_1.certificate_pem
+output "iot-device-1-certificate-pem" {
+  description = "iot-device-1-certificate-pem"
+  value       = aws_iot_certificate.iot-device-1-certificate.certificate_pem
   sensitive = true
 }
 
-output "iot_certificate_certificate_device_1_public_key" {
-  description = "iot_certificate_certificate_public_key"
-  value       = aws_iot_certificate.iot_certificate_device_1.public_key
+output "iot-device-1-certificate-public-key" {
+  description = "iot-device-1-certificate-public-key"
+  value       = aws_iot_certificate.iot-device-1-certificate.public_key
   sensitive = true
 }
 
-output "iot_certificate_certificate_device_1_private_key" {
-  description = "iot_certificate_certificate_private_key"
-  value       = aws_iot_certificate.iot_certificate_device_1.private_key
+output "iot-device-1-certificateprivate_key" {
+  description = "iot-device-1-certificate-private-key"
+  value       = aws_iot_certificate.iot-device-1-certificate.private_key
   sensitive = true
 
 }
 
-output "iot_certificate_device_2_arn" {
-  description = "iot_certificate_arn"
-  value       = aws_iot_certificate.iot_certificate_device_2.arn
+output "iot-device-2-certificate-arn" {
+  description = "iot-device-2-certificate-arn"
+  value       = aws_iot_certificate.iot-device-2-certificate.arn
 
 }
 
-output "iot_certificate_certificate_device_2_pem" {
-  description = "iot_certificate_certificate_pem"
-  value       = aws_iot_certificate.iot_certificate_device_2.certificate_pem
+output "iot-device-2-certificate-pem" {
+  description = "iot-device-2-certificate-pem"
+  value       = aws_iot_certificate.iot-device-2-certificate.certificate_pem
   sensitive = true
 }
 
-output "iot_certificate_certificate_device_2_public_key" {
-  description = "iot_certificate_certificate_public_key"
-  value       = aws_iot_certificate.iot_certificate_device_2.public_key
+output "iot-device-2-certificate-public-key" {
+  description = "iot-device-2-certificate-public-key"
+  value       = aws_iot_certificate.iot-device-2-certificate.public_key
   sensitive = true
 }
 
-output "iot_certificate_certificate_device_2_private_key" {
-  description = "iot_certificate_certificate_private_key"
-  value       = aws_iot_certificate.iot_certificate_device_2.private_key
+output "iot-device-2-certificate-private-key" {
+  description = "iot-device-2-certificate-private-key"
+  value       = aws_iot_certificate.iot-device-2-certificate.private_key
   sensitive = true
 
 }

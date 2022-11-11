@@ -1,11 +1,11 @@
-variable "device1" {
-    description = "Device-1 Name"
+variable "iot-device-1" {
+    description = "iot-device-1"
     type = string
     default = "iot-device-1"
 }
 
-variable "device2" {
-    description = "Device-2 Name"
+variable "iot-device-2" {
+    description = "iot-device-2"
     type = string
     default = "iot-device-2"
 }
