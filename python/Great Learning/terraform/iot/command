@@ -24,4 +24,10 @@ terraform output -raw token_value
 
 https://stackoverflow.com/questions/63845957/terraform-saving-output-to-file
 
+git igone DS_STORE
+
+
+https://stackoverflow.com/questions/18393498/gitignore-all-the-ds-store-files-in-every-folder-and-subfolder
+
+
 
