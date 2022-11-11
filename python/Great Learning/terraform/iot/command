@@ -29,5 +29,6 @@ git igone DS_STORE
 
 https://stackoverflow.com/questions/18393498/gitignore-all-the-ds-store-files-in-every-folder-and-subfolder
 
+git reset --soft HEAD~1
 
 
