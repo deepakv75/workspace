@@ -12,7 +12,7 @@ import statistics
 class AggregateModel:
 
     def __init__(self):
-        self._db = Database('iot_agg_data')
+        self._db = Database('iot-agg-data')
 
     # This function is use to get all the items in 'iot-agg-data'
     def find_all(self):
