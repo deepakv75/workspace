@@ -2,7 +2,7 @@
 /*
  * Copyright 2010-2017 Amazon.com, Inc. or its affiliates. All Rights Reserved.
 
- * This  File is modified by GreatLearning.in for the educational purposes. 
+ * This  File is modified by GreatLearning.in for the educational purposes.
  *
  * Licensed under the Apache License, Version 2.0 (the "License").
  * You may not use this file except in compliance with the License.
@@ -43,7 +43,7 @@ def customCallback(client, userdata, message):
 
 def publishBedSideMonitorData(loopCount):
     message = {}
-    message['deviceid'] = 'BSM_G101'
+    message['deviceid'] = 'iot-thing-2'
     try:
         if loopCount % PublishFreqTemperature == 0:
             value = float(random.normalvariate(99, 1.5))
