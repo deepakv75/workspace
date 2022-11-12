@@ -1,3 +1,11 @@
+python3 BedSideMonitor-iot-thing-1.py -e a2ivq4k0cqy6mm-ats.iot.us-east-1.amazonaws.com -r AmazonRootCA1.pem -c certificate.pem.crt -k private.pem.key -id iot-thing-1 -t iot/topic
+
+python3 BedSideMonitor-iot-thing-2.py -e a2ivq4k0cqy6mm-ats.iot.us-east-1.amazonaws.com -r AmazonRootCA1.pem -c certificate.pem.crt -k private.pem.key -id iot-thing-2 -t iot/topic
+
+
+
+
+
 https://gist.github.com/noahcoad/d2ac692b487200559a6a0a0b8762a690#file-create_aws_iot_thing_from_command_line-md
 
 https://support.hashicorp.com/hc/en-us/articles/5175257151891-How-to-output-sensitive-data-with-Terraform

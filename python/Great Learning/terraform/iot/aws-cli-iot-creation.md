@@ -68,7 +68,7 @@ THING_NAME=$(jq -r '.thingName' < create-thing.json)
 # prereqs
 brew install mosquitto
 pip3 install --user awsiotsdk
-git clone --depth 1 https://github.com/aws/aws-iot-device-sdk-python-v2.git
+git clone --depth 1 https://github.com/aws/aws-iot-thing-sdk-python-v2.git
 
 # subscribe to watch traffic with mosquitto
 mosquitto_sub --cert ${THING_NAME}-certificate.pem.crt --key ${THING_NAME}-private.pem.key --cafile AmazonRootCA1.pem -h $(jq -r '.endpointAddress' < describe-endpoint.json) -p 8883 -t '#' -v
@@ -77,7 +77,7 @@ mosquitto_sub --cert ${THING_NAME}-certificate.pem.crt --key ${THING_NAME}-priva
 mosquitto_pub --cert ${THING_NAME}-certificate.pem.crt --key ${THING_NAME}-private.pem.key --cafile AmazonRootCA1.pem -h $(jq -r '.endpointAddress' < describe-endpoint.json) -p 8883 -t 'hello/world' -m '{"msg":"hello world"}'
 
 # push sample data into AWS IoT using the device SDK
-cd aws-iot-device-sdk-python-v2/samples
+cd aws-iot-thing-sdk-python-v2/samples
 python3 pubsub.py --endpoint $(jq -r '.endpointAddress' < ../../describe-endpoint.json) --root-ca ../../AmazonRootCA1.pem --cert ../../${THING_NAME}-certificate.pem.crt --key ../../${THING_NAME}-private.pem.key
 ```
 
