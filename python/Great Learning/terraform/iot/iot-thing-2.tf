@@ -25,7 +25,7 @@ resource "aws_iot_certificate" "iot-thing-2-certificate" {
     EOT
   }
   /*depends_on = [
-    null_resource.folder_cert
+    null_resource.folder-cert
   ]*/
 }
 

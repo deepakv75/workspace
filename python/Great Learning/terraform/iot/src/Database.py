@@ -8,6 +8,7 @@ from botocore.exceptions import ClientError
 class Database:
    
     def __init__(self, collection):
+        boto3.setup_default_session(profile_name='carzso')
         self._dynamodb = boto3.resource('dynamodb')
         self._db_collection = self._dynamodb.Table(collection)
 

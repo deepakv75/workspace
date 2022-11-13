@@ -1,0 +1,42 @@
+1. copy all files from
+
+source - /
+destination - /app/
+
+/app/appspec.yml
+/app/scripts
+/app/backend.zip
+/app/buildspec.yml
+/app/backend/service
+/app/backend/service/healthcareService.py
+/app/backend/service/requirements.txt
+
+
+
+------
+
+forget above let me do it some thing really complex
+
+s=opt/codedeploy-agent/deployment-root/53223333eeeee/d-111ssdsd/
+deployment-archive/backend/service/healthcareService.py
+
+r=pt/codedeploy-agent/deployment-root/53223333eeeee/d-111ssdsd/
+deployment-archive/backend/service/requirements.txt
+
+service= /HealthcareService/service/
+
+arc=pt/codedeploy-agent/deployment-root/53223333eeeee/d-111ssdsd/
+deployment-archive/backend.zip
+
+/HealthcareService
+
+unzip arc=pt/codedeploy-agent/deployment-root/53223333eeeee/d-111ssdsd/
+deployment-archive/backend/service
+
+/HealthcareService/healthcareService.py
+/HealthcareService/requirements.txt
+
+in
+
+
+

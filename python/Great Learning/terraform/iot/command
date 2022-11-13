@@ -46,3 +46,21 @@ Thing Type->Group->SubGroup
 Thing-<-Thing Type-<-SubGroup
 Thing Certficate->add to->Thing
 Thing Policy->attached to->Thing Certficate
+
+
+https://stackoverflow.com/questions/18896329/export-data-from-dynamodb
+
+
+aws dynamodb scan --max-items 3 --table-name <TABLE_NAME> \
+| jq '{"<TABLE_NAME>": [.Items[] | {PutRequest: {Item: .}}]}' > data.json
+
+aws dynamodb batch-write-item --request-items file://data.json --endpoint-url http://localhost:8000
+
+https://thekevinwang.com/2021/04/11/csv-to-dynamodb/
+
+https://www.gcptutorials.com/post/how-to-write-and-delete-batch-items-in-dynamodb-using-python
+
+https://gmusumeci.medium.com/how-to-create-amazon-dynamodb-tables-in-aws-with-terraform-aff8e49e3c21
+
+https://stackoverflow.com/questions/66623471/boto3-and-dynamodb-how-to-mimic-aggregation
+

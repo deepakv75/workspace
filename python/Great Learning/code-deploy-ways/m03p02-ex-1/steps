@@ -1,0 +1,28 @@
+1. Creaet deplopment
+2. AWS create deployment id - d-122dsdsd
+3. Communicate to EC2's (deploy - cluster-1) - Code-deplopyagent
+4. Handshake happen
+5. Code-deploy agent create a directory with same deployment id
+6. create d/opt/...../d122dsdsd
+7. "Send me the file for deployment"? it deployment take this
+m03p02.zip
+8. Codedeploy-agent thank you received
+9. uzip the m03p02.zip in d112dsdsd/deployment-archive/
+10. appspec.yml, raw_data.py and scripts/(with all scripts)
+11. cagent read appspec.yml
+11.1 -> app-stop.sh -> stop the server
+12. source - / -> /opt/..../d122dsdsd/deployment-archive/
+13 destination - /home/ubuntu/app - oh my God I don't have the app
+directory in /home/ubuntu
+14. let me create it /home/ubuntu/app
+15. copy raw_data.py, appspec.yml and scripts in /home/ubuntu/app
+16. What is next steps
+17. oho my mistake I have run pre-install.sh before doing from point
+11-16
+18. I understand my mistake now I will run preinstall.sh
+19. ok Now I execute 11-16
+20. let execute post-install.sh
+21. it will delete appspec.yml and whole scipts folder and 
+install boto3
+22. Yeppeee
+23. app-star.sh
