@@ -9,6 +9,8 @@ from decimal import Decimal
 import sys
 import time
 import threading
+import os
+
 
 
 # Class for creating upload threads for concurrent data upload
@@ -56,7 +58,7 @@ class DynamoDBUploadThread(threading.Thread):
                         'datatype': row['datatype'],
                         'value': float(row['value'])
                     }
-                batch.put_item(Item=json.loads(json.dumps(data),parse_float=Decimal))
+                #batch.put_item(Item=json.loads(json.dumps(data),parse_float=Decimal))
     
     # Returing the total records processed and total records to be handled
     # by this thread
@@ -67,8 +69,8 @@ class DynamoDBUploadThread(threading.Thread):
 
 # Class for spliting the csv files to smaller chuncks using pandas
 class CSVSplit():
-    def __init__(self, filenname, row_count=1000):
-        self.filename = filenname
+    def __init__(self, filename, row_count=1000):
+        self.filename = filename
         self.row_count = row_count
 
     # Spliting file in to smaller files to be handed over the the thread
@@ -109,8 +111,11 @@ def print_progress_bar(index, total, label,start_time, end_time):
 start_time = time.time()
 
 # STEP 1. Spliting the mail file in to 5000 small chunks 
-# it will create smaller csv files 
-csv_split = CSVSplit('iot-raw-data',5000)
+# it will create smaller csv files
+
+filename = os.path.dirname(os.path.abspath(__file__))+'/'+'iot-raw-data'
+
+csv_split = CSVSplit(filename,5000)
 (splitted_files, total_rows) = csv_split.do()
 
 # STEP 2 -  Created no of threads to handle the uploading of the data on the 
