@@ -3,6 +3,7 @@ from Database import Database
 # Imports AggregateModel for getting items from 'iot-agg-data'
 from AggregateModel import AggregateModel
 import json
+import os
 
 # AlertDataModel class is model class for "iot-alerts-data" table. All the operation on "iot-alerts-data" table 
 # would be perform through this model class
@@ -21,7 +22,8 @@ class AlertDataModel:
         print(f"Processing rules for device {deviceid}")
 
         # Reading rules.json file and reading all the rules
-        f=open("rules.json")
+        
+        f=open(os.path.dirname(os.path.abspath(__file__))+'/'+'rules.json')
         rules = json.loads(f.read())
         f.close()
 

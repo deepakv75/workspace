@@ -18,5 +18,17 @@ resource "null_resource" "folder-cert" {
     EOT
     
   }
+  
 }
+
+resource "null_resource" "run-app" {
+provisioner "local-exec" {
+    command = "python3 ./src/Main.py"
+}
+
+  depends_on = [
+    null_resource.upload-data
+  ]
+}
+
 

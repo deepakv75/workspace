@@ -58,7 +58,7 @@ class DynamoDBUploadThread(threading.Thread):
                         'datatype': row['datatype'],
                         'value': float(row['value'])
                     }
-                #batch.put_item(Item=json.loads(json.dumps(data),parse_float=Decimal))
+                batch.put_item(Item=json.loads(json.dumps(data),parse_float=Decimal))
     
     # Returing the total records processed and total records to be handled
     # by this thread
@@ -103,19 +103,36 @@ def print_progress_bar(index, total, label,start_time, end_time):
     progress = index / total
     min, sec = divmod((end_time-start_time), 60)
     time_taken = '%02d:%02d' % (min, sec)
-    #print(f"[{'=' * int(n_bar * progress):{n_bar}s}] {int(100 * progress)}% {index}/{total} {label}", end="\r", flush=False)
-    sys.stdout.write('\r\r')
-    sys.stdout.write(f"[{'=' * int(n_bar * progress):{n_bar}s}] {int(100 * progress)}% {index}/{total} {time_taken}m {label}")
-    sys.stdout.flush()
+    print(f"{int(100 * progress)}% {index}/{total} {time_taken}m {label}")
+    #sys.stdout.write('\r\r')
+    #sys.stdout.write(f"[{'=' * int(n_bar * progress):{n_bar}s}] {int(100 * progress)}% {index}/{total} {time_taken}m {label}")
+    #sys.stdout.flush()
 
 start_time = time.time()
+
+boto3.setup_default_session(profile_name='carzso')
+autoscaling_client = boto3.client('application-autoscaling')
+#Read capacity
+autoscaling_client.register_scalable_target(ServiceNamespace='dynamodb',
+                                            ResourceId='table/iot-raw-data',
+                                            ScalableDimension='dynamodb:table:ReadCapacityUnits',
+                                            MinCapacity=1,
+                                            MaxCapacity=10)
+#Write capacity
+autoscaling_client.register_scalable_target(ServiceNamespace='dynamodb',
+                                            ResourceId='table/iot-raw-data',
+                                            ScalableDimension='dynamodb:table:WriteCapacityUnits',
+                                            MinCapacity=100,
+                                            MaxCapacity=1000)
+
+
 
 # STEP 1. Spliting the mail file in to 5000 small chunks 
 # it will create smaller csv files
 
 filename = os.path.dirname(os.path.abspath(__file__))+'/'+'iot-raw-data'
 
-csv_split = CSVSplit(filename,5000)
+csv_split = CSVSplit(filename,3000)
 (splitted_files, total_rows) = csv_split.do()
 
 # STEP 2 -  Created no of threads to handle the uploading of the data on the 
@@ -131,13 +148,13 @@ for file in splitted_files:
 # Then total all the record process till now by each thread and 
 # generate the progress bar
 while True:
-    time.sleep(0.25)
+    time.sleep(1)
     total_row_processed = 0
     for th in threads:
         (th_total_rows, row_counts) = th.get_progress()
         total_row_processed += row_counts
         end_time=time.time()
-        print_progress_bar(total_row_processed, total_rows, "uploading", start_time, end_time)
+    print_progress_bar(total_row_processed, total_rows, "uploading", start_time, end_time)
     if(total_row_processed >= total_rows):
         break
 
@@ -149,3 +166,16 @@ end_time=time.time()
 
 # STEP 5. Last complete message
 print_progress_bar(total_row_processed, total_rows, "completed", start_time, end_time)
+
+#Read capacity
+autoscaling_client.register_scalable_target(ServiceNamespace='dynamodb',
+                                            ResourceId='table/iot-raw-data',
+                                            ScalableDimension='dynamodb:table:ReadCapacityUnits',
+                                            MinCapacity=5,
+                                            MaxCapacity=10)
+#Write capacity
+autoscaling_client.register_scalable_target(ServiceNamespace='dynamodb',
+                                            ResourceId='table/iot-raw-data',
+                                            ScalableDimension='dynamodb:table:WriteCapacityUnits',
+                                            MinCapacity=5,
+                                            MaxCapacity=10)
