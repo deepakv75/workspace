@@ -64,3 +64,10 @@ https://gmusumeci.medium.com/how-to-create-amazon-dynamodb-tables-in-aws-with-te
 
 https://stackoverflow.com/questions/66623471/boto3-and-dynamodb-how-to-mimic-aggregation
 
+
+Dynamo Autoscalling
+
+https://omerkarabacak.medium.com/creating-auto-scaling-enabled-aws-dynamodb-table-with-terraform-843072c29a84
+
+
+
