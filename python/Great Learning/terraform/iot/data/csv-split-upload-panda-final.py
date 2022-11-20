@@ -11,6 +11,20 @@ import time
 import threading
 import os
 
+boto3.setup_default_session(profile_name='carzso')
+autoscaling_client = boto3.client('application-autoscaling')
+#Read capacity
+autoscaling_client.register_scalable_target(ServiceNamespace='dynamodb',
+                                            ResourceId='table/iot-raw-data',
+                                            ScalableDimension='dynamodb:table:ReadCapacityUnits',
+                                            MinCapacity=1,
+                                            MaxCapacity=10)
+#Write capacity
+autoscaling_client.register_scalable_target(ServiceNamespace='dynamodb',
+                                            ResourceId='table/iot-raw-data',
+                                            ScalableDimension='dynamodb:table:WriteCapacityUnits',
+                                            MinCapacity=100,
+                                            MaxCapacity=1000)
 
 
 # Class for creating upload threads for concurrent data upload
@@ -58,7 +72,7 @@ class DynamoDBUploadThread(threading.Thread):
                         'datatype': row['datatype'],
                         'value': float(row['value'])
                     }
-                #batch.put_item(Item=json.loads(json.dumps(data),parse_float=Decimal))
+                batch.put_item(Item=json.loads(json.dumps(data),parse_float=Decimal))
     
     # Returing the total records processed and total records to be handled
     # by this thread
@@ -115,7 +129,7 @@ start_time = time.time()
 
 filename = os.path.dirname(os.path.abspath(__file__))+'/'+'iot-raw-data'
 
-csv_split = CSVSplit(filename,5000)
+csv_split = CSVSplit(filename,2000)
 (splitted_files, total_rows) = csv_split.do()
 
 # STEP 2 -  Created no of threads to handle the uploading of the data on the 
@@ -149,3 +163,16 @@ end_time=time.time()
 
 # STEP 5. Last complete message
 print_progress_bar(total_row_processed, total_rows, "completed", start_time, end_time)
+
+#Read capacity
+autoscaling_client.register_scalable_target(ServiceNamespace='dynamodb',
+                                            ResourceId='table/iot-raw-data',
+                                            ScalableDimension='dynamodb:table:ReadCapacityUnits',
+                                            MinCapacity=5,
+                                            MaxCapacity=10)
+#Write capacity
+autoscaling_client.register_scalable_target(ServiceNamespace='dynamodb',
+                                            ResourceId='table/iot-raw-data',
+                                            ScalableDimension='dynamodb:table:WriteCapacityUnits',
+                                            MinCapacity=5,
+                                            MaxCapacity=10)
