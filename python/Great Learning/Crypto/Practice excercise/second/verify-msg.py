@@ -9,7 +9,7 @@ import json
 # - private key and message encrypt with Bob public key
 # Bob <------------ Alice 
 # digitally signature <---------- Alice public key
-# encrypt message <--------- Bob private key
+# decrypt message <--------- Bob private key
 
 # Reading Alice public key
 f = open("alice-public.pem", "r")
