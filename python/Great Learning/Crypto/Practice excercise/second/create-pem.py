@@ -38,6 +38,7 @@ f = open("alice-private.pem", "w")
 f.write(private_pem.decode())
 f.close()
 
+
 # Assigning the public key from the pair
 alice_public_key = alice_private_key.public_key()
 
