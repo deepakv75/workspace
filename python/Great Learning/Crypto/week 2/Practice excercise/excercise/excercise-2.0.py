@@ -9,6 +9,10 @@ import base64
 import random
 import copy
 
+# Mentor Excercise Extended - Showing how to create a blockchain, blocks, and
+# transactions in block. Digital signature and Block Hash from Merkel tree
+# added
+
 # Merkel Tree Root created from the TXN ID's of each transactions
 # instead of the serilaize data of each transactions
 
