@@ -179,3 +179,12 @@ Account
 2. Pub kye store - Blockchain (presistent)
 3. Address - store Blockchain (persistent)
 
+
+
+b'sfdsfsafsdwr3223423233'\34343\34343\\34'
+
+b'23e23232e233222'
+
+decode
+
+23e23232e233222

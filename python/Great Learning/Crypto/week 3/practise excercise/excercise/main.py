@@ -1,22 +1,20 @@
-from evm import EVM
+from node import NODE
 from transaction_exception import InvalidTrasactionException
 
 # Creating user account
-EVM.create_account('Alice')
-EVM.create_account('Bob')
+NODE.create_account('Alice')
+NODE.create_account('Bob')
 
-print(EVM.get_account('Alice').address)
-print(EVM.get_account('Bob').address)
+#print(NODE.get_account('Alice'))
+#print(NODE.get_account('Bob'))
 
 try:
-    EVM.create_transaction('Alice', 'Bob', 50)
-    EVM.create_transaction('Bob', 'Alice', 50)
-    EVM.create_transaction('Alice', 'deepak', 50)
+    NODE.create_transaction('Alice', 'Bob', 50)
+    NODE.create_transaction('Bob', 'Alice', 50)
 except InvalidTrasactionException as e:
     print(e.message)
 
-for trnx_hash in EVM.get_trasactions():
-    print(str(EVM.get_trasactions()[trnx_hash]))
+#print(NODE.get_trasactions())
 
 
 
