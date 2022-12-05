@@ -180,11 +180,11 @@ class Blockchain:
         
         # Whatever account balances (plus or minus calculated in all the tranactions of
         # the blocks) then get added to the inital balance of the account. if the 
-        # calculated balance (account_balance+intial_balance) is equal to the current
+        # calculated balance (account_balance+initial_balance) is equal to the current
         # balance of the account then account balance would be valid otherwise return
         # False
         for account in account_balances:
-            balance = self._accounts[account].inital_balance + account_balances[account]
+            balance = self._accounts[account].initial_balance + account_balances[account]
             if(balance != self._accounts[account].balance):
                 return False
         return True
