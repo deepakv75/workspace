@@ -42,6 +42,10 @@ class Block:
     @property
     def hash_target(self):
         return self._hash_target
+    
+    @property
+    def transactions(self):
+        return self._transactions
 
     # Serializing and utf-8 encoding relevant data, and then hashing and creating a hex representation
     def hash_block(self):

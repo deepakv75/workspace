@@ -73,7 +73,35 @@ class Blockchain:
         # Appropriately transfer value from the sender to the receiver
         # For all transactions, first check that the sender has enough balance. 
         # Return False otherwise
+        
+        # Implementing 2.a
+        # Checking all the newly created block transactions for sender appropriate
+        # balance. From each transaction, extracting the sender information the 
+        # getting the respective account object to get the balance of the sender.
+        # If the trasaction value is greater then the sender balance then return
+        # False  
+        for transaction in transactions:
+            message = transaction['message']
+            transaction_value = message['value']
+            transaction_sender = self._accounts[message['sender']]
+            sender_balance = transaction_sender.balance
+            if(transaction_value > sender_balance):
+                return False
+
+        # Once all the trasactions and their respecive senders have enought balance
+        # then process the transaction, credit the receiver and debit the sender
+
+        for transaction in transactions:
+            message = transaction['message']
+            transaction_value = message['value']
+            transaction_sender = self._accounts[message['sender']]
+            transaction_receiver = self._accounts[message['receiver']]
+            transaction_sender.decrease_balance(transaction_value)
+            transaction_receiver.increase_balance(transaction_value)
+        
         return True
+    
+
 
     # Creates a new block and appends to the chain
     # Also clears the pending transactions as they are part of the new block now
@@ -100,25 +128,79 @@ class Blockchain:
     def __validate_chain_hash_integrity(self):
         # Run through the whole blockchain and ensure that previous hash is actually the hash of the previous block
         # Return False otherwise
+        # Implementing 2.b (i)
+        for index in range(1, len(self._chain)):
+            if (self._chain[index].previous_block_hash != self._chain[index - 1].hash_block()):
+                print(f'Previous block hash mismatch in block index: {index}')
+                return False
+
+            if (int(self._chain[index].hash_block(), 16) >= int(self._chain[index].hash_target, 16)):
+                print(f'Hash target not achieved in block index: {index}')
+                return False
         return True
 
     def __validate_block_hash_target(self):
         # Run through the whole blockchain and ensure that block hash meets hash target criteria, and is the actual hash of the block
         # Return False otherwise
+        for index in range(1, len(self._chain)):
+            block_hash=self._chain[index].block_hash
+            # Implementing 2.b (ii)
+            
+            # Checking hash target criteria
+            if(int(block_hash, 16) > int(self._hash_target, 16)):
+                return False
+            
+            # Checking hash of the block with the stored nonce value
+            if(block_hash != self._chain[index].hash_block()):
+                return False
         return True
 
     def __validate_complete_account_balances(self):
         # Run through the whole blockchain and ensure that balances never become negative from any transaction
         # Return False otherwise
+        # Implementing 2.b (iii)
+        # Getting all the transaction from blocks and then creating a dict for storing
+        # plus or minus the value for that account in a account_balance dict
+        # like account_balance['Alice'] = 30 etc. 
+        account_balances = {}
+        for index in range(1, len(self._chain)):
+            for transaction in self._chain[index].transactions:
+                message = transaction['message']
+                sender = message['sender']
+                receiver = message['receiver']
+                value = message['value']
+                if(sender in account_balances):
+                    account_balances[sender] = account_balances[sender] - value
+                else:
+                    account_balances[sender] = - value
+                if(receiver in account_balances):
+                    account_balances[receiver] = account_balances[receiver] + value
+                else:
+                    account_balances[receiver] = value
+        
+        # Whatever account balances (plus or minus calculated in all the tranactions of
+        # the blocks) then get added to the inital balance of the account. if the 
+        # calculated balance (account_balance+intial_balance) is equal to the current
+        # balance of the account then account balance would be valid otherwise return
+        # False
+        for account in account_balances:
+            balance = self._accounts[account].inital_balance + account_balances[account]
+            if(balance != self._accounts[account].balance):
+                return False
         return True
 
     # Blockchain validation function
     # Runs through the whole blockchain and applies appropriate validations
     def validate_blockchain(self):
         # Call __validate_chain_hash_integrity and implement that method. Return False if check fails
+        if (self.__validate_chain_hash_integrity() == False):
+            return False
         # Call __validate_block_hash_target and implement that method. Return False if check fails
+        if (self.__validate_block_hash_target() == False):
+            return False
         # Call __validate_complete_account_balances and implement that method. Return False if check fails
-
+        if (self.__validate_complete_account_balances() == False):
+            return False
         return True
 
     def add_account(self, account):
