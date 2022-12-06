@@ -33,7 +33,7 @@ class Account:
 
     @property
     def initial_balance(self):
-        return self._inital_balance
+        return self._initial_balance
 
     def increase_balance(self, value):
         self._balance += value
