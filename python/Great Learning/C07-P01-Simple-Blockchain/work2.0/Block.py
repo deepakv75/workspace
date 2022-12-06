@@ -24,7 +24,7 @@ class Block:
         self.mine_block()
 
     def __str__(self):
-        return f'\nBlock index: {self._index}\nTimestamp: {self._timestamp}\nTransactions: {json.dumps(self._transactions, indent=4, sort_keys=True)}\nPrevious Block Hash: {self._previous_block_hash}\nMetadata: {self._metadata}\nHash Target: {self._hash_target}\nNonce: {self._nonce}\nBlock Hash: {self._block_hash}\n'
+        return f'\nBlock index: {self._index}\nTimestamp: {self._timestamp}\nTransactions: {self._transactions}\nPrevious Block Hash: {self._previous_block_hash}\nMetadata: {self._metadata}\nHash Target: {self._hash_target}\nNonce: {self._nonce}\nBlock Hash: {self._block_hash}\n'
 
     #__repr__ is called on the individual elements (instead of __str__) 
     # if you try to print a list of the items or objects

@@ -22,7 +22,7 @@ class Blockchain:
         self._accounts = {}
 
     def __str__(self):
-        return f"\n\033[92mChain:{self._chain}\033[00m\n\n\n\n\033[91mPending Transactions: {json.dumps(self._pending_transactions, indent=4, sort_keys=True)}\033[00m\n"
+        return f"Chain:\n{self._chain}\n\nPending Transactions: {self._pending_transactions}\n"
 
     @property
     def hash_target(self):
@@ -49,8 +49,7 @@ class Blockchain:
         encoded_message_hash = message_hash.encode('utf-8')
 
         # Signature - Encode to bytes and then Base64 Decode to get the original signature format back 
-        #signature = base64.b64decode(transaction['signature'].encode('utf-8'))
-        signature = base64.b64decode(bytes.fromhex(transaction['signature']))
+        signature = base64.b64decode(transaction['signature'].encode('utf-8'))
 
         try:
             # Load the public_key object and verify the signature against the calculated hash

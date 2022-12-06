@@ -3,7 +3,6 @@ import time
 from Block import Block
 from Blockchain import Blockchain
 from Account import Account
-import json
 
 hash_target = ('000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff')
 
@@ -37,7 +36,7 @@ block_chain.create_new_block()
 
 
 print(block_chain)
-print(json.dumps(block_chain.get_account_balances(), indent=4))
+print(block_chain.get_account_balances())
 
 validation_result = block_chain.validate_blockchain()
 if (validation_result):

@@ -98,7 +98,8 @@ class Account:
         )
 
         # 1.b (v) Convert the signature from ‘bytes’ to an appropriate string based format
-        signature = base64.b64encode(digital_signature).hex()
+        signature = base64.b64encode(digital_signature).decode('utf-8')
+
         self._nonce = nonce
         return {'message': transaction_message, 'signature': signature}
         
