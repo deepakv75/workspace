@@ -144,8 +144,8 @@ class Blockchain:
         # Return False otherwise
         for index in range(1, len(self._chain)):
             block_hash=self._chain[index].block_hash
-            # Implementing 2.b (ii)
             
+            # Implementing 2.b (ii)
             # Checking hash target criteria
             if(int(block_hash, 16) > int(self._hash_target, 16)):
                 return False

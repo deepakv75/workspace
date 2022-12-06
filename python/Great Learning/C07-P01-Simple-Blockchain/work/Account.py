@@ -75,7 +75,7 @@ class Account:
 
         # Implemeting 1.b 
         # 1.b (i) Generate the private key object from the pem created
-        private_key = serialization.load_pem_private_key(self._private_pem,None)
+        private_key = serialization.load_pem_private_key(self._private_pem, None)
 
         # 1.b (ii) Generate the hash of the transaction message
         # Serialize transaction data with keys ordered, and then convert to bytes format
@@ -98,7 +98,6 @@ class Account:
         )
 
         # 1.b (v) Convert the signature from ‘bytes’ to an appropriate string based format
-
         signature = base64.b64encode(digital_signature).decode('utf-8')
 
         self._nonce = nonce
