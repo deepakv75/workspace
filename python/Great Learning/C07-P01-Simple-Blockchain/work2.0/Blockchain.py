@@ -75,30 +75,34 @@ class Blockchain:
         # Return False otherwise
         
         # Implementing 2.a
-        # Checking all the newly created block transactions for sender appropriate
-        # balance. From each transaction, extracting the sender information the 
-        # getting the respective account object to get the balance of the sender.
-        # If the trasaction value is greater then the sender balance then return
-        # False  
-        for transaction in transactions:
-            message = transaction['message']
-            transaction_value = message['value']
-            transaction_sender = self._accounts[message['sender']]
-            sender_balance = transaction_sender.balance
-            if(transaction_value > sender_balance):
-                return False
-
-        # Once all the trasactions and their respecive senders have enought balance
-        # then process the transaction, credit the receiver and debit the sender
-
+        # Checking the transaction value is greator then sender balance, if so then 
+        # that transaction would be added to invalid transaction list and would be
+        # dropped from pending transactions. If sender has enough balance then credit
+        # debit would be perfomed for that transaction. If in a block there is even
+        # one trasaction is invalid then the function will return False and node
+        # needs to remine the block with the valid transactions.
+        invalid_transactions = []
         for transaction in transactions:
             message = transaction['message']
             transaction_value = message['value']
             transaction_sender = self._accounts[message['sender']]
             transaction_receiver = self._accounts[message['receiver']]
-            transaction_sender.decrease_balance(transaction_value)
-            transaction_receiver.increase_balance(transaction_value)
+            sender_balance = transaction_sender.balance
+            if(transaction_value < sender_balance):
+                transaction_sender.decrease_balance(transaction_value)
+                transaction_receiver.increase_balance(transaction_value)
+            else:
+                invalid_transactions.append(transaction)
+
+        # Dropping invalid transactions from pendint transactions
+        for transactions in invalid_transactions:
+            self._pending_transactions.remove(transaction)
+       
+        # return False to drop the current block and remine the block
+        if (len(invalid_transactions)>0):
+            return False        
         
+        # return True carry on with current block
         return True
     
 
@@ -107,12 +111,18 @@ class Blockchain:
     # Also clears the pending transactions as they are part of the new block now
     def create_new_block(self):
         new_block = Block(len(self._chain), self._pending_transactions, self._chain[-1].block_hash, self._hash_target)
-        if self.__process_transactions(self._pending_transactions):
-            self._chain.append(new_block)
-            self._pending_transactions = []
-            return new_block
-        else:
-            return False
+        if not self.__process_transactions(self._pending_transactions):
+            # Remining the block excluding the invalid trasactions
+            # checking if any pending transaction is there to create block
+            if (len(self._pending_transactions)>0):
+                new_block = Block(len(self._chain), self._pending_transactions, self._chain[-1].block_hash, self._hash_target)
+            else:
+                # return False coz there is no pending trasaction left to create 
+                # block
+                return False
+        self._chain.append(new_block)
+        self._pending_transactions = []
+        return new_block
 
     # Simple transaction with just one sender, one receiver, and one value
     # Created by the account and sent to the blockchain instance
