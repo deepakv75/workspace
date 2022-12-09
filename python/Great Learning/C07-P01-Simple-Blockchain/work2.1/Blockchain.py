@@ -192,6 +192,10 @@ class Blockchain:
                 account_balances[sender] -= value
                 account_balances[receiver] += value
         
+        for account in account_balances:
+            if(account_balances[account] != self._accounts[account].balance):
+                return False
+
         return True
 
     # Blockchain validation function
