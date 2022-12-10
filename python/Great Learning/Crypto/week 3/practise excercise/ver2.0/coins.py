@@ -24,8 +24,8 @@ class Coins(type):
 class Bitcoins(metaclass=Coins):
     pass 
 
-Bitcoins.generate_coins()
-Bitcoins.generate_coins()
-Bitcoins.generate_coins()
-print(Bitcoins.total_coins_generated)
-print(Bitcoins.get('total_coins_generated'))
+#Bitcoins.generate_coins()
+#Bitcoins.generate_coins()
+#Bitcoins.generate_coins()
+#print(Bitcoins.total_coins_generated)
+#print(Bitcoins.get('total_coins_generated'))
