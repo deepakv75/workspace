@@ -126,7 +126,7 @@ class Blockchain:
         self._pending_transactions = []
         return new_block
 
-    # Simple transaction with just one sender, one receiver, and one amount data
+    # Create mining transactions
     def create_mine_transaction(self, miner, tx_metadata=''):
         new_transaction = {'sender': 'coinbase', 'receiver': miner, 'amount': '6.5', 'tx_metadata': tx_metadata}
         return new_transaction
