@@ -94,11 +94,11 @@ class Blockchain:
             else:
                 invalid_transactions.append(transaction)
 
-        # Dropping invalid transactions from pendint transactions
+        # Dropping invalid transactions from pending transactions
         for transactions in invalid_transactions:
             self._pending_transactions.remove(transaction)
        
-        # return False to drop the current block and remine the block
+        # return False to drop the current block and remine the new block
         if (len(invalid_transactions)>0):
             return False        
         
@@ -191,7 +191,8 @@ class Blockchain:
 
                 account_balances[sender] -= value
                 account_balances[receiver] += value
-        
+        # Checking the calcuated account balance with the current account balance
+        # if found a difference then some tempering of the transaction happened
         for account in account_balances:
             if(account_balances[account] != self._accounts[account].balance):
                 return False
