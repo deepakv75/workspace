@@ -32,7 +32,7 @@
 
 #### Output (refer output.txt)
 <br />  
-ERROR: bob Account : Sending '100' more then their account Balance '90'<br />
+ERROR: 'bob' Account : Sending '100' more then the current account Balance '90'<br />
 <br />  
 Transaction {'sender': 'bob', 'receiver': 'alice', 'value': 100, 'tx_metadata': '', 'nonce': 2} will be deleted<br /> 
 <br /> 
