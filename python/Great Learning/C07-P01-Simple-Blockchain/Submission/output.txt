@@ -1,0 +1,37 @@
+ERROR: bob Account : Sending '100' more then their account Balance '90'
+Transaction {'sender': 'bob', 'receiver': 'alice', 'value': 100, 'tx_metadata': '', 'nonce': 2} will be deleted
+INFO: Invalid transaction {'sender': 'bob', 'receiver': 'alice', 'value': 100, 'tx_metadata': '', 'nonce': 2} deleted from Pending Transactions
+Chain:
+[
+Block index: 0
+Timestamp: 1671690268.546188
+Transactions: []
+Previous Block Hash: The Times 03/Jan/2009 Chancellor on brink of second bailout for banks
+Metadata: Genesis block using same string as bitcoin!
+Hash Target: None
+Nonce: 0
+Block Hash: 67d10626dbd32c566edb7790f516357a224047fcf9918d5f4388ae869891898d
+, 
+Block index: 1
+Timestamp: 1671690269.967552
+Transactions: [{'message': {'sender': 'alice', 'receiver': 'bob', 'value': 20, 'tx_metadata': '', 'nonce': 1}, 'signature': 'I6B17yf8h+UGptDTDingEOZSP/1s4xcPC4EIwKjQqQPSjOQsKMRb9C+umxdh7AjDbT6m8ueICVH5MUtW4aG9JCiSjHuoxkFu2K3SN7L44XK+jP+/T/kwndzI/g3UsZmanlxb4nUhNDPzU1ZTKRpE1dIY16iION8QhEh3GiqF10/uWYQ8KX17Lx1YUctBwmoY5lJZVCw+xluRSIa/ycE2LA9+3xTKr/lDqoU27scotldbQunOzDiG9VQ5fQ6+Xx4UnzzSTVc0Xoin7v/OV2pMbXrFWXGi/FjHfym0yCrYpppS9VYTGY0NSuL8TA+eNqoVaqyOBc09yxNt8FTBH8SL/w=='}, {'message': {'sender': 'bob', 'receiver': 'carol', 'value': 30, 'tx_metadata': '', 'nonce': 1}, 'signature': 'n+TVxYtRu0k3O//nMrLXSFBXWAn2pNbOYYzqq/xUR62ocyI+PDxT+ilzAEZFSrmJ2XeLw9rbjIhcsq9w/4/AtfSrLNz/bTIqEmsdnjhHPLcxJLsrMB4lqctx302IYn6BVRFop45lZLrZNUq+/pvMB3K6zH7faPcuwe/NM7c24TqNp/l4w96QzcKWGfDIKRrMVLYP04+DAW12lQiLHcb91Sg0OS7QthgXAJkf9ZXbYOTfMqMxwYm+XVQAxwX4F9gUsKHp58vD981TbBvdOAr4rGrmq6XGQHiPzuEvSSwyKpYh1W/RVuOjzuQwBmAfhKuFduVBtt4jL620g9X0ojP7+Q=='}, {'message': {'sender': 'carol', 'receiver': 'alice', 'value': 50, 'tx_metadata': '', 'nonce': 1}, 'signature': 'VpMNOigPmsuqtf6611INgClkavvmZ04OasI5Fzlo6ZCbyghUZR2ObEAOXY6ZWuNHe41yY+luN9w7STDHljsQMYPbE1YwkXnGR6vHrDiuoUes2zqGESRiiK0QyHwMVRu0mwTQDtBqhik9ZmOLgv2+JctVlznSqxEhWCJu9d4/8HlnICXbrZ6qM1zj5+1c3OoAYBjEaJHxGszvKyaUXsoadrVCxrY3VvCWwY4wfaL7o9ZSNlyGeVkrO5My9fr1o6hYdPFVAZ6kULhhXuB9wTtoLpjPGpQUFrh+VNoqmlVI+8I8My24GPiaXkeMhs9JuFaqhqf9jEMnOmjSoJcqrbrlsw=='}]
+Previous Block Hash: 67d10626dbd32c566edb7790f516357a224047fcf9918d5f4388ae869891898d
+Metadata: 
+Hash Target: 000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+Nonce: 2933
+Block Hash: 000cbf9cae7fd50bb247f57274d323f488667ce6af2c5a3616fc0b1ec702d756
+, 
+Block index: 2
+Timestamp: 1671690271.4092631
+Transactions: [{'message': {'sender': 'alice', 'receiver': 'dave', 'value': 20, 'tx_metadata': '', 'nonce': 2}, 'signature': 'G6+2lhuN62Cw2no1di39KvToj1qgCm0s1/1hICR2ktpzBeVLi47mkKDunT4rnMEzPUbBlmQmDNC1l9/D/1NRuRClglKcxrFYKXbqAvVozI826B290iPNawkPXv2XZJYA1di2z73fgDAx0ojWSGMnomeD5LzQFgNNeLhzwmi4F7wSf76fxQfniyXEWXB5e3HMbYIDLP4opZ+fe+EKzWWqv5Yit6WRrGM6DDPvukvZFm1Oisr53Kkrnpx3g6CbNvfaw72b2DfW5tMy5gg8/U4uiiYsia5RbGVn8lGoHSFJ8kGiOvmeultL+AXQdRgOfw3EQ2tYOLvewL9ya2NBIoy51g=='}, {'message': {'sender': 'dave', 'receiver': 'carol', 'value': 35, 'tx_metadata': '', 'nonce': 1}, 'signature': 'AQAlmKd+bNRYKj1E0h4X8cVfsI0j5DN2C81r4Xh5jwewFT38PY320SZBdPTgRYVPcve5+kWc5GzMmPAiZ6AnU+VRd7lp94BNeS9UrwqvFS1gyHJCypCNGv0aTFN/fPY/hy0/vjIqB3NGRswPiIXtBH4Z/YZJJilkOiRxfkSpA3LfyJFP58kOJgThZclKJA8CmkxC47gUZu1/tLFXTlb0qytKfI3cc5AzRsdRrgzHFUqNNh+YGOxVSac/CrEvSkBOLLm2gCaGX67ppaugIbJJlYvYlHY21PO8RA56YVhM9XGVfvHMYQ/bFwwjtwXnSIjOJNuUxmQC8AIH6Shv74yV/w=='}]
+Previous Block Hash: 000cbf9cae7fd50bb247f57274d323f488667ce6af2c5a3616fc0b1ec702d756
+Metadata: 
+Hash Target: 000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+Nonce: 3352
+Block Hash: 000a7054956758e4086013958d5a1e727a0741cf897b5c9f65544a8ccbc0f8e3
+]
+
+Pending Transactions: []
+
+[{'id': 'alice', 'balance': 110}, {'id': 'bob', 'balance': 90}, {'id': 'carol', 'balance': 115}, {'id': 'dave', 'balance': 85}]
+Validation successful
