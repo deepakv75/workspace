@@ -22,7 +22,7 @@ class Blockchain:
         self._accounts = {}
 
     def __str__(self):
-        return f"Chain:\n{self._chain}\n\nPending Transactions: {self._pending_transactions}\n"
+        return f"\nChain:\n{self._chain}\n\nPending Transactions: {self._pending_transactions}\n"
 
     @property
     def hash_target(self):
@@ -93,13 +93,13 @@ class Blockchain:
                 transaction_receiver.increase_balance(transaction_value)
             else:
                 # Invalid transaction added to the list
-                print(f"ERROR: {transaction_sender.id} Account : Sending '{transaction_value}' more then their account Balance '{sender_balance}'")
-                print(f"Transaction {transaction['message']} will be deleted")
+                print(f"\nERROR: {transaction_sender.id} Account : Sending '{transaction_value}' more then their account Balance '{sender_balance}'")
+                print(f"\nTransaction {transaction['message']} will be deleted")
                 invalid_transactions.append(transaction)
 
         # Dropping invalid transactions from pending transactions
         for transactions in invalid_transactions:
-            print(f"INFO: Invalid transaction {transactions['message']} deleted from Pending Transactions")
+            print(f"\nINFO: Invalid transaction {transactions['message']} deleted from Pending Transactions")
             self._pending_transactions.remove(transaction)
        
         # return False to drop the current block and remine the new block
@@ -136,7 +136,7 @@ class Blockchain:
             self._pending_transactions.append(transaction)
             return True
         else:
-            print(f'ERROR: Transaction: {transaction} failed signature validation')
+            print(f'\nERROR: Transaction: {transaction} failed signature validation')
             return False
 
 
@@ -146,7 +146,7 @@ class Blockchain:
         # Implementing 2.b (i)
         for index in range(1, len(self._chain)):
             if (self._chain[index].previous_block_hash != self._chain[index - 1].hash_block()):
-                print(f'Previous block hash mismatch in block index: {index}')
+                print(f'\nPrevious block hash mismatch in block index: {index}')
                 return False
         return True
 
@@ -159,12 +159,12 @@ class Blockchain:
             # Implementing 2.b (ii)
             # Checking hash target criteria
             if(int(block_hash, 16) > int(self._hash_target, 16)):
-                print(f'ERROR: Stored block hash for block index: {index} is greater then target hash')
+                print(f'\nERROR: Stored block hash for block index: {index} is greater then target hash')
                 return False
             
             # Checking hash of the block with the stored nonce value
             if(block_hash != self._chain[index].hash_block()):
-                print(f'ERROR: Stored block hash for block index: {index} is not same calculated hash')
+                print(f'\nERROR: Stored block hash for block index: {index} is not same calculated hash')
                 return False
         return True
 

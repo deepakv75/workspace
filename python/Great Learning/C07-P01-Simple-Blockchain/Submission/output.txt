@@ -1,6 +1,9 @@
 ERROR: bob Account : Sending '100' more then their account Balance '90'
+
 Transaction {'sender': 'bob', 'receiver': 'alice', 'value': 100, 'tx_metadata': '', 'nonce': 2} will be deleted
+
 INFO: Invalid transaction {'sender': 'bob', 'receiver': 'alice', 'value': 100, 'tx_metadata': '', 'nonce': 2} deleted from Pending Transactions
+
 Chain:
 [
 Block index: 0

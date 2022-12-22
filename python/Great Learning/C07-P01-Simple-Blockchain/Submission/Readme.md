@@ -32,9 +32,12 @@
 
 #### Output (refer output.txt)
 <br />  
-ERROR: bob Account : Sending '100' more then their account Balance '90'<br /> 
+ERROR: bob Account : Sending '100' more then their account Balance '90'<br />
+<br />  
 Transaction {'sender': 'bob', 'receiver': 'alice', 'value': 100, 'tx_metadata': '', 'nonce': 2} will be deleted<br /> 
+<br /> 
 INFO: Invalid transaction {'sender': 'bob', 'receiver': 'alice', 'value': 100, 'tx_metadata': '', 'nonce': 2} deleted from Pending Transactions<br /> 
+<br /> 
 Chain:<br /> 
 [<br /> 
 Block index: 0<br /> 
