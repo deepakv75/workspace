@@ -93,7 +93,7 @@ class Blockchain:
                 transaction_receiver.increase_balance(transaction_value)
             else:
                 # Invalid transaction added to the list
-                print(f"\nERROR: {transaction_sender.id} Account : Sending '{transaction_value}' more then their account Balance '{sender_balance}'")
+                print(f"\nERROR: '{transaction_sender.id}' Account : Sending '{transaction_value}' more then the current account Balance '{sender_balance}'")
                 print(f"\nTransaction {transaction['message']} will be deleted")
                 invalid_transactions.append(transaction)
 
