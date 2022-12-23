@@ -189,7 +189,6 @@ class Blockchain:
                     account_balances[receiver] = self._accounts[receiver].initial_balance
 
                 if(value > account_balances[sender]):
-                    print(f"ERROR: {sender.id} Account : Sending '{value}' more then their account Balance '{account_balances[sender]}' in block number {index}")
                     return False
 
                 account_balances[sender] -= value
@@ -198,7 +197,6 @@ class Blockchain:
         print(account_balances)
         for account in account_balances:
             if(account_balances[account] != self._accounts[account].balance):
-                print(f"ERROR: {account} Account : Sending '{account_balances[account]}' is not matching with current account balance '{self._accounts[account].balance}'")
                 return False
         
         return True
