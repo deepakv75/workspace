@@ -1,0 +1,5 @@
+https://stackoverflow.com/questions/9198310/how-to-set-node-env-to-production-development-in-os-x
+
+NODE_ENV=production node app.js
+
+https://riptutorial.com/node-js/example/10101/setting-node-env--production-

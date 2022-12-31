@@ -1,0 +1,2 @@
+The express.static middleware function is based on serve-static module
+https://expressjs.com/en/resources/middleware/serve-static.html

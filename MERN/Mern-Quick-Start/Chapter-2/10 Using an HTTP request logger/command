@@ -1,0 +1,8 @@
+https://expressjs.com/en/resources/middleware/morgan.html
+
+
+tiny: Minimal output
+short: Same as tiny, including remote IP address
+common: Standard Apache log output
+combined: Standard Apache combined log output
+dev: Displays the same information as the tiny format does. However, the response statuses are colored.

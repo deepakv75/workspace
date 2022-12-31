@@ -1,0 +1,3 @@
+https://nodejs.org/api/zlib.html
+
+The Accept-Encoding HTTP header is used to determine which content-encoding mechanism is supported on the client-side (for example web browser) while the Content- Encoding HTTP header is used to tell the client which content encoding mechanism was applied to the response body
