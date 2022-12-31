@@ -1,0 +1,11 @@
+https://expressjs.com/en/guide/using-middleware.html#middleware.router
+
+error handling 
+https://expressjs.com/en/guide/error-handling.html
+
+
+list of middleware functions
+https://github.com/senchalabs/connect#middleware
+
+third party middleware
+https://expressjs.com/en/resources/middleware.html
