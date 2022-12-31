@@ -1,0 +1,6 @@
+DEBUG=express:* node debugging.js
+
+DEBUG=myapp node myapp.js
+
+DEBUG=myapp,express:* node myapp.js
+
