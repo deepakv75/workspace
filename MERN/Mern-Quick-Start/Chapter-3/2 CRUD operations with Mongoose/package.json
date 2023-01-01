@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "mongoose": "^6.8.2"
+  },
+  "name": "2-crud-operations-with-mongoose",
+  "version": "1.0.0",
+  "main": "mongoose-models.js",
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
