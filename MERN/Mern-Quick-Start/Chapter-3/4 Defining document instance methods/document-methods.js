@@ -16,6 +16,14 @@ UserSchema.method('setFullName', function setFullName(v) {
 	this.lastName = fullName[0] || ''
 	this.firstName = fullName[1] || ''
 })
+
+/* Can also defined like this
+	UserSchema.methods.setFullName = function setFullName(v) {
+       const fullName = String(v).split(' ')
+       this.lastName = fullName[0] || ''
+       this.firstName = fullName[1] || ''
+}
+*/
 UserSchema.method('getFullName', function getFullName() {
 	return `${this.lastName} ${this.firstName}`
 })
