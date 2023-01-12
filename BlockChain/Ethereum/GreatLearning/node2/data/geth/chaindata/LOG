@@ -1,0 +1,30 @@
+=============== Jan 8, 2023 (IST) ===============
+09:34:24.805588 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+09:34:24.819163 db@open opening
+09:34:24.821626 version@stat F·[] S·0B[] Sc·[]
+09:34:24.825310 db@janitor F·2 G·0
+09:34:24.825504 db@open done T·6.325375ms
+09:34:24.875271 db@close closing
+09:34:24.875451 db@close done T·175.667µs
+=============== Jan 8, 2023 (IST) ===============
+10:05:37.256836 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+10:05:37.257509 version@stat F·[] S·0B[] Sc·[]
+10:05:37.257527 db@open opening
+10:05:37.257582 journal@recovery F·1
+10:05:37.258955 journal@recovery recovering @1
+10:05:37.265330 memdb@flush created L0@2 N·625 S·52KiB "\x02d\xfc..\x19Ba,v430":"\xfe\x88\xcf..H\xef\xcc,v363"
+10:05:37.265985 version@stat F·[1] S·52KiB[52KiB] Sc·[0.25]
+10:05:37.283455 db@janitor F·3 G·0
+10:05:37.283673 db@open done T·26.136792ms
+10:05:37.833618 db@close closing
+10:05:37.834749 db@close done T·1.127083ms
+=============== Jan 8, 2023 (IST) ===============
+10:22:24.623083 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+10:22:24.623482 version@stat F·[1] S·52KiB[52KiB] Sc·[0.25]
+10:22:24.623496 db@open opening
+10:22:24.623533 journal@recovery F·1
+10:22:24.624343 journal@recovery recovering @3
+10:22:24.628570 memdb@flush created L0@5 N·267 S·11KiB "Dat..ion,v628":"unc..own,v893"
+10:22:24.629204 version@stat F·[2] S·63KiB[63KiB] Sc·[0.50]
+10:22:24.645267 db@janitor F·4 G·0
+10:22:24.645287 db@open done T·21.784167ms
