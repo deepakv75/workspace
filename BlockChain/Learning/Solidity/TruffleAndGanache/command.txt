@@ -1,0 +1,54 @@
+Following KBA bootcam video's
+
+1. Install node
+2. Install truffle
+3. Install ganache 
+
+
+
+npm install -g truffle
+
+truffle version
+
+output
+Truffle v5.7.3 (core: 5.7.3)
+Ganache v7.7.3
+Solidity v0.5.16 (solc-js)
+Node v18.13.0
+Web3.js v1.8.1
+
+npm install -g ganache
+
+ganache --version
+
+ganache v7.7.3 (@ganache/cli: 0.8.2, @ganache/core: 0.8.2)
+
+1. Create a folder "CERTI"
+2. Write a command "truffle init"
+3. truffle create contract Certi
+4. truffle compile //to comiple the smart contract
+5. Start the network
+6. ganache -i 5777
+7. Create a migration file "cert.js" and specify the account and code
+8. truffle migrate
+9. It will deploy the contract
+10. Now test the contract
+11. Test 1 - truffle console // also can be truffle console --network=development
+12. >let cobj = await certi.deployed()
+13. > cobj // will display the object of the contract
+14. now get all accounts from ganache
+15.  > let accounts = await web3.eth.getAccounts()
+16. Now let's test the contract
+17. > let txnobj = await cobj.newCertificate("KBA123", "Ethereum Bootcamp", "Deepak", "S", "09-07-2002",({from : accounts[0]}))
+18. Now lets take the data output
+19. > let data = await cobj.certificateDetails("KBA123")
+20. > data
+21. Now check whether other then admin can create the transactions
+22 > let txnobj = await cobj.newCertificate("KBA123", "Ethereum Bootcamp", "Deepak", "S", "09-07-2002",({from : accounts[1]}))
+23. This will print 'Insufficent Privilege"
+24. Test 2- "Create a test case file"
+25. truffle create test certi
+26. It will creat certi.js in test folder and then write some test cases
+27. truffle test
+
+
