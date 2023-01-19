@@ -96,6 +96,7 @@ contract RPSGame {
             responderAttempt = true;
         }
         
+        //Implementing 1.a
         if(initiatorAttempt == false && responderAttempt == true) {
             _gameData.comment = "Initiator changed his/her orginal choice, hence Responder is a WINNER!!";
             _gameData.state = RPSGameState.WIN;
@@ -111,6 +112,7 @@ contract RPSGame {
             _gameData.state = RPSGameState.DRAW;
         }
         else if(initiatorAttempt == true && responderAttempt == true){
+            //Implementing 1.b
             _gameData.state = RPSGameState.WIN;
             if(_gameData.initiator_choice == _gameData.responder_choice){
                 _gameData.comment = string(abi.encodePacked("Both choose ", choiceMap[_gameData.initiator_choice],", It's a DRAW!!"));
@@ -208,10 +210,3 @@ contract RPSServer {
         return game.getResult();
     }
 }
-
-
-
-
-
-
-
