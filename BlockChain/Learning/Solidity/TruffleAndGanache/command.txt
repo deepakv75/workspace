@@ -29,10 +29,11 @@ ganache v7.7.3 (@ganache/cli: 0.8.2, @ganache/core: 0.8.2)
 4. truffle compile //to comiple the smart contract
 5. Start the network
 6. ganache -i 5777
-7. Create a migration file "cert.js" and specify the account and code
+7. Create a migration file "1_cert.js" and specify the account and code
 8. truffle migrate
 9. It will deploy the contract
 10. Now test the contract
+
 11. Test 1 - truffle console // also can be truffle console --network=development
 12. >let cobj = await certi.deployed()
 13. > cobj // will display the object of the contract
@@ -46,6 +47,7 @@ ganache v7.7.3 (@ganache/cli: 0.8.2, @ganache/core: 0.8.2)
 21. Now check whether other then admin can create the transactions
 22 > let txnobj = await cobj.newCertificate("KBA123", "Ethereum Bootcamp", "Deepak", "S", "09-07-2002",({from : accounts[1]}))
 23. This will print 'Insufficent Privilege"
+w
 24. Test 2- "Create a test case file"
 25. truffle create test certi
 26. It will creat certi.js in test folder and then write some test cases
