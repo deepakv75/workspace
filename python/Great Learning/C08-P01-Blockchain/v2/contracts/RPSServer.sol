@@ -53,6 +53,7 @@ contract RPSGame {
     
     // Responder stores their hashed choice. Game and player states are adjusted accordingly.
     function addResponse(bytes32 _responder_hash) public {
+        require(_gameData.state == RPSGameState.INITIATED, "Game is not intiated");
         _gameData.responder_hash = _responder_hash;
         _gameData.state = RPSGameState.RESPONDED;
         _gameData.responder_state = PlayerState.PLAYED;
@@ -60,6 +61,7 @@ contract RPSGame {
     
     // Initiator adds raw choice number and random string. If responder has already done the same, the game should process the completion execution
     function addInitiatorChoice(uint8 _choice, string memory _randomStr) public returns (bool) {
+        require(_gameData.state == RPSGameState.RESPONDED, "Responder not responded yet");
         _gameData.initiator_choice = _choice;
         _gameData.initiator_random_str = _randomStr;
         _gameData.initiator_state = PlayerState.CHOICE_STORED;
@@ -71,6 +73,7 @@ contract RPSGame {
 
     // Responder adds raw choice number and random string. If initiator has already done the same, the game should process the completion execution
     function addResponderChoice(uint8 _choice, string memory _randomStr) public returns (bool) {
+        require(_gameData.state == RPSGameState.RESPONDED, "Responder not responded yet");
         _gameData.responder_choice = _choice;
         _gameData.responder_random_str = _randomStr;
         _gameData.responder_state = PlayerState.CHOICE_STORED;
@@ -138,6 +141,7 @@ contract RPSGame {
 
     // Returns the address of the winner, GameState (2 for WIN, 3 for DRAW), and the comment
     function getResult() public view returns (address, RPSGameState, string memory) {
+        require(_gameData.state == RPSGameState.WIN || _gameData.state == RPSGameState.DRAW, "Game is not yet ended");
         return (_gameData.winner, _gameData.state, _gameData.comment);
     } 
     
@@ -148,38 +152,52 @@ contract RPSServer {
     // Mapping for each game instance with the first address being the initiator and internal key aaddress being the responder
     mapping(address => mapping(address => RPSGame)) _gameList;
     
+    modifier isValidAddress(address _address) {
+        //Implementing 2.a
+        require(_address != address(0), "Zero adress passed");
+        require(_address != msg.sender, "You can not play with yourself");
+        _;
+    }
+
+    modifier isValidChoice(uint8 _choice) {
+        //Implementing 2.b
+        require(_choice >= 1 && _choice <= 3,"Please make a choice between (1-3)");
+        _;
+    }
+
+
     // Initiator sets up the game and stores its hashed choice in the creation itself. New game created and appropriate function called    
-    function initiateGame(address _responder, bytes32 _initiator_hash) public {
+    function initiateGame(address _responder, bytes32 _initiator_hash) public isValidAddress(_responder){
         RPSGame game = new RPSGame(msg.sender, _responder, _initiator_hash);
         _gameList[msg.sender][_responder] = game;
     }
 
     // Responder stores their hashed choice. Appropriate RPSGame function called   
-    function respond(address _initiator, bytes32 _responder_hash) public  {
+    function respond(address _initiator, bytes32 _responder_hash) public  isValidAddress(_initiator){
         RPSGame game = _gameList[_initiator][msg.sender];
         game.addResponse(_responder_hash);
     }
 
     // Initiator adds raw choice number and random string. Appropriate RPSGame function called  
-    function addInitiatorChoice(address _responder, uint8 _choice, string memory _randomStr) public returns (bool) {
+    function addInitiatorChoice(address _responder, uint8 _choice, string memory _randomStr) public isValidAddress(_responder) isValidChoice(_choice) returns (bool) {
         RPSGame game = _gameList[msg.sender][_responder];
         return game.addInitiatorChoice(_choice, _randomStr);
     }
 
     // Responder adds raw choice number and random string. Appropriate RPSGame function called
-    function addResponderChoice(address _initiator, uint8 _choice, string memory _randomStr) public returns (bool) {
+    function addResponderChoice(address _initiator, uint8 _choice, string memory _randomStr) public isValidAddress(_initiator) isValidChoice(_choice) returns (bool) {
         RPSGame game = _gameList[_initiator][msg.sender];
         return game.addResponderChoice(_choice, _randomStr);
     }
     
     // Result details request by the initiator
-    function getInitiatorResult(address _responder) public view returns (address, RPSGame.RPSGameState, string memory) {
+    function getInitiatorResult(address _responder) public view isValidAddress(_responder) returns (address, RPSGame.RPSGameState, string memory) {
         RPSGame game = _gameList[msg.sender][_responder];
         return game.getResult();
     }
 
     // Result details request by the responder
-    function getResponderResult(address _initiator) public view returns (address, RPSGame.RPSGameState, string memory) {
+    function getResponderResult(address _initiator) public view isValidAddress(_initiator) returns (address, RPSGame.RPSGameState, string memory) {
         RPSGame game = _gameList[_initiator][msg.sender];
         return game.getResult();
     }
