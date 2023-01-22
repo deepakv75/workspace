@@ -1,0 +1,27 @@
+npm init
+npm install --save-dev hardhat
+npx hardhat
+create empy hardhat.config.js
+npm install --save-dev @nomicfoundation/hardhat-toolbox
+create dir contracts
+create contract Token.sol
+npx hardhat compile
+create test
+create Token.js
+create scripts
+create deploy.js
+npx hardhat run scripts/deploy.js
+
+for deploying the external network
+npx hardhat run scripts/deploy.js --network <network-name>
+
+The ethers variable is available in the global scope. If you like your code always being explicit, you can add this line at the top:
+
+//const { ethers } = require("hardhat");
+
+npx hardhat test
+
+to connect standalone client
+npx hardhat node
+
+
