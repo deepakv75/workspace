@@ -53,6 +53,7 @@ contract RPSGame {
     
     // Responder stores their hashed choice. Game and player states are adjusted accordingly.
     function addResponse(bytes32 _responder_hash) public {
+        //Implementing 2.c
         require(_gameData.state == RPSGameState.INITIATED, "Game is not intiated");
         _gameData.responder_hash = _responder_hash;
         _gameData.state= RPSGameState.RESPONDED;
@@ -61,6 +62,7 @@ contract RPSGame {
     
     // Initiator adds raw choice number and random string. If responder has already done the same, the game should process the completion execution
     function addInitiatorChoice(uint8 _choice, string memory _randomStr) public returns (bool) {
+        //Implementing 2.c
         require(_gameData.state == RPSGameState.RESPONDED, "Responder not responded yet");
         _gameData.initiator_choice = _choice;
         _gameData.initiator_random_str = _randomStr;
@@ -73,6 +75,7 @@ contract RPSGame {
 
     // Responder adds raw choice number and random string. If initiator has already done the same, the game should process the completion execution
     function addResponderChoice(uint8 _choice, string memory _randomStr) public returns (bool) {
+        //Implementing 2.c
         require(_gameData.state == RPSGameState.RESPONDED, "Responder not responded yet");
         _gameData.responder_choice = _choice;
         _gameData.responder_random_str = _randomStr;
@@ -149,6 +152,7 @@ contract RPSGame {
 
     // Returns the address of the winner, GameState (2 for WIN, 3 for DRAW), and the comment
     function getResult() public view returns (address, RPSGameState, string memory) {
+        //Implementing 2.c
         require(_gameData.state == RPSGameState.WIN || _gameData.state == RPSGameState.DRAW, "Game is not yet ended");
         return (_gameData.winner, _gameData.state, _gameData.comment);
     } 

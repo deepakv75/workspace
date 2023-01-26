@@ -1,0 +1,2672 @@
+bplist00“_WebSubresources_WebMainResource¢‘	
+_WebResourceData_WebResourceMIMEType_WebResourceResponse^WebResourceURLOwo/* ----- Style Sheet for PolarSPARC ----- */
+/* ----- Version:       2.2         ----- */
+/* ----- Author:        Bhaskar S   ----- */
+/* ----- Date:          01/01/2021  ----- */
+/* ----- Last Modified: 01/03/2021  ----- */
+
+/* ============================================================================================== */
+
+/* ----- Common ----- */
+
+/* ----- Global Variables Block ----- */
+:root
+{
+    --tech_blue_0: #003399;
+    --tech_blue_1: #0077E6;
+    --tech_blue_2: #177EE0;
+    --tech_blue_3: #CCE6FF;
+
+    --math_green_0: #2B7A78;
+    --math_green_1: #3AAFA9;
+    --math_green_2: #DEF2F1;
+
+    --read_purple_0: #501B1D;
+    --read_purple_1: #64485C;
+
+    --read_grey_0: #5D5C61;
+}
+
+/* ----- Paragraph Block ----- */
+#para-div
+{
+    background: #FFFFFF;
+    color: #000000;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 15px;
+    padding-left: 25px;
+    padding-right: 25px;
+    text-align: justify;
+}
+#para-div span.note
+{
+    background: var(--tech_blue_0);
+    border-radius: 5px;
+    color: #FFFFFF;
+    font-weight: bold;
+    font-style: italic;
+    padding-left: 5px;
+    padding-right: 5px;
+    text-align: center;
+}
+#para-div span.caution
+{
+    background: #990000;
+    border-radius: 5px;
+    color: #FFFFFF;
+    font-weight: bold;
+    font-style: italic;
+    padding-left: 5px;
+    padding-right: 5px;
+    text-align: center;
+}
+
+/* ----- Attention Block ----- */
+#attn-div
+{
+    background: #F2CBCB;
+    border: 2px solid #8C0000;
+    box-shadow: 2px 2px 1px grey;
+    color: #8C0000;
+    font-family: "Courier New", Courier, Fixed;
+    font-size: 12px;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: auto;
+    width: 70%;
+}
+#attn-div h4
+{
+    background: #8C0000;
+    box-shadow: 2px 2px 1px grey;
+    color: #FFFFFF;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    font-weight: bold;
+    margin: -3px;
+    padding: 1px 1px 1px 5px;
+    text-align: center;
+    width: 15%;
+}
+#attn-div p
+{
+    font-weight: bold;
+    margin: 5px;
+    margin-top: 10px;
+}
+
+/* ----- Command Block ----- */
+#cmd-div
+{
+    background: var(--tech_blue_3);
+    border: 2px solid var(--tech_blue_1);
+    border-left: 20px solid var(--tech_blue_1);
+    border-radius: 5px;
+    color: var(--tech_blue_1);
+    font-family: "Courier New", Courier, Fixed;
+    font-size: 11px;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: auto;
+    padding-left: 10px;
+    width: 68%;
+}
+#cmd-div p, pre
+{
+    color: #992600;
+    font-family: "Courier New", Courier, Fixed;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ----- Source Code Block ----- */
+#src-outer-div-1
+{
+    background: #FEF9C7;
+    border: 2px solid #585858;
+    border-radius: 10px;
+    box-shadow: 2px 2px 1px grey;
+    color: #000000;
+    margin-left: auto;
+    margin-right: auto;
+    width: 70%;
+}
+.src-cap-1
+{
+    border-radius: 5px;
+    background: #474B4F;
+    color: #FEF9C7;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    font-weight: bold;
+    margin: -10px;
+    margin-left: 5%;
+    padding: 3px 10px 3px 10px;
+    text-align: center;
+    width: max-content;
+}
+.src-body-1
+{
+    font-family: Consolas, Monaco, "Courier New", Monospace;
+    font-size: 12px;
+    font-weight: normal;
+    margin: 5px;
+    overflow: auto;
+    padding: 5px;
+}
+.src-body-1 pre
+{
+    color: #585858;
+    font-weight: bold;
+    margin: 5px;
+    padding: 5px;
+}
+
+/* ----- Output Block ----- */
+#out-div
+{
+    background: #E8E8E8;
+    border: 2px solid #585858;
+    border-radius: 10px;
+    color: #000000;
+    font-family: "Courier New", Courier, Fixed;
+    font-size: 11px;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: auto;
+    width: 70%;
+}
+#out-div h4
+{
+    background: #585858;
+    color: #FFFFFF;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 5px;
+    padding: 1px 1px 1px 5px;
+    text-align: left;
+}
+#out-div p
+{
+    font-weight: normal;
+}
+#out-div pre
+{
+    color: #000000;
+    margin: 5px;
+    font-weight: normal;
+    white-space: pre-wrap;       /* css-3 */
+    white-space: -moz-pre-wrap;  /* Mozilla, since 1999 */
+    white-space: -o-pre-wrap;    /* Opera 7 */
+    word-wrap: break-word;       /* Internet Explorer 5.5+ */
+}
+
+/* ----- Code Style ----- */
+#code-div
+{
+    background: var(--tech_blue_3);
+    border: 1px solid var(--tech_blue_1);
+    border-left: 10px solid var(--tech_blue_0);
+    border-radius: 10px;
+    color: #000000;
+    font-family: "Courier New", Courier, Fixed;
+    font-size: 11px;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: auto;
+    padding-left: 11px;
+    padding-right: 11px;
+    width: 70%;
+}
+#code-div pre
+{
+    font-weight: bold;
+}
+
+/* ----- Info Block ----- */
+#info-div
+{
+    background: #A3D7F0;
+    border: 2px solid var(--tech_blue_2);
+    border-radius: 10px;
+    box-shadow: 2px 2px 1px grey;
+    color: #000000;
+    font-family: "Courier New", Courier, Fixed;
+    font-size: 12px;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: auto;
+    width: 70%;
+}
+#info-div h4
+{
+    background: var(--tech_blue_2);
+    border-radius: 5px;
+    color: #FFFFFF;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 3px;
+    padding: 5px 5px 5px 10px;
+    text-align: left;
+}
+#info-div p
+{
+    font-weight: bold;
+}
+#info-div pre
+{
+    font-weight: bold;
+    padding-left: 10px;
+    padding-right: 10px;
+    white-space: pre-wrap;       /* css-3 */
+    white-space: -moz-pre-wrap;  /* Mozilla, since 1999 */
+    white-space: -o-pre-wrap;    /* Opera 7 */
+    word-wrap: break-word;       /* Internet Explorer 5.5+ */
+}
+
+/* ----- Warning Block ----- */
+#warn-div
+{
+    background: #F6D190;
+    border: 2px solid #F9A820;
+    border-radius: 10px;
+    box-shadow: 2px 2px 1px grey;
+    color: #000000;
+    font-family: "Courier New", Courier, Fixed;
+    font-size: 12px;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: auto;
+    width: 70%;
+}
+#warn-div h4
+{
+    background: #F9A820;
+    border-radius: 5px;
+    color: #000000;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 3px;
+    padding: 5px 5px 5px 10px;
+    text-align: left;
+}
+#warn-div p
+{
+    font-weight: bold;
+}
+#warn-div pre
+{
+    font-weight: bold;
+    padding-left: 10px;
+    padding-right: 10px;
+    white-space: pre-wrap;       /* css-3 */
+    white-space: -moz-pre-wrap;  /* Mozilla, since 1999 */
+    white-space: -o-pre-wrap;    /* Opera 7 */
+    word-wrap: break-word;       /* Internet Explorer 5.5+ */
+}
+
+/* ----- Error Block ----- */
+#error-div
+{
+    background: #F7D3D0;
+    border: 2px solid #B72C20;
+    border-radius: 10px;
+    box-shadow: 2px 2px 1px grey;
+    color: #000000;
+    font-family: "Courier New", Courier, Fixed;
+    font-size: 12px;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: auto;
+    width: 70%;
+}
+#error-div h4
+{
+    background: #B72C20;
+    border-radius: 5px;
+    color: #FFFFFF;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 3px;
+    padding: 5px 5px 5px 10px;
+    text-align: left;
+}
+#error-div p
+{
+    font-weight: bold;
+}
+#error-div pre
+{
+    font-weight: bold;
+    padding-left: 10px;
+    padding-right: 10px;
+    white-space: pre-wrap;       /* css-3 */
+    white-space: -moz-pre-wrap;  /* Mozilla, since 1999 */
+    white-space: -o-pre-wrap;    /* Opera 7 */
+    word-wrap: break-word;       /* Internet Explorer 5.5+ */
+}
+
+/* ----- Text Style ----- */
+.bold
+{
+    font-weight: bold;
+}
+
+.underbold
+{
+    font-weight: bold;
+    text-decoration: underline #B72C20;
+    text-decoration-style: double;
+}
+
+.error
+{
+    color: #CC0000;
+    font-style: italic;
+    font-weight: bold;
+}
+
+.hi-yellow
+{
+    background: #FFFF99;
+    border-color: #FFCC00;
+    border-radius: 3px;
+    border-style: solid;
+    border-width: 2px;
+    font-family: Courier, Monospace;
+    font-size: 11px;
+    font-weight: bold;
+    margin-left: 2px;
+    padding-left: 2px;
+    margin-right: 3px;
+    padding-right: 3px;
+    padding-top: 2px;
+}
+
+.hi-orange
+{
+    background: #FFCC99;
+    border-color: #FF9933;
+    border-radius: 3px;
+    border-style: solid;
+    border-width: 2px;
+    font-family: Courier, Monospace;
+    font-size: 11px;
+    font-weight: bold;
+    margin-left: 2px;
+    padding-left: 2px;
+    margin-right: 3px;
+    padding-right: 3px;
+    padding-top: 2px;
+}
+
+.hi-pink
+{
+    background: #FFCCFF;
+    border-color: #FF4DFF;
+    border-radius: 3px;
+    border-style: solid;
+    border-width: 2px;
+    font-family: Courier, Monospace;
+    font-size: 11px;
+    font-weight: bold;
+    margin-left: 2px;
+    padding-left: 2px;
+    margin-right: 3px;
+    padding-right: 3px;
+    padding-top: 2px;
+}
+
+.hi-blue
+{
+    background: #B3FFFF;
+    border-color: #00CCCC;
+    border-radius: 3px;
+    border-style: solid;
+    border-width: 2px;
+    font-family: Courier, Monospace;
+    font-size: 11px;
+    font-weight: bold;
+    margin-left: 2px;
+    padding-left: 2px;
+    margin-right: 3px;
+    padding-right: 3px;
+    padding-top: 2px;
+}
+
+.hi-green
+{
+    background: #B3FFCC;
+    border-color: #00CC44;
+    border-radius: 3px;
+    border-style: solid;
+    border-width: 2px;
+    font-family: Courier, Monospace;
+    font-size: 11px;
+    font-weight: bold;
+    margin-left: 2px;
+    padding-left: 2px;
+    margin-right: 3px;
+    padding-right: 3px;
+    padding-top: 2px;
+}
+
+.hi-red
+{
+    background: #FFCCCC;
+    border-color: #FF4D4D;
+    border-radius: 3px;
+    border-style: solid;
+    border-width: 2px;
+    font-family: Courier, Monospace;
+    font-size: 11px;
+    font-weight: bold;
+    margin-left: 2px;
+    padding-left: 2px;
+    margin-right: 3px;
+    padding-right: 3px;
+    padding-top: 2px;
+}
+
+.hi-vanila
+{
+    background: #FFF7E6;
+    border-color: #FFDD99;
+    border-radius: 3px;
+    border-style: solid;
+    border-width: 2px;
+    font-family: Courier, Monospace;
+    font-size: 11px;
+    font-weight: bold;
+    margin-left: 2px;
+    padding-left: 2px;
+    margin-right: 3px;
+    padding-right: 3px;
+    padding-top: 2px;
+}
+
+.hi-purple
+{
+    background: #E6CCFF;
+    border-color: #9933FF;
+    border-radius: 3px;
+    border-style: solid;
+    border-width: 2px;
+    font-family: Courier, Monospace;
+    font-size: 11px;
+    font-weight: bold;
+    margin-left: 2px;
+    padding-left: 2px;
+    margin-right: 3px;
+    padding-right: 3px;
+    padding-top: 2px;
+}
+
+.hi-grey
+{
+    background:  #E5E5E5;
+    border-color: #7C7C7C;
+    border-radius: 3px;
+    border-style: solid;
+    border-width: 2px;
+    font-family: Courier, Monospace;
+    font-size: 11px;
+    font-weight: bold;
+    margin-left: 2px;
+    padding-left: 2px;
+    margin-right: 3px;
+    padding-right: 3px;
+    padding-top: 2px;
+}
+
+/* ----- Unicode Symbol Style ----- */
+#symbol-24
+{
+    font-size: 24px;
+}
+
+/* ============================================================================================== */
+
+/* ----- Blue Color (Technology) ----- */
+
+/* ----- Header Block(s) ----- */
+#ps-header {
+    display: inline-block;
+    width: 100%;
+}
+#ps-header img {
+    border: 3px solid var(--tech_blue_1);
+    border-radius: 10px;
+    height: 25vw;
+    width: 100%;
+}
+
+/* ----- Home Block(s) ----- */
+#ps-home {
+  font-size: 38px;
+  color: transparent;
+  user-select: none;
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  overflow: visible;
+  vertical-align: top;
+  font-style: normal;
+  height: 1em;
+  width: 1em;
+  mix-blend-mode: multiply;
+  background: linear-gradient(90deg, #ffffff 0%, #ffffff 12.5%, transparent 12.5%, transparent 87.5%, #ffffff 87.5%),
+              linear-gradient(0deg, transparent 0%, transparent 50%, var(--tech_blue_3) 50%, var(--tech_blue_3) 62.5%, transparent 62.5%),
+              linear-gradient(90deg, transparent 0%, transparent 43.75%, #ffffff 43.75%, #ffffff 56.25%, transparent 56.25%),
+              linear-gradient(0deg, #ffffff 0%, #ffffff 12.5%, var(--tech_blue_1) 12.5%, var(--tech_blue_1) 62.5%, transparent 62.5%);
+}
+#ps-home:before {
+  background-color: #ffffff;
+  border-color: transparent transparent var(--tech_blue_1) transparent;
+  border-style: solid;
+  border-width: 0 0.5em 0.375em 0.5em;
+  box-sizing: border-box;
+  content: '';
+  display: block;
+  position: absolute;
+  top: 0.05em;
+}
+#home-a
+{
+    color: var(--tech_blue_1);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 5px;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* ----- Footer Block(s) ----- */
+#footer-a
+{
+    color: var(--tech_blue_1);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* ----- Title Block(s) ----- */
+#title-div
+{
+    background: var(--tech_blue_3);
+    border: 5px solid var(--tech_blue_1);
+    border-radius: 5px;
+    border-style: double double;
+    color: var(--tech_blue_1);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+}
+#title-div p
+{
+    margin: 5px;
+}
+
+/* ----- Author and Date Block ----- */
+#ad-table
+{
+    background: #FFFFFF;
+    color: #000000;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18px;
+    font-style: italic;
+    font-weight: bold;
+    width: 100%
+}
+#ad-table .author-td
+{
+    text-align: left;
+}
+#ad-table .date-td
+{
+    text-align: right;
+}
+
+/* ----- Horizontal Line ----- */
+.line-hr
+{
+    color: var(--tech_blue_1);
+    border: 2px solid var(--tech_blue_1);
+}
+
+/* ----- Section Title Block ----- */
+#section-div
+{
+    background: #FFEB99;
+    border-left: 30px solid #585858;
+    border-radius: 5px;
+    box-shadow: 2px 2px 1px grey;
+    color: #000000;
+    display: inline-table;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 10px;
+    text-align: center;
+}
+#section-div p
+{
+    font-weight: bold;
+    margin: 5px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+/* ----- Step Block ----- */
+#step-div
+{
+    background: var(--tech_blue_3);
+    border-left: 15px solid var(--tech_blue_1);
+    border-radius: 5px;
+    box-shadow: 2px 2px 1px grey;
+    color: #000000;
+    display: table;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-left: 20px;
+    text-align: center;
+}
+#step-div p
+{
+    font-weight: bold;
+    margin: 5px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+/* ----- Step Table ----- */
+#step-table
+{
+    background: #FFFFFF;
+    border-spacing: 0;
+    color: var(--tech_blue_1);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: bold;
+    margin: 25px;
+}
+#step-table .text-td
+{
+    background: #FFEB99;
+    border: 2px solid var(--tech_blue_1);
+    border-radius: 3px;
+    display: table;
+    padding-left: 10px;
+    padding-right: 10px;
+    text-align: left;
+}
+#step-table .pointer-td
+{
+    width: 0;
+    height: 0;
+    border-radius: 3px;
+    border-top: 13px solid transparent;
+    border-bottom: 13px solid transparent;
+    border-left: 13px solid var(--tech_blue_1);
+}
+
+/* ----- Unordered List (Blue Square) ----- */
+#blue-sqr-ul
+{
+    color: var(--tech_blue_1);
+    line-height: 2;
+    list-style-type: square;
+    margin: 5px;
+}
+#blue-sqr-ul p
+{
+    color: #000000;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+/* ----- Unordered Sub List (Blue Disc) ----- */
+#blue-disc-ul
+{
+    color: var(--tech_blue_1);
+    line-height: 2;
+    list-style-type: disc;
+    margin: 10px;
+}
+#blue-disc-ul p
+{
+    color: #000000;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+}
+
+/* ----- Ordered List (Blue Numbers) ----- */
+#blue-ol
+{
+    color: var(--tech_blue_1);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 2;
+    margin: 5px;
+}
+#blue-ol p
+{
+    color: #000000;
+    font-weight: normal;
+}
+
+/* ----- 2-Column Table ----- */
+#col2-table
+{
+    background: #FFFFFF;
+    border: 2px solid var(--tech_blue_1);
+    border-radius: 5px;
+    color: var(--tech_blue_0);
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+    width: 70%
+}
+#col2-table th
+{
+    background: var(--tech_blue_3);
+    border-bottom: 1px solid var(--tech_blue_1);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 15px;
+    font-style: italic;
+    font-weight: bold;
+    padding-left: 5px;
+}
+#col2-table td
+{
+    color: #000000;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 15px;
+    font-weight: normal;
+    padding-left: 5px;
+}
+#col2-table .col2-c1-even
+{
+    background: var(--tech_blue_3);
+    width: 20%
+}
+#col2-table .col2-c1-odd
+{
+    width: 20%
+}
+#col2-table .col2-c2-even
+{
+    background: var(--tech_blue_3);
+    width: 80%
+}
+#col2-table .col2-c2-odd
+{
+    width: 80%
+}
+
+/* ----- 3-Column Table ----- */
+#col3-table
+{
+    background: #FFFFFF;
+    border: 2px solid var(--tech_blue_1);
+    border-radius: 5px;
+    color: var(--tech_blue_0);
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+    width: 70%
+}
+#col3-table th
+{
+    background: var(--tech_blue_3);
+    border-bottom: 1px solid var(--tech_blue_1);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 15px;
+    font-style: italic;
+    font-weight: bold;
+    padding-left: 5px;
+}
+#col3-table td
+{
+    color: #000000;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 15px;
+    font-weight: normal;
+    padding-left: 5px;
+}
+#col3-table .col3-c1-even
+{
+    background: var(--tech_blue_3);
+    width: 20%
+}
+#col3-table .col3-c1-odd
+{
+    width: 20%
+}
+#col3-table .col3-c2-even
+{
+    background: var(--tech_blue_3);
+    width: 20%
+}
+#col3-table .col3-c2-odd
+{
+    width: 20%
+}
+#col3-table .col3-c3-even
+{
+    background: var(--tech_blue_3);
+    width: 60%
+}
+#col3-table .col3-c3-odd
+{
+    width: 60%
+}
+
+/* ----- Image Block ----- */
+#img-outer-div
+{
+}
+.img-cls
+{
+    border: 2px solid var(--tech_blue_1);
+    border-radius: 5px;
+    box-shadow: 2px 2px 1px grey;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 10px;
+}
+.img-cap
+{
+    background: var(--tech_blue_3);
+    border-bottom: 1px solid var(--tech_blue_1);
+    border-left: 1px solid var(--tech_blue_1);
+    border-right: 1px solid var(--tech_blue_1);
+    box-shadow: 2px 2px 1px grey;
+    color: #000000;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    font-weight: bold;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    width: 10%;
+}
+
+/* ============================================================================================== */
+
+/* ----- Brown Color (Leadership) ----- */
+
+/* ----- Title Block(s) ----- */
+#title-div-2
+{
+    background: #FFFFFF;
+    border: 2px solid #660000;
+    border-radius: 5px;
+    border-left: 20px solid #660000;
+    border-right: 20px solid #660000;
+    color: #660000;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}
+#title-div-2 p
+{
+    margin: 5px;
+}
+
+/* ----- Author and Date Block ----- */
+#ad-table-2
+{
+    background: #FFFFFF;
+    color: #660000;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18px;
+    font-style: italic;
+    font-weight: bold;
+    width: 100%
+}
+#ad-table-2 .author-td
+{
+    text-align: left;
+}
+#ad-table-2 .date-td
+{
+    text-align: right;
+}
+
+/* ----- Horizontal Line ----- */
+.line-hr-2
+{
+    color: #660000;
+    border: 1px solid #660000;
+}
+
+/* ----- Section Title Block ----- */
+#section-div-2
+{
+    background: #F9A820;
+    border-left: 30px solid #585858;
+    border-radius: 5px;
+    box-shadow: 2px 2px 1px grey;
+    color: #000000;
+    display: inline-table;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 10px;
+    text-align: center;
+}
+#section-div-2 p
+{
+    font-weight: bold;
+    margin: 5px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+/* ----- Unordered List (Brown Square) ----- */
+#brown-sqr-ul
+{
+    color: #660000;
+    line-height: 2;
+    list-style-type: square;
+    margin: 5px;
+}
+#brown-sqr-ul p
+{
+    color: #000000;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+/* ----- Image Block ----- */
+#img-outer-div-2
+{
+}
+.img-cls-2
+{
+    border: 2px solid #660000;
+    border-radius: 5px;
+    box-shadow: 2px 2px 1px grey;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 10px;
+}
+.img-cap-2
+{
+    background: #660000;
+    box-shadow: 2px 2px 1px grey;
+    color: #FFFFFF;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    font-weight: bold;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    width: 10%;
+}
+
+/* ============================================================================================== */
+
+/* ----- Green Color (Math) ----- */
+
+/* ----- Header Block(s) ----- */
+#ps-header-3 img {
+    border: 3px solid var(--math_green_0);
+    border-radius: 10px;
+    height: 25vw;
+    width: 100%;
+}
+
+/* ----- Home Block(s) ----- */
+#ps-home-3 {
+    font-size: 38px;
+    color: transparent;
+    user-select: none;
+    position: relative;
+    display: inline-block;
+    box-sizing: border-box;
+    overflow: visible;
+    vertical-align: top;
+    font-style: normal;
+    height: 1em;
+    width: 1em;
+    mix-blend-mode: multiply;
+    background: linear-gradient(90deg, #ffffff 0%, #ffffff 12.5%, transparent 12.5%, transparent 87.5%, #ffffff 87.5%),
+    linear-gradient(0deg, transparent 0%, transparent 50%, var(--math_green_2) 50%, var(--math_green_2) 62.5%, transparent 62.5%),
+    linear-gradient(90deg, transparent 0%, transparent 43.75%, #ffffff 43.75%, #ffffff 56.25%, transparent 56.25%),
+    linear-gradient(0deg, #ffffff 0%, #ffffff 12.5%, var(--math_green_0) 12.5%, var(--math_green_0) 62.5%, transparent 62.5%);
+}
+#ps-home-3:before {
+    background-color: #ffffff;
+    border-color: transparent transparent var(--math_green_0) transparent;
+    border-style: solid;
+    border-width: 0 0.5em 0.375em 0.5em;
+    box-sizing: border-box;
+    content: '';
+    display: block;
+    position: absolute;
+    top: 0.05em;
+}
+#home-a-3
+{
+    color: var(--math_green_0);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 5px;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* ----- Footer Block(s) ----- */
+#footer-a-3
+{
+    color: var(--math_green_0);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* ----- Title Block(s) ----- */
+#title-div-3
+{
+    background: var(--math_green_2);
+    border: 5px solid var(--math_green_0);
+    border-radius: 20px;
+    border-style: double double;
+    color: var(--math_green_0);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+}
+#title-div-3 p
+{
+    margin: 5px;
+}
+
+/* ----- Author and Date Block ----- */
+#ad-table-3
+{
+    background: #FFFFFF;
+    color: #000000;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18px;
+    font-style: italic;
+    font-weight: bold;
+    width: 100%
+}
+#ad-table-3 .author-td
+{
+    text-align: left;
+}
+#ad-table-3 .date-td
+{
+    text-align: right;
+}
+
+/* ----- Horizontal Line ----- */
+.line-hr-3
+{
+    color: var(--math_green_0);
+    border: 2px solid var(--math_green_0);
+}
+
+/* ----- Section Title Block ----- */
+#section-div-3
+{
+    background: var(--math_green_0);
+    border-left: 30px solid #403B3B;
+    border-radius: 15px;
+    box-shadow: 2px 2px 1px grey;
+    color: #FEFFFF;
+    display: inline-table;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 10px;
+    text-align: center;
+}
+#section-div-3 p
+{
+    font-weight: bold;
+    margin: 5px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+/* ----- Step Block ----- */
+#step-div-3
+{
+    background: var(--math_green_2);
+    border-left: 15px solid var(--math_green_1);
+    border-radius: 15px;
+    box-shadow: 2px 2px 1px grey;
+    color: #403B3B;
+    display: table;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-left: 20px;
+    text-align: center;
+}
+#step-div-3 p
+{
+    font-weight: bold;
+    margin: 5px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+/* ----- Unordered List (Green Square) ----- */
+#green-sqr-ul
+{
+    color: var(--math_green_1);
+    line-height: 2;
+    list-style-type: square;
+    margin: 5px;
+}
+#green-sqr-ul p
+{
+    color: #000000;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+/* ----- 2-Column Table ----- */
+#col2-table-3
+{
+    background: #FFFFFF;
+    border: 2px solid var(--math_green_0);
+    border-radius: 5px;
+    color: #FEFFFF;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+    width: 70%
+}
+#col2-table-3 th
+{
+    background: var(--math_green_0);
+    border-bottom: 1px solid var(--math_green_1);
+    border-radius: 5px;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: bold;
+    padding-left: 5px;
+}
+#col2-table-3 td
+{
+    color: #000000;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 15px;
+    font-weight: normal;
+    padding-left: 5px;
+}
+#col2-table-3 .col2-c1-even
+{
+    background: var(--math_green_2);
+    width: 20%
+}
+#col2-table-3 .col2-c1-odd
+{
+    width: 20%
+}
+#col2-table-3 .col2-c2-even
+{
+    background: var(--math_green_2);
+    width: 80%
+}
+#col2-table-3 .col2-c2-odd
+{
+    width: 80%
+}
+
+/* ----- 2-Row Table ----- */
+#row2-table-3
+{
+    background: #FFFFFF;
+    border: 2px solid var(--math_green_0);
+    border-radius: 5px;
+    color: var(--math_green_2);
+    font-family: "Courier New", Courier, Fixed;
+    font-size: 13px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+    width: 70%
+}
+#row2-table-3 th
+{
+    background: var(--math_green_1);
+    border-radius: 5px;
+    border-bottom: 1px solid var(--math_green_0);
+    color: #000000;
+    font-weight: bold;
+    padding-left: 5px;
+}
+#row2-table-3 .th-c1
+{
+    width: 10%
+}
+#row2-table-3 td
+{
+    background: #F4F4F4;
+    border-radius: 5px;
+    color: #000000;
+    font-weight: normal;
+    padding-left: 5px;
+}
+
+/* ----- Image Block ----- */
+#img-outer-div-3
+{
+}
+.img-cls-3
+{
+    border: 2px solid var(--math_green_0);
+    border-radius: 5px;
+    box-shadow: 2px 2px 1px grey;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 10px;
+}
+.img-cap-3
+{
+    background: var(--math_green_1);
+    border-radius: 15px;
+    box-shadow: 2px 2px 1px grey;
+    color: #000000;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    font-weight: bold;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: -10px;
+    padding: 1px;
+    text-align: center;
+    width: 10%;
+}
+
+/* ============================================================================================== */
+
+/* ----- Weekly Reading Links ----- */
+
+/* ----- Home Block(s) ----- */
+#weekly-home {
+    font-size: 38px;
+    color: transparent;
+    user-select: none;
+    position: relative;
+    display: inline-block;
+    box-sizing: border-box;
+    overflow: visible;
+    vertical-align: top;
+    font-style: normal;
+    height: 1em;
+    width: 1em;
+    mix-blend-mode: multiply;
+    background: linear-gradient(90deg, #ffffff 0%, #ffffff 12.5%, transparent 12.5%, transparent 87.5%, #ffffff 87.5%),
+    linear-gradient(0deg, transparent 0%, transparent 50%, var(--read_purple_1) 50%, var(--read_purple_1) 62.5%, transparent 62.5%),
+    linear-gradient(90deg, transparent 0%, transparent 43.75%, #ffffff 43.75%, #ffffff 56.25%, transparent 56.25%),
+    linear-gradient(0deg, #ffffff 0%, #ffffff 12.5%, var(--read_grey_0) 12.5%, var(--read_grey_0) 62.5%, transparent 62.5%);
+}
+#weekly-home:before {
+    background-color: #ffffff;
+    border-color: transparent transparent var(--read_purple_1) transparent;
+    border-style: solid;
+    border-width: 0 0.5em 0.375em 0.5em;
+    box-sizing: border-box;
+    content: '';
+    display: block;
+    position: absolute;
+    top: 0.05em;
+}
+#weekly-home-a
+{
+    color: var(--read_purple_1);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 5px;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* ----- Footer Block(s) ----- */
+#weekly-footer-a
+{
+    color: var(--read_purple_0);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* ----- Author and Date Block ----- */
+#weekly-ad-table
+{
+    background: #FFFFFF;
+    color: #000000;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18px;
+    font-style: italic;
+    font-weight: bold;
+    width: 100%
+}
+#weekly-ad-table .author-td
+{
+    text-align: left;
+}
+#weekly-ad-table .date-td
+{
+    text-align: right;
+}
+
+/* ----- Horizontal Line ----- */
+.weekly-line-hr
+{
+    color: var(--read_purple_1);
+    border: 2px solid var(--read_purple_1);
+}
+
+/* ----- Weekly Links Heading Style ----- */
+#weekly-div
+{
+    background: var(--read_purple_0);
+    border-radius: 15px;
+    box-shadow: 2px 2px 1px grey;
+    color: #F8F0F0;
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 10px;
+    text-align: center;
+    width: max-content;
+}
+#weekly-div p
+{
+    font-weight: bold;
+    margin: 5px;
+    padding: 10px;
+}
+
+.week-p
+{
+    color: var(--read_grey_0);
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 15px;
+}
+
+#wk-head-div
+{
+    background: var(--read_purple_1);
+    border-radius: 15px;
+    box-shadow: 2px 2px 1px grey;
+    color: #F8F0F0;
+    display: block;
+    font-family: Garamond, serif;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 10px;
+    text-align: center;
+    width: max-content;
+}
+#wk-head-div p
+{
+    font-weight: bold;
+    margin: 5px;
+    padding: 10px;
+}
+
+.link-p
+{
+    color: var(--read_grey_0);
+    display: block;
+    font-family: Garamond, serif;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 25px;
+}
+
+/* ============================================================================================== */
+
+/* ----- End ----- */
+Xtext/cssO±bplist00‘
+X$versionY$archiverT$topX$objects Ü†_NSKeyedArchiver—	_WebResourceResponseÄØ''-.4567YZ[\]^_`abcdefghijklmnopqrstuyU$null› !"#$%&___nsurlrequest_proto_prop_obj_6___nsurlrequest_proto_prop_obj_3R$2___nsurlrequest_proto_prop_obj_0R$3___nsurlrequest_proto_prop_obj_4V$class___nsurlrequest_proto_prop_obj_1R$4R$0___nsurlrequest_proto_prop_obj_5___nsurlrequest_proto_prop_obj_2R$1ÄÄÄ	ÄÄ&ÄÄ Ä”()$+,WNS.base[NS.relativeÄ ÄÄ_2https://www.polarsparc.com/css/polarsparc-v2.2.css“/012Z$classnameX$classesUNSURL¢13XNSObject#Aƒ¿úsVØä »”89:IXWNS.keysZNS.objectsÆ;<=>?@ABCDEFGHÄ	Ä
+ÄÄÄÄÄÄÄÄÄÄÄÄÆKLMNOPQRSTUVWÄÄÄÄÄÄÄÄÄÄ Ä!Ä"Ä#Ä$Ä%\Content-Type_x-endurance-cache-level_Content-EncodingVServerWExpires]x-nginx-cache]Cache-ControlTDate[host-header^Content-LengthX__hhaa__]Accept-RangesTVary]Last-ModifiedXtext/cssQ2TgzipVApache_Fri, 24 Feb 2023 10:02:45 GMTYWordPress_max-age=2592000_Wed, 25 Jan 2023 10:02:45 GMT_c2hhcmVkLmJsdWVob3N0LmNvbQ==T7314_‹
+
+YnBsaXN0MDDdAQIDBAUGBwgJCgsMDQ4QEhQWGBocHiAiJCZcQ29udGVudC1UeXBlXxAXeC1lbmR1cmFuY2UtY2FjaGUtbGV2ZWxfEBBDb250ZW50LUVuY29kaW5nVlNlcnZlcldFeHBpcmVzXXgtbmdpbngtY2FjaGVdQ2FjaGUtQ29udHJvbFREYXRlW2hvc3QtaGVhZGVyXkNvbnRlbnQtTGVuZ3RoXUFjY2VwdC1SYW5nZXNUVmFyeV1MYXN0LU1vZGlmaWVkoQ9YdGV4dC9jc3OhEVEyoRNUZ3ppcKEVVkFwYWNoZaEXXxAdRnJpLCAyNCBGZWIgMjAyMyAxMDowMjo0NSBHTVShGVlXb3JkUHJlc3OhG18QD21heC1hZ2U9MjU5MjAwMKEdXxAdV2VkLCAyNSBKYW4gMjAyMyAxMDowMjo0NSBHTVShH18QHGMyaGhjbVZrTG1Kc2RXVm9iM04wTG1OdmJRPT2hIVQ3MzE0oSNVYnl0ZXOhJV8QD0FjY2VwdC1FbmNvZGluZ6EnXxAdU2F0LCAxMyBGZWIgMjAyMSAxMzo0OToxMyBHTVQACAAjADAASgBdAGQAbAB6AIgAjQCZAKgAtgC7AMkAywDUANYA2ADaAN8A4QDoAOoBCgEMARYBGAEqASwBTAFOAW0BbwF0AXYBfAF+AZABkgAAAAAAAAIBAAAAAAAAACgAAAAAAAAAAAAAAAAAAAGyUbytes_Accept-Encoding_Sat, 13 Feb 2021 13:49:13 GMT“/0vw_NSMutableDictionary£vx3\NSDictionary“/0z{_NSHTTPURLResponse£|}3_NSHTTPURLResponse]NSURLResponse    $ ) 2 7 I L b d é î Ø — Û ˆ=Dfilé∞≥µ∑πªΩø¡√ƒ∆» Ã”€ÁÈÎÌ"'2;ADMVXZaitÉÖáâãçèëìïóôõùüÆ∞≤¥∂∏∫ºæ¿¬ƒ∆» ÃŸÛ#16BQZhm{ÑÜãí≤ºŒÓÚ¯
+*/EIV[osá             ~              ï_2https://www.polarsparc.com/css/polarsparc-v2.2.css‘OLŒâPNG
+
+   IHDR  w  c   IÂ‹$   	pHYs  ƒ  ƒï+    IDATxúÏ›w`SÂﬁﬂYŸI3õÓA°å≤∑lD'ä˜ˆ:Ò^ΩéÎ‰˙Íu›Îû8eà
+»VFŸP
+•-tßiˆNŒzˇ(÷R
+m”$'Iüœ_‰Ùå_µ˝ˆ9œyŒÛ`<œÇ H‘‡BÄ HíC)É Ht°îA$∫P  ](eâ.î2ÇDJA¢•Ç —ÖRAêËB)É Ht°îA$∫P  ](eâ.î2ÇDJA¢•Ç —ÖRAêË"Ö. I˛ ué-/å£‰ÍâOJ{](tEHb¿–åúHg¯J¥Æ{ò∫ö?‚•n⁄Î≤˛sÖ≠
+I(eêé˘+◊Y~∫É∏[oƒ≈*˝%Ô£“!‘/ÉtÃ±ıÖ6 \–ÂÿÚ¢ ı â•“1ûˆ∂øùi;Ç¥Üzëøj~ßm FJ0±íT§ä4BëF*≥h˚…3˜'ô1ØI<®_ ‡B.”‚Ûèô« √¿p åÁhRôëqÎŒ⁄w±^¥¸¥`©HœºÎ††U#â•\»]ˇ·(÷g9«>9V;wæÂ;æög¸)ïıπ$eÃﬂ0J≥"ëƒÖR”ó”É{œΩ•ÌùqÎéÿ‘É$‘˚€”Íw1ûÜñèÑ‹ÄKTgÓ∆8k∏Ä=Üu!…•LOÁ?æÜuõöˇM»”2Ô‹èSÚvˆ#(ŒÔàieH≤@)””˘+÷  &Î=√˘˚À¨œvÊnÜ≥®-ÉÑ=…ÓÈx∆ﬂ¸B™W∫Æ·À≥çÂ≈∏@;ÈÉ BmôûéqV7ˇÉg|û√_cÑ∏››xûEwLHxP[9£dÓ˝ü∂≥ù yññFΩøHxP[¶ß#i  §àı6ù˘Uåc§ x6ƒ˘≠1ÆI(ez:˝Ïè)uÆÒÍ⁄˝*œ•û˙ß◊À¬ê§ÅR¶ßìdé…∏}O†‚◊3{d0R¨ÛÄ$kFI ÄC)ÉÑıÀ   Œùoùπß‰öIOÖ`òàá ÎCwLH8P[«ñÁ⁄i»‡8Î∑UΩ¢á‡% †ﬁ_$<®-É¥ﬂê¿8 ®zEﬂ¸ô:cXí<P ÙtÕû∂ŸŒs.V5OÙãëbû	Ú¡ˆÁ¨r¯ƒsk>Ëƒƒ)äAÛïCoâz—HBAÔd˜t-Mïf)·ô@ÀGRùœ8N4ˇõP§f›}§Õ·ıèe=\ËT ·"°HÀ∏uW4KFÍóÈ—⁄Ù»`§Tí7)[∂∞æ&Ì¥ó	© XèπM$Ÿ÷-§'[" ∏êè∂U÷}0,˙µ#	•LèÊ‹˘÷i˜JûzŸó∏¬ÿ≤Åy‹{ﬁ”_ˆôíC»S°U€«s‡Ô—Â¿1gûñı4öó_›“ëƒÅR¶Áj”ê¡E
+Õ˘œÄrË-%mŸN€OH2«dﬁ±7ÎûS∑KUØËCÊCˆÕœpÅˆ˚Éy6¨ŸÓ‹˛J4ÀGJôû´MC)îC ÄjƒÕ∑Hg ]xj÷Œ∆%≥[VÄkrπvøÁ?π!rı"â
+•L’∂GF¨“Mk’Ù¿à≥òª–BH5\∞ÌÚLg‚NÎö˚œFHOÄR¶áj”ê!ï“>3[>Js¶úÌ¿∆oØdœr£t&÷€h˙rz∏5"I•LO‘∂GFú¢õ˛ü÷;\®›Ω•ﬂáˆœu˛Z¨ªﬁæÒ…ÍDíJôû®MCÜJ-géiΩœ—ÌhY}'◊≈¿Ìs˙:XÛGu"…•LèsÊ£%›Ù◊⁄ÏÉã⁄ô`ºÒ€+ÁÜ∫,´Ô„@$9†îÈqNk»`∏$*•Ì›füêµ¨Õñ0ÓïZc}ñ¶U∑Öw,íËP Ù,m-"›ÖÌåja=çm∂ÑqØ‘œ1ÅBç¬>í∏P Ù,ﬁ£?∂4d0B§t=ﬁﬁ–ÓÙ©d¬æW:ÌúAW” [ªy$°îÈYÙ≥ﬁ≈…S„zIUñv⁄ø€›≠ıÚíÑT”ù{•÷Xü≈ΩÔ„ÓüI,ËùÏ'P∑”ˆÎ"√`˝•úm∆Y›Ù√ç<Ì∆(Ü±As€W±√&Növ√˙HùI(eâ.t«Ñ Ht°îA$∫P  ](eâ.î2ÇDJA¢≠îÇ¥ègC°ÜΩ°∆¥ΩÇ∂ï≥Æ:.‰ÊBû	`î)q±äTÁQ⁄>îÆè8s•ÌÄ	]5è–x‰4¨∑…{Ù{≈∫`›Œ÷K¶tàP§Kr'…˚Œë‰üè·TÙ*DJ  xŒ_±÷}‡3ˇâç¿≥›9!”…˚_•q;ôí©ÍêÑÜR¶«„YÔ—ù;ﬁ†-•ë<-F(äÆRç}à“DÚ¥HB)”£ˆÿ÷-5å÷pR5‚éîqè·"E¥.Åƒ=î2=O˚ÏõûvÔ_p÷ J”Gí>åRê)9§"´pJÜëbé	¥ó8hW„¨
+YJªY_”ŸŒC(“u”_ï\ùoâw(ez"∫ÈH” [i€Ò3øÑ·î$kºº˜Liˆ\ú“ÈSÚ¥£ W˘ã∑|5Ì8ŸÓ wj&?É¢0ãFJô«[∫‹˙À˝<l≥ùêjîE◊)Ã√%önúûöˆ9˜‚ØﬁtÊ◊DiCS/˚íP§u„¸H‚A)”≥∏vøkﬂ¯Tõç)IvájÇ÷ìuvS»vÃ˛«ÀÅ˙]m∂ì™¨‘+óQ∫¬H]â(ez«∂EŒÌˇi≥Qö3E7Ò)Bnå¬y_ÂZÎ÷g€,/âK‘∆´æ•ã¬ëxÑR¶ß8≥ÉîfÃ# Å◊EuÃ.„™1ˇ˙7⁄~Z.—§Õ_MÈ˙FÔ∫H¸@)”#xKó∑Y	)Sgº-NÉ´Û¥œ≤È	ﬂâ”&‚$iiÛ◊ê)91( Jô‰G7i¯Ú¬÷›ΩÑÃ`úı•È√*xÁﬁªˇ€zì»88m˛œ±Œ $>°w≤ìO˚öVﬁ⁄:bpë“8Î√ÿF `)√ÔLv{ÎM°∆É∂è«∂D (eíú}””≠«≈`ï:„mJ”v1…ÿPèº_ñ?≠ıœÅœ}«VR3(eíY∞aè{ˇ‚÷[4câM_L˚0\˛"ëæÎm∂ﬂÔŒ™ïH¸C)ìºx÷∂naÎ§9SîØ∞" ¿HiÍå∑	ô°eÎ5;∂</`IH¥°îIZﬁ£?∂~#%∫âO≈√DSÑ,U;˛ü≠∑∏˜/¶≠«Ñ™â6î2IäÁú;ﬁhΩ!eÿ—zY˛TiˆÑVxÁØ
+Ve(eíìøbmÎ˘b©F5xÅÄıú”å]ÿ˙≥˜Ëè¥Â®P’ QÖR&9π|÷˙£≤Ë∫æ£î¶@ña´º{ˇßÇUÉDJô$ƒzÕ˛[>b8•0O¿zŒ¶ÕÔëÔŒ|SI(eíê˜ËÚ÷s˜J≤∆wo2áhÈP⁄ø^ŒÊÇN_˘ÎA¢•LÚW¨k˝Qﬁ{¶PïtHQ8ªıG˘œBUÇDJôd√≥°`›Œ÷[Nö_dyS[Tmû™$JP $õP√ﬁ÷Î(Qö>]ôX3÷HU)ˇkÍ<÷g5∞$P $õP„Å÷%Èq>Y&Œ’˙s»¥O®Rê(A)ìlh{EÎèî:ﬁóCiOõÀä∂ñ	U	%hùÏdC€ [Ïpö(«Óˇ9˜æ  .QÀÛ/Tè~ ºõ¨†˘†iÂ≤ºiÜimÁ˝<Jù◊˙#z’ ˘†∂L≤a]u≠?íäÃˆ˜4 Ä8m∏ºœ,ß‹•À,õûÔ“<éÂCû.E*≥[dU·]â[®-ìl∏êªıG\¨ÍÃQä¬9ä~W0Æö∫%35[yé¡˝l¥©êÎbH!Ò•L≤iÛ[äS≤ŒK*2 0ûcÅc '˝5€\>	Yé<'“Ù—å=57ç˘ó{i€1ÌÑßÏ;_c=&q∆(›‰Áâ”˛˘´65˝∂êTee\˘√π/äù^!G£îI6Ëé)Ÿ¥~å ]òUóc›•À xiŒDåî Äsﬂ˚l¿.Î5]ñ3)h>ÿ¥Ó!‡X ‡i/„5õΩüêh0JÊØ⁄‰(~´ıôXü≈∫˘)‡Ë63<¥?˝+ûˆw∂`$A†∂L“¡à÷€x&àu¢9c›ÚåuÀ3 ÄQ≤î°ß^/2Œ|ø˘Xû1Ó˙†˘ „©'UŸ  <ßy_ ªBMá~∏&x˙„gÎÊßÿÄ]7˘yI˙»/Õ±ßøª´;5$f–ˇ—$¬1¶•sqRƒÖËø∂—>¢)#…<è“Ùbú’˛ömç´o1^Úâ8mÌ™qø4Ìmπ„hÔ_ádù dJ pAGÀˆÄi/œ¯IU∂¢pNg™Êi_Îè8Aôæπ$mﬁè(ní∫cJÅìõ™^œ“L|íêü∂
+uõuœF^0C;ÓÒ‘ôÔ*\Õs¥ßÏ‡9Ûœw˘kOqØÒ“œDÜ¢vƒ0 †’z;b„J”õq’∏è~◊ôK∑©êêßi&>YızV‡‰¶Œéƒ?î2…¿±ÂygÒˇr1â≥∆™”]3û∫≥’æÊº¿∆kb}Mb˝ ’†$È#1åË‰	0åhÓéqÏzÉı€:‹üq◊¥˛H™s≈Ycs19ãˇÁÿ˙B◊äG‚Jôƒ∆3”óabïÒ™SJ{⁄*(å≥∫3ÁÒ]nŸè∆’∑∏KøWÙôM»∏H≤ïπKóY7?4Ï¯,ídåí˜æò∫Ï;;ûgìvúl˝±eY[„Uﬂaî¬ÙÂEm˙≥ëÑÉR&Å˘+◊◊¸∑∑fÍK)chŸHiN{•ÄvTúq‹iö'öxÀWá,G$Ycç≥>ß√pJ¡ˇëät˚ˆWWç≤ËZ¿âÊ	˜0J8Å  ú¿H1F… #%Ä·òH ö±	â∆[˛„©?w!€iÉ})›_3Œ§å}P3ı•öˇˆˆWÆ?„8$a†lï}”3¥ıXÍK⁄l÷Ó0}sIÀGJ”'„™F¨äØ˚ÍB∆kj˘úæ`ì(u`õùÃﬂ_CÈ˙j¶<€⁄ê»@môƒ√Ö‹üO%‰©gF à“á7èviF€è«Ûöjå´∂uƒ2ù»0‡Ã›RØXB»S>üäF'"î2	∆W˛s›ªÉuΩ¶uoª;`ÑHú9¶ıÕ∂òîﬂ…ﬂZî‰N¨˝üI’®{uΩV˜Ó@öO/—†îI$∂ˇÙ˙:˚Å"„êsÏ&-hΩ6 x„¯◊“S∂≤ıGÈ9'ád?p“{Ëk€Üéá#Ò•Lb‡ˆÜœ&S)9ÜÀæËpgyøÀ°’ÉÁ@ÌÔ\¿ÕÍ¬≤°mÕ&ÉãSdΩ/Ó(√e_P)9üMéœo
+9Jô‡;∂≤Ó√—∫YÔ(G‹Ÿô˝	y™4ˇ¸ñè<Gªè,çZu·sÓ˚∞ıG˘Ä+;˘÷ïrƒù∫YÔ‘}8⁄W∂*:•!ëÑR&ﬁŸ÷?Ê=ˆcˆ˝«œ6˙∂] !7µ˛Ë:¸œ∆◊RG¥Ω‹w¢ıZòrËÕù?\d( æˇ∏∑tπm˝ﬂ#^Y(e‚Îm™ˇd•Îgò˝IWèïLßÙ˝[>rªÎ‡‚àV◊Mº}«iˆ‰˝ÊR˙~]=ãaŒßîÆ∞˛ìq¨∑)rµ!ÜR&Nyè˛–∞xíaŒg a∑Ñs<Üßå}∞ıÁæXocdäÎ6ﬂâﬂNÚÖ•å{4ºS)á›jòÛY√‚Iﬁ£Ò<,®GC)è¨ø>‰?æ&Îû“÷aªJﬁoÆ»8∏Â#œ¨[ü~&Î3€~±ıÂ–-/ÑÅ“f›SÍ?æ∆∫ˆ·nWáDJô¯¬∫ÎÎ>%NÆøÙ√é˜>7å–^¯
+ ÷≤¡_Ω…}¯´Óû∂{x∆o˛Â^÷˜◊!OUOz™˚g÷_˙°ÿ8¥Ó£—Õ3#Ò•LÒñ,k¯jÜÒäeä¡7D‰Ñ‚Ù °Zo±Ô¸O–¥7"'œY6>≤î∂ﬁ¶ù∫(RÎ“)Ü‹hºbI√”Ω%À"rB$"–{LÒ¬˙Àﬂxé—_¸NdOÀ”æÜœß“∂„-[pë2mŒÁî¶Od/‘é‚7€<ΩVπQ7˝µà_»≤Ê'u3ﬁÍxW$˙P[Fxå≥™Ó˝a‚Ã±è ¿(ôaˆ«≠«°p!w„Ow–ˆ„Á8*ÚxŒπ˜Ω6#2÷^∞(W”_¸é8sl›√;9ÒU®-#0œ°Øú€_3^Û„©˘t£√[∫‹≤˙é÷[pë2u∆€ÕkDG{≠õ˛È;q⁄ÏÑ"-Ì∫ü£˙]3ŒÍ∆•sSŒ{T1h~ÙÆÇt•åê,?›ç"›å7cp-◊û˜ÏN[Œ√)ÕÿáïØo›Cqå´∆¸Î˝¥˝¥/q©6Ì⁄U›yÆ‘yQ∫E:›1	É∂W‘æ;HöAl" T#ÓJ9Ô¥1)<G€˛xŸ¸À˝QG√˚*mX~u€àë®çW.çMƒ Än∆[“‹)µÔbÏï±π"“jÀ¿}`±ª¯„5?äÙ_˙Ã `§$eÿ™¡0¢”ã7u$d;fˇ„Â@˝Æ6€IUvÍïKª3(<¨ß¡¥dN ®˚CnåÒ•î2±fYu;.VißwaΩ˙»Úñ.∑˛r?œ¥}≠	óhTEÛïE◊‡ßØŸE|–¥œy‡c’Ê3ø&Jöz˘WÕsÄ
+¬∫ˆa>Ëé¿X$§+P ƒm=÷∏défÍ"yøÀÆƒR⁄¥ÚV⁄ZvÊó0úídèì˜∫Xö3°+√Xx⁄q“WÒã∑‚ß6≥Ö∑Pç∏K=˘iåÖYtÑxè˛`ﬂÑqﬁäÿ∑ßz,î21‚ﬁ˜±{ﬂ'∆kV2Ω–µ  ¥œæÈ˜˛œŒÒŒ•È-IFi
+HU.©Ãƒ≈Jåí·Ñòc<Ìcv∆Y√∏™Cñ“@C1Î≥úÌ<Ñ"]7˝Ui¡EQ˘N∫éı65.ù£v´rÿ≠B◊“#†îâÖ¶7r£v⁄ÀB“V∞aØm›£°∆.¨Ç“58©qg ∏Ö∏H≠KÑÀ∂˛Ô¨◊lòÛ©–Ö$?î2—2ó4.ù£ªËY·%Ô-ûı]·‹Ò:}˙¿ˇÓ¬E—’™±∂Yπ%Æ¯ VY}ÿxÕè]öªÈ*î2Q‰⁄Ûû˜7∆y+pâZËZ:¬s˛ uÓ˝ü˘Ol ûÌŒôô^ﬁˇJÂà;»îúHU=\¿ﬁ∏dÆb–¸NŒCàÑ•L¥ò∏ûJ…”\ê`k∞≤ﬁ&Ô—Ô˝ïÎÉµ;∫¥®#°Hó‰Ní˜õ+…õÇ·TÙ*å€Ü≤ŒÍŒÃ©åÑ•L‰ÖL˚MKÁfΩ/Ì=CËZ¬«≥°P√ﬁê˘ m´†mÂ¨´ñy8⁄√áº∏HÅâî∏XE™Û(]J€Gú9Ü“Duq¥˘ ∂˛t∑ÒöÁ^	JôsÌ˙ü˜ÿèiÛV4/‰ö|™^—Á.<Î„§Ñ∆Ö<çKÊ»˚_~∂µÆê†7"…¸›5¨ﬂí~√˙dçò‰ÜãÈ7˛∆zÕÊÔØ∫ñ§ÇR&2Çı≈’Øg*G‹¶ô¸/°kA∫E3ÂYÂ∞€™_œ
+6Ï∫ñ$A
+]@2pÓx›_±6˚˛ N.'Ñƒ9iØiŸ˜ó7.ô#Ì=≥Õ$ÌHP[¶ªó]¡”æ¥Î~FìL0Rív˝Ø<Ìi¸ˆJ°kIx(e¬¨›Qı™1eÃﬂ‘—≤Õ…I=Ò…îQ˜U˝'-XªCËZ∫c
+ìÛèˇÛWm…}§æıä‘HÚë‰M…}®÷¥tÆ4oJõ	zêNBmô0çKfÛ<§]ªELèÄìi◊ÆÊY¶qÈ\°KIH(e∫&PΩµÍï‘îÒˇPèLËZêòRO¯G yèVΩ¢ToÎxo§t«‘émãÇuªr¢%ô{(IŒÑ‹Öñ∆•s’€‘˛!t9	µe:ÖgC¶ØgaÑ»8-∆‹”Á˝à§ÈõKÄcÑÆ%1†∂L«¸'64˝pΩqﬁ‚Ã1B◊ÇƒÖîÛïdO®z=Àx≈Iﬁ°Àâw(e:`ﬂÚm>úÛpΩ–Ö ÒEú56˜S„∑W™∑FdùÔ$ÜÓòŒäß˝¶/ßbuÍïh—e§}∆´æ√ƒ*”óuiñåûµe⁄ÁØX€¥ÍV„º‚ÙX¨æà$Æî1Hr&‘¸∑∑aŒg“^”Ñ.'°îiá}„”¥Ω<Á¡°AÉ8}DŒCµÊÔØ	To’LyVËr‚∫c:t5,>üP¶•^˛µ–µ 	&ıä%Ñ<µ·Û©\»#t-Ò•Ã_|«◊‘Ω?T7Û-’»{ÑÆIH™Q˜Í.z≠Ó›ÅæÚüÖÆ%é†;¶Slø=Œ∫Î≤ˇÜñRF∫Edí˝¿…¶nTo”^¢–Âƒ‘ñŒo≠ˇt"•Èeò˚π–µ I¬pŸTJN√gìπÄ]ËZÑ◊”S∆wlE›«„ó~†~ª–µ IE9‚N›¨wÍ>Ì+[%t-Î—wL∂uYø-˚æcBÇ$'ë°(˚˛„M+nToã√ïEc¶á∂eXoc˝«c)√ √ÏèÖÆIrÜ9üR∫¬˙O∆±ﬁ˙ûmOLoÈ˜ã/0\ˆ•rËÕB◊ÇÙ a∑Ê|÷∞xí˜hO|€∂«•åı◊á¸k≥Ó)°¥ΩÖÆÈA(]a÷=•˛„k¨k∫ñXÎA)√∏jÎ>)NÆø‰}°kAz(˝•äçCÎ>ÕzÑÆ%vzJ x/i¸Ê„Uﬂ)ﬂ t-Hè¶r£Òä%_L˜ñÙî∑p{D Xæ/X≥-ÛŒ˝§:OËZHMØ¨ª˘´6Y˘õ–µƒBíß„®™{®8{ÇnÊˇÑÆAN£ø¯qÊÿ∫Ü3Œj°kâÆd/„9Ù•s«Î∆kWì™,°kAêv(Õó‰Lh\:7ÂºGÉÊ]N¥$m[∆≤˙Œ`›ÓÃ€˜†àA‚ôíìy«ﬁ`›Àö§}G7	SÜ∂ï◊æS$-òÆõÒÜ–µ HßËfº%ÕùR˚Ó ∆ûÑÔÎ&€ì{ˇgÓ=Ô•/ÿ@»çB◊Ç ] /∫Zí;—¥dN ®˚Cn∫úHJ™∂L” €Ë¶√∑Ó@É$"Bëûy€Æ`„~À™§zw7IRÜ∂î÷¸ØØºÔ%⁄_∫È›Ù◊§}.Æ}ß?m-∫ñ»HÜ;&˜ﬁ›>œºı\™∫â yøÀ$ŸóŒQªU9ÏV°ÀÈÆÑoÀ4˝∏Ä∂Wf‹ºEíLπ!„ñ?hkY”äÑß7ÅS&d>TÛVÅºËjÌ‘EB◊Ç Q°ùˆ≤ºˇÂ5ˇÌj*∫ñ%Íìk˜;ﬁío3Ô‹ããSÑÆA¢HVx©$gB„íπäAÛï#Ó∫úp$d[∆º|>Î6•/ÿà"È	pâ&˝¶Õ¥≥∫ÈáÑ|◊7ﬁSÜπCMGZ>ÜL˚™ﬂ»QπIs˛sVÖ ±ßΩ‡E˘†˘5oÊÖ¥l5·Bn´ÍåxOô⁄∑z3ÆSÔíπvæe]˜XˆΩG•”Ö≠
+A!Î=3ÛÓ√÷_vø›ºÖ±ï◊˛∑è∞Uu(ÆS¶·Û0©ZV0 Ãﬂ]ÕÈ7¨√(ô–u!à`pë"˝∆ﬂXØŸ¸˝5  Î;+M_\(t]Áø)„‹˛*m;Æˇx∞nWık wi&=-tQ4SûUª≠˙ı¨`√ı∏øá¨«ú;˛#tQgß)lÿ„*~ò∞Ÿ7ˇ+˚Åì“¸Ñ.
+A‚à¥◊¥Ï˚ÀÌø=¡Ö<<pÌz;d⁄'tQÌ√xû∫ÜvTøj√•jqÊy‚Ã—¥≠<XªùêçÛz‚q•Í}ÓBã–UÙtçKÊ∞˛&I÷8RS¨€¨€≈˙m`9èòÑ.≠Ò8^¶·ãyûú‡Ç>Âo˛ u<gçIˇò–•!H\PèÃæÂ%˜˛≈)¬0ÇÁ√ûgM_LOªa≠–’µw)cﬂÚ<m;¿a Üë∫ﬁ™w…\%t]GƒŸ„”Æ˚	 º%À\{ﬁgÏÂ¿±!kô}ÎöâO
+]‡iæcÚ±L≠œ]ÔÛz⁄œ2í∆›∑.ú‰qä+∫V7¸ç&O¿Úê3°;¶8‰∂Tõw.∆é	<}(ÔøfåTÑ…%∏QKÊ©πê=∞§Lc¿∑◊fﬁoo:‰∞4˝≠øÙƒ±€)Õ˙‘é+NPR¢˛*Ìç~à⁄P®Tc„jë6P ƒ	ìçŸs,∞Áx‡@y†…¡6oÏ'ﬁ{°b©ñl|∂Ò≥÷;´d¯Ä<Ò∞>ía}$ÖŸ"<∂øF±KCo6◊≠3Ur¸ı3*&»t©Ã(ë…	JB"ú†96¿≤>ñµ|&ø◊Õ–-;$“åŸSç9˘
+UljFŒÑRFXﬁ ∑qüÔó]ûÉ¡ñçb
+À–QiZR!¡%b\Da4Õhﬁ‡ÃN¶¡Jª}\ÀŒ©r⁄ŸÙëä^TljéE 8B¡Â5Â+Í*| 
+í™1PÎ˙´4âÏ‹©ÍaË„.˚óÌ∞√ZÌ=5ízÑ÷8?ØÔ µ5lb•åPÏnˆ€MÓ∂∫Ω 2|DoiQû§(_íöBûªïÔÒqGkÉ%'+Uç°Êç£˙IoòÆR âˆBtS&»±K´ ñUï9√∞QZ„§‘å¡j=ÅásóXÁÛ¸niÿl™u–A ¨÷ﬂ[8§óΩ0S(eb/HÛ_Øw~Ωﬁ§yÉ—˝eSÜ(ÜHH"úx®m¢∑ÚnÿÁ±{X ⁄[Ú¿ïöÇQ§´˛KS¶ÿ⁄¯VŸ~ìﬂK‚¯‰‘ÃYô˘FI^`8n[S˝™∫&ø«∞9ôΩn.(íq˜∞,Y°îâ±ù•˛◊ñŸ¨E`ÁSÃßJ”D‡ßùa˘-º?¸Ól∞18í¯¢    IDATóOTﬁ~âF*éJ´&*)Cs‹áá®)Äa⁄‘Ú˚E$_ZcxÓ∑ÜÍÔj }ì-S>9p4j‘ƒJôò°˛›ïˆÔ6π`d°Ù¶⁄à‰KkÀØ-ˆ,ŸÏ∏úTÍŸ[Ù—h‘D>eö˛gm?Óv(IÍˆ>ÉFhS#{˛÷\tË£Ú√{lf
+«Ï;lzznÙÆÖ4C)f;ÛƒGMe5!•øg∂nTﬂ(æ$ÏÙ≤Ô≠≤ÛQ$∂Ìå—ä»û?¬)s“Îz|ˇÔñ††Zww·`5%é‡…€≈¸⁄PıÕâcœ›ZP4/∑/Íé*î21p¢Å~Ùù∆&';∏ó‰˛ÀÙÌ+Ú<¨ŸÂ˛bùùa˘;/Uœüñ¡.·H6¿J]∂«˜ˇÓeËÈÈπ7‰˜√c2∂òëûõ#SæV∫˜„ä7Mﬂ÷{ 
+$qïú>˙ÆŸÎÁféVﬁ|ë6¨'%]Üa0kå2œH˝˚õ¶˜W9\>ÓÆŸöH˝GÏ;®Ù8üÿˇªó°Ø…Ì{cØ˛±âòR¥O≠¢DÀ™ÀñU%…*6HTQZ¯ÆŸÎÁÆõ¶πeFå"¶EQû‰πõç)r‚õﬂ\_ˇÊä‘i#ÛM4¯ΩˇÿøÕ√–Ûr
+/Õ §)ëßP˝}¿H)A~Tqxù©Zà§[Í≠Ã√oõ=~n˛ÍÀ∆´Ëûü&zÚ˙T©•˝ó]ﬁàú3)‰ÿgÌ∞áÇ33Ú.ÕÓ’˝Ü-O°z∏ˇp√ﬂ8∫Ø“„∞È™ Õ?ıQì›Õ^rûÍ≤	B>0ÕO˝„ZI`Ø.µV‘á∫¬§Ã€e*<ŒÅj›¸<·{^§hÁÁÜ8ˆÖ√ª¸,#t9“Yo|g;^‹Kr„¥àuàÑ≠(Or„4MàÊü˘ƒ‚v˜QwSÊ˜¶˙üÎOjD‚{áƒ∏/Êl¶g‰◊¶÷¯‹üVÈxoâ[˙~⁄Ó—*â.◊«∏/ÊlféQéÏ+≠6”˛dÔÊ©∫ı˘XÊe ‡ˆﬁÉTTG(w	p{ÔÅ2í\Q[q¬±,â_ê{„[ ‹=[ó"è˙CÎN¬0∏˚RùLÇ/ﬂ‚Æ¨ß;>‡Ï∫ï2_ú(µ˝cıÈC4˙Óú'‚TîËäÏﬁœˇØl<N8ä ≠|∫∆Ÿ‰d«…Üıñ
+]ÀiR‰ƒº…)o|gÎŒ∏∫S∆ÙØ®≠·ƒı˘˝¬ø~‘LKœIì :,áhøöúÏÚ≠nâ›tëVËZ⁄q—(e∫ñ‹_8X˚$·ßÃ“™2ö„ŒOÀ÷à¢>¿7$Ü_öô _ü<&t-rV_Øs“?m§B´åó{•÷Hõ;> æX~ÁCò)„¢C?’ü q|Vf^ÿ◊é∂	Ü5%ﬁmk<ÈEΩ3H<ryπïx(õs^¸æÎ;yà\£ vï˙O4ÑŸ;f ll¨°9nîŒ®I¬;Cê8>)- ÷£AzH\Zø«K3¸Ë~2ù*2ÕH;ò ÷{¬;Cò)ÛkC L4dÜwxÃL–g ¿Ü∆ö¯\v
+È·~ﬁÈÄ)CÂB“ÅIÉ‰ ∞nèèÎ◊(úî©˜{èªjJ<H≠Áö1î)SdÀMô€!t-rö:s¨&§VCz≈◊£•3e®#e∂3e5·'eˆ⁄Ã 0H≠ãìaxÁ6Hm Äé&°Aê”Ï9ÊÄ°í8ÜwnÕQ∏Ôx8Oö¬Oô¢8#s6˝U 8`Gœ≥ë¯R|,  Û„Ω!”¨(W±Lôß˛¸ÌçÖ* uŸÑ.ANs∏2 EπÒ8‰L˝≤≈ p§*ÿ·ûgÍr x⁄
+à	R'NåVêîÇ§\t»EG‡ÌRâØü≥∫X1ÖÈScb|ÖW»póósyπé˜>]óø√ü 2§¨£Ù]ıÒj*  PP¢—:„’πÖ
+2F´Lµë&ëó{5>wQJºwW#=DµôÄL=’nﬂ¶/»›ÒZm ƒ Ebz1¢P6wÇJ÷[NÂı°'?1çÈ'{Ë nırdh©2_∞⁄LÃÔZ˚´Àmìﬂ ©≠I`	 †ØJ3ﬁêAbÿo¶ö˜èÍÍµ"≈ ï@c¿'T“FÉïÄ4m˚Ê=~.‚I’W÷/[Ïp´w∏{ø¡‚g2ì`àcXæy≠∏ÓHUì `≤vπÜ.∑e|, ≤Œ≠415Û|cVc¿˜û-ÏM,œB<ñí 4Ølâ Ò¿‡@&>◊üy©˚˚5 pxÿóæ6W6Ñ>˝≈æpû!F%ûYè _0˙wL>Ü iWÓ}Ùb)¿Ò<ÀsF¸ªd˜QóÌÂaåôá°Ô/ﬁî)ì?7¯ºªvm`xÓø#ß»I
+ û=¥Û§«ı˙àIjëxmCıÍ∫JG(ò*ë]ï”gå> ^-›SÌu_û›˚´Gáj˜9[bÇ Ä ö‘
+â°9õW“fe‰ç÷•ù˘«’‡‡œﬂ€©ƒ≠3µˇ¸ƒT|ÃÒ÷‰d>¸…v¯DÄ¿±ë}•7œ–®d ¸¥”ΩqøßŒBKDXˇ…≠3µgé*n˜ÿ„u¡ß>mú7%e_y†¨6¯ ùÈŸÜ∂ø„ aLj’Â;¶ «Ä®”è¯Yûﬂ`™·Üj"ú  ?À–Gs 0‚X√‡÷KëdŸ=63 ÿCÅ2ó=Ö©E‚_ÍO.Æ<í&ëœÕ.‡x˛≠c˚À\v ∞¨=¸®ºD——‘6Õ◊mÆAb„üEcJù÷óJvÕ‹¯√}ª7~W}º∆Án˘jsüãàÍl”æo∂XDbu:HÛˇ¸ÿTZºxåÚº"Ÿ÷Cﬁ7ø∑  √ÚüØµ+$¯˘CŸ—Æ£æO~i˚hıl«Ühûa˘%ùıAùä`Ÿv¢§π⁄Ê ª§Àm	N @àÎT´È£Ú√ï 	AÃŒÍ`J‡ÒÜÙCÀNãiRjÊ^[ å“`Em•å ÔÎ;Ñƒ∞©‚ø«ˆo∑44?üÊx~º!„Ó¬¡Á˛‚ÿñ $6FÎçﬂOº‰ß∫ˇ+;P·vTzú_ú8*"ÛÙÈôë Bt~cUr¬‚dÇ4∑ÈÄ«ÊfÁMQ_<F	 'B*n?ßî‚ãˇû›‹‚¯πõˇØ¶ºÆÌÉÁ≥€¸UáónMÀ5∂ˇgªπ⁄ÊÛwIóSFFR ‡g:ıvÊ@µ.S™0|ÌM/.˛Á¿QÖge3Jg¸∏¢‰∞√ÍcË}v3 å‘›>Åæ{◊Üñ=›Ù_Wüûû”·7dY ê$ |q¢ÙÛ•ù)iﬂà`√r°ãH<$>ñˆ±K√…¶j¶(w•è£π˚V&¡kÃ4 ,›‰X∫ÈØ˜f‹>V)≈˜W¯ÿÊ¨6”4√C{w7g;∂˘r%gã¯≥∆Z⁄]OÇÑ?˚Ä;4Vü~æ1 >≠8≤ﬁTΩŸ\◊í2‹Ø/Jr∏6uß≈¥›b*qÿR(Q°Jm	 @Eâ˛÷whÀûÈ“ÆΩ]ÊcY êë$ ‹êﬂˇÜ¸˛]:i≠-Ÿ%Õm êdK[∆S•¯X:ﬂìz¥:Ër$ÅeÍ)àÄ9„T√˚ú≥FëX∫é™6”Ø}€§Uí˜Ã÷ÈS»g>3ùyû≥kww‹ü–úâÁÓ±nWóS&M* sü
+Û¿@Û{Oríl>Cé\yÙâÏ∆È”wZLﬂVqÏƒ‘0≠X"¬	CÎƒíÊ«Á|{	unM~ ;z˙é ¥À“¯Úë‚ œ≤<W®“LIÕ£OÀñ)õøZÍ	Ä…÷©ø÷v€‹√rﬁ E`ÈZ
+ \>Æ(Ô‘º+Àc ïAéá	Éd…Ét˚ø$g;∂3Ã “t]ç.ê-S @Ωﬂ◊œÁ∂©±∂‘i≥á•Néa –G©9`∑|TQ≤±±ˆ†√“˙ïÀ°ZÉå§‹t˛Ïî!0Ï¢å‹Uµïœ⁄9\õ p‹ßÌ⁄º¬±˙ÙŒ◊l
+x†Â0Çƒ¿ã%;küÂSN* uöÁ·l£;¸!˛Â%MAö;^Úá8}
+y„t \8B±‚◊∆˝ªõM◊ëıV∆Óf^ª;#SO¿Æ£˛,µ~Øß›ò9€±ù˘éÍmtKÂ]“ÂîëìîV$±Ö÷†_ˆóög∑*w; ›ATÎfg4ﬂ.ÕÃ»´˜{ˆ€öj}û[
+ä∂4÷∂<˝!1|º!}]Cµå§¸9N˜ úﬁ"ˇ£©a´πNåΩïÍ^ä êÅa¢é˙t=Ìah%äüUêû`≈‰ŸÁ¯™\äÎTÑ’≈ZúåA›ˆ◊P!≈≈§˘‚c>äƒR’‰à>äÀ&§(e8 §»âgøZoØh>H”êW @üLÒ¸©Í5;›ü˝j÷[*)¿´Õ! QéùÍO9€±‚V˚¥À„„<>N%«UÚ.ﬂ1aaLÔÙ‹°ù[õÍÓ*‹‹6â¨5ı'ø:qtBj∆›}G‰Ñ{mÊˇîÓ≠K{q»∏àú∞áC˝2ëÚ‘'Mõ˜˚Óõ´ü2$ﬁg±Ä›«¸ˇ^b;@˙w•vıÿpﬁ…ÆMÄíËÃ•∞•± Fiçë:a©À Ò∂ñÇåÍ+Ä√'¸B“)%U ÷'úx√OôC+Èi.Õ_ùﬂcêHG.9ö `àZ∞qŸ“Æ}• ∞ø"¿v˜£X8PÈáX¶LÜTﬁG©v–¡√káüC™Dˆ≈∏ãﬁ1π√ﬁñN™ıyjºÉDZ®TG‰Ñ)ôz≤o∂»·aV∆{s¶∆LW7“©≤0;úŒÕ0Áº(= ∂6’ÖwxÃ¸n©ÄåŸX"LäÙ43«( `”~Ø–Öt`Îa/ \8BÜáıkf úoÃ¶pºÿ⁄hÖø‚\¥1∑≈T ”“rÑÆA⁄1mÑú"±]G}VW¸æd«∞¸∆} ò>Jﬁ¬L%öïëœp‹Ou'√;Clk™w–¡ëZcû\%t-“ïü=NA≥¸äÌN°k9´Õºv;∫ø4?=ÃYË¬ü=}^n!Ö„L5ˆP8SÅF√s´ÍN ¿¸ºæB◊Ç g5ˇ¬äƒ÷Ìˆÿ:1∆?ˆñˇÒw' ‹0=¸?’·ßå^,ùìU@sÏó'éÜ}íËYﬂPmÚ{áh’Ë6ø)ƒÂï4√ˆk<NÄˇk±ª¡∆Î#‹+¸UdªµÃ˘˝ıbÈK√˛8[áƒEáæ´9écÿΩ}Ü†^_$Œ›|qä!Ö¯£ƒ∑˜x|=lrzŸ•õú8\°ÌŒ„ìn•åå Ô+ ïäüxÄÀ˚vNVAæı» ÒN&∆ºJ Ô≠≤:ΩÒrﬂƒÛÓ*´/»]>IŸ+£[ÎtwUªÒÜåôyˆPÌ≤]}U:J÷÷ü‹k3gÀî7˜ t-“)Àfùß∞πŸ7ó[:7C\‘˝º”Ω˚ò?«H›>´ª+ØE`ÌÃ{á(R;¨_ù<&xÃq⁄æ>Y&¬â'éñvn
+tâ^©Ìì):XXºŒ.¯ﬂÎíìÅœ◊€EˆÏÕ˙0¶≠j#)#∆â´â©?π™¶≤˚'€IèÎµ“Ωœ=ÿoXÛ{€í(ƒˆ¬mçí¯iáÎámB>ÿ>a
+˝˚õ&ÜÂùß+»à¿LëY<M*ˇ˜–	
+íZZ]∂™ˆÑ A|“„z˘»n?À‹V0B4I@È:Úµ{SR¸Îé~w	“¢9a
+Ω•Ÿ‚Óú≠ô1:2/ãG&e †ó"Â•°„Â$µ§ÍÿÁï•1Ó£9‚¥Ωpxóã]ùSxuna,/ç Tê!zÂÓTπˇjΩ˝ì_l1Ó£)9x˙”FßóΩv™j˛‘à=9	g~ôs8Èu=æˇwK–?P≠ªªp∞öä˙J„<¿⁄˙ì_ü,cxÓ∂ÇÅWÁ¢G◊QÖÊóâÅÙ£Ô469Ÿ¡Ω$˜_¶◊(¢æ¸œ√œ;›üØ∑3,ÁlÕ¸©™æ˘·îÄ¶ÄˇôC€èªJí∫Ωœ†⁄.œy”y.:Ùa˘·Ω6≥'Ï7›(≈ Jôÿ0€ô'>j*´	)e¯=≥u£˙Fq÷jßó}wïu˜1øà¬ùßã‘çRã»ß –˜Q≈·Â5Â 0Lk∏!øƒgˆfxn}Cıw5«˝õ-S>9p4ÍÓçî21C3¸{+ﬂnr¿àBÈÕ3¥iö?6eX˛◊b˜“MN_êÀ1Rœﬁ¨èHwoQIôf≈÷∆ˇñÌo{Iüúö9+3?"Y√p‹∂¶˙Uu'L~/éas≤
+nÓ5 =¥éî21∂≥‘ˇ˙2[Ωï°l P≈úÒ™àd√Úõx¸›Ÿ`cp.ü§º}ñ¶˚≠€≈îÄ «.´*[ZU‰X√FjS'•fQÎâN/Ä€Z≠œÛª•~ã©ŒA`∞Z_·P4∫7∆P ƒ^êÊø^Ô˙zΩ3HÛ8£˙…Œ¢⁄[B·ÑBçôﬁzÿªqü«Óa`ho…ÉWjª9∫˜‹¢õ2Õ°‡Ú⁄Úµ>Ü I—®µ˝U⁄TâÏ‹ˇù<]Ê≤ó∫ÏáM5^OÛ∆ëZ„¸ºæ’z‘—{(eÑbw≥ﬂmv/ﬂ‚n^dR!√á˜ñÂIäÚ$F5yÓŒZèè;Z,©
+®ÙW7ûZöutÈ”UÉ{I¢=≈[,R¶ôè°7õÎ÷ô™µZÈMLêiiöT.#H)IQ8Nslêe},€‰˜ô^O´•rÈ∆Ïii9hæ°îñ7¿m⁄Á˚eó˜@≈_»â),CK•ÈHπóäqâÖ>‚˝AŒÏ`Ím¥«˜◊#ÒTy·ŸÙQä∞ÁãÈ™ÿ•Ls¿∑◊nﬁoo:h∑4;x	UEâ˙©¥C4˙!jC°Rç&÷Jô8—hgvÏ-Ï/49:x«R%«‰äáıëÎ#)ÃÖ7±fÿHô÷|,SÁÛ‘˚=Üˆ3LÄc7◊3<wYvÔ\π2[¶DKµ≈î2q»‰jÃLe=ΩdÉã$a“ ôDÑI≈òLåßÈ»úT*å•⁄"H‡G32ÇÏ£T˜iµ¿¿ıy˝vYMãJäoÓUTÙÁÚíÇúÉLå9¸pµ„È˙±Œ∫‚´PÑL∏≥≠K˚a“•U>◊É{67|BóÉ qÕdcÓy›t“DØy9;#oÀú√˝ÖCKú÷Gˆnπ8#o~^?°ÀAêxÙ˘ZÁÍ?<O/–Ãè˙€<aã«∂Lã¢›ó„f9Ó÷ùÎ*<Ò;…;ÇƒﬁÒ∫–/÷áB¸≤e∆sƒ@<∑eZ‹‹k¿TcˆK%ªÜkSÔË=HËrDxÔ¸hﬂs,¬mÜ\cåûFwG\∑eZ‰»ïÔçû™IÊm[≥ﬂﬁ$t9"ò}«ó=Y´Uˇ==!"¢-”‚™ú>S”≤ïoh¨y∏ﬂp°ÀAêX{˘kΩÖ˘Ë±tù*ÍsADPb¥eZhEíWÜMÏØ“^≤i≈ÔMıBóÉ 1≤Â†Ô¬G™ÊâﬂºﬂòXÇè [êcï„Ä=^4ä
+Î›K$<hT^å—ˇ‹ÁûÉßË≈TBé}O‘ﬂœÊ)ÕœOÀö≥eÂØUBóÉ QÒ”œå«j¶óøpõ!A#7eöM4dÆô2˜ê√ÚÿæmÒπ\7ÇÑ«Óf˙_„· ‡oØÂL≈âÚb ëzœÊ—˛#ˆŸÕwÓZuN·ï9}Ñ.A∫kÈF◊◊Î]O/–è(uÍ¯ëÿmô√4©À&Ã≤Ü˜o®ÒπÖ.A¬T›HﬂˆJÉ≈¡Æx1+9"í£-”‚ŒﬁÉéªœ‹195sZæI4Øql‹Á{˙F}avRMEê$mô}îÍO∆^H‡¯ç€-uŸÑ.A:•‰dögÎH˚ÚüI1êdmô◊ÁıõjÃ^TR‹W•π∑pà–Â »πºÒùÌXuËµ˚å∫‰¸}L∂∂Lãt©¸≠ëS2eäÀ∑Æ.∂6
+]Ç¥cg©÷?jrR©wNK÷àÅdmÀ¥òõU0’òΩËHÒoç5ˇ0RËr‰//|aqz∏%Og*eI˚«æYí{ †§D/?Jõ:}√ÚççµBóÉ ∞~èwÚU£˚I_π;5È#íæ-”bjZŒi9ãJvmh¨~|¿(ô/≥"I∆‡û[lëKMo‰ˆúôÚì?G[` Oçûï—Î⁄?~^UW)t9HèÛ„6˜ïO◊Õù†|zÅæÁDÙ®îi6Vü∂b“Ï◊C{7õ—§¬HLòlÃΩoò*ÎÈüˇ/˚º¢xúö7™z SÎ;Ù∞√˙–ﬁ-ódÊ_õ€WËrêdˆ≈ZÁ™?<O›®‘+ÆÁÕåû◊ñi1P≠˚j‹?√‹æs}%öTâÇÚ∫–ÇEıÅøÏ_ô=6b†«∂eZ‹RPtAZˆ¢í‚Q:„mÖ.IÔÆ∞¸Î&CÃäç[=∑-”"OÆzÙT%)∫ˆ˜ü:–¸LHwÌ;∏¸©ZµÇ¯‰ÔÈ(b µeZÃÀ-lûT8K¶xM*åÑÎï%÷⁄&ÊÉG”ı)	6ofÙ†∂Ã_ÙbÈÜOÍ´“^∫yÂñ°ÀAÃ÷ÉæÈèV˜ÀøyøELk®-”÷≈y≥ïˇf™~ºhâ° F:@≥¸Ûã-,+_ ñàz“HòŒAøBÌê‰≥ÉœõúöuÈ¶ïk—§¬»9˝º”3„—öÜÀ_ºÕÄ"¶](eŒjRjÊœÁœ=‡∞¸cˇ6'›”'Æ~3?PπæÂc†r}ıõ˘÷Ïnˆ·∑˜ó{=gJÇOÕU(e:∞∞ˇà´r
+o›±~yMπ–µIöu^”ö{[>Z÷‹#Õ>O¿z∑l£Î¶7ÃüñÚ¯u:°kâw(e:6Bõ˙›ƒYçﬂΩ≈Î|°ÀÜb»ç<„s¯ ‹>„ËÄbçB%å3}˚+fª‚≈¨ë}ìdjﬁ®J‘UﬂQÊ∂øTR|Å1˚∆¸˛B◊sSıZÜ·<«`8…Û\Ó√ıÄ˜∏ßü¨q¸∂◊˜Ù}ﬂ§õ73zP[¶
+ïöœ∆N« l_{‘e∫úÿ¬Iëq@sÔ&&J“”"ÊHU⁄ÁÍp˚Í…1]“≥~P"‚Ü¸˛Õ„˜˙´¥˜Ù§IÖÂ˝Ê:öJ1úúê˜ù+t91ıÊw∂“™–´˜3ıËW¶ÀP[&R≈Gûü.S\πuı[OôTXZpFêÕwL“ÇãÑ.'Fvï˙/yº&+ïzÔë41·A˝2›‚§CãJäµ"Òc=cR·⁄∑˚≤>+!”g›{TËZb·≈/,v˜Ùçzï˝=˙o◊-)îËﬂC«”¶^¥ÒáÕÊ‰úTòπÇ∂#ﬁ∫çû™üà‘˛ ë⁄œSµ∆Wø%‰<Œ1~°åäﬂˆzß<P5≤üÙ’ªSQƒtjÀD«Û/ïá8ˆÒ¢QR"¡€’<rX≠Éˆ£›jE`ØÉØ©¿≤@ÆnŸFHÙ› ±nàƒ0åî¶
+PpD˘Ç‹Ûã-˛‘=éÜÚFJôH⁄niXTR|GÔAód&‰∏X⁄}“[ª¡[øâı7µlƒ)%K#§zúê·§ÿªÎ3˘®õ8∆œ1^∆o¶}&û˝k`¥X;Pû5Uñ1	'r,ÏämÓwW8ûZ†?∞«Õõ=(e"ÔÕc˚™ºÓ«ãFƒâÚì ≠áùÂKM{õ?Säl©v†X”Oú“ßÁ>ñÒ[Çˆ“Ä„®ﬂrÄ£= Äì2Eﬁ• ¸πÑX}Œc„H£ùy~±%?CÙ»’Z°kI6(e¢‚ê√≤®§xNV¡º‹B°kÈ Ì:a+y7h= ÑH-œú(OG)2¬8œ±€!o√6_”n‡yå©
+ÆR\çÒ>∫‰´uŒ∑yûZ†‹ÉÁÕåî2QÙQ≈·]V”„FÁ+TB◊“ûÒ;é-vü\<G “T9≥‰È„∞Håµc¸fW’œﬁÜ-<«ê≤4Ì†{%Ü8}WQzn±e‹@Ÿùó&L≥+·†îâÆ◊¢#ª∆Ë“o-(∫ñ”Ñ\ï÷ΩãhO-N»R
+.Sd]ÄaÓ¥f¸f{ŸW~À~ PÊœU˜ø√„kz ˜V⁄w	<Ω@èÊÕå*î2±∞§Íÿ ∫ «å§÷] Ä∑vΩÌ‡[<GK√µ˝n&DQlj˘õˆZK?Êhè(•∑a‰”Ñ‘Ωkuﬁ˛Ú¿Ûã-WLVÕüèÕÃ$ÉR&Fö˛EGäsÂ ˙¥ﬁUæÃqÙ3#’Ö◊(≥¶˝˘jR±!áµ‰ÉÄ≠ÑêËR«º@)Û¢}≈s{uâµ⁄Ã<µ@o@Ûf∆JôòZ]w‚ÉÚCOç´O‚˙º£ÙcW≈˜8)’~P¢È√+sˆ≤Ø‹µÎqJn˝Ç8ñóne€!ﬂsã-˜]Æù=Ó‹ŒêHB)k~ñy©§XBèÖ«vµdW˘2«—O	ë 0l°HëÀK  Ô™Z„(_ÜSr„∏Wc‹¢aX˛˘œ-4O/–£y3cùé5)A>?¯ºÒ˙åôõ~\g™éŸuΩµÎG?≈I©@ ò*wñ∫◊ïÌ5ÔxÇÒôbv·_vy¶?Z3e®¸•€—‘º@m!˝ﬂë›ˆPÒ¢Q**∫#Jh◊	”∂ÄÁ√∆ÙF©ºΩÏkwÕZQJÅq¸k›o‹·aü˚‹¢WëO\èÊÕJÅÌ∂5.*)æ>øˇeYQ∫œ¯M€˛F{j5Ö◊)≥ßGÈ*])à3Ô5`+Q‰Ã–~ z◊˘vìÎãµÆßo‘èÏáÊÕ∫cÿH≠Ò˚âó4¯<˜ÔﬁXÔè §¬écãiO≠‘0\ô}a4ŒﬂeÆ+∫ã|§x   hIDAT©=’ø¯M€£qÖ⁄&ÊéWL6vÂKY(bá⁄2Ò‚®Àæ®§¯¬¥ÏÎ#:©0Ì:—∞ı^ó¶è{9™„b∫ o=ÿ¥ˇ?ÑDü>Âúå‰_ü˛ÏX∑€˚ÙCøúx≥°á@môx—O•Y|ﬁt‡ÊkÀ‹ëöTò∑ïº<üRpY\E HuÉe©£ŸÄ≈Yˆe§ŒYZºˆ˘: ÏÎß2Qƒƒ‘ñâ;µ>œ¢í‚Åj››}wÛTAÎ°∆Ìèë≤¥Ù±/F¸ÇÓcÉˆ˙?@∆üíÓˆŒæıΩ≠‰dËÈıôÜ∏˚N{8‘ñâ;Y2≈€£Œ7JdWm˚iØÕ‹ùS9Àó Ä*gVF bç"Û|û£]ÂÀ∫sû‚£˛KØ…–SÔ?íÜ"&°∂L¸rÑÇãéÎ≈“Ö˝GÑq8Ì>Ÿ∞˘nB§Œˇüàºil–Vˇ«B ,s⁄óxX˜t/}i±∫∏ßËS–ºôÒ
+˝èâ_jë¯Â°Ü®ı37˛∏≈\◊’√Ωµ @û91n# ±VjŒs¥∑~sWè›∞◊;Â¡™·Ö“ˇ‹ìä"&û°ˇ7ÒnzzÓ™)≥7õkˇuhGêe;{œ{Î7Ä‹8>j•EÜ"c" xk÷u˛ê¸CÛñÉ˛ØÂŒ-èZiHd†îI $Ü?5pÃÖi9Wl[Ω¶˛dg	9è≥˛&JëM…y-≥$öÅÑ(%‰<ﬁ…wV˛Óû˚dÕ%cïˇ∫Iè£üﬂDÄ˛/%åÒÜå’ìÁsŸŸª≈4ody˛∫?~·ŒË\XÄT;0÷UÜ√%∫Å ∞ÏkÛöÂØz¶ÆÂõ3€ô˚ﬁ4ï’“øæí3~P¢Ã©å†îI4ıæ†◊Ä{woXV] Üç÷•]∫yEõ›Ç÷É  ‘]%— ÄñπÕ[Ã|¨f¬ IÛãÎ_≠w›ÛF„óhùáfˇN0(eœ`µ~…¯ãù°–ùª~;Èu=–whà„n€πæı>A˚Q ßÙ®∆Æ´˚@–v§ı∆Î_®ß˛Å+uïıÙMˇÆ˜¯ÿÔûÕ\ÄfˇN<ËIv´Ù8ïüßOñWó’^< ∏ê´vÌ<úRdMz[Ë;áÁk6ﬂ…≥¡¨ﬂ7/‰¥]Û˛Ú¿µ”T4Õo?‚˙FCØ45o¢äﬂgú»πYÉÅ4âÏÉ—SóTó˝Tw"ƒsáÏñw ﬁS8òˆ‘ %KÎÃyúïÀù'öo∏0úîâTyä¨©2√©:ÓÍ_Ï«ó Ü…çctEwµ≈¨çªücÉúîeå{’€∞Õ^˛ç<mÇn¿m-˚∏™÷8*ñiz_£Ãô—AF…“BÓ*∆S+RæÒùÌ`eÄ·¯ü∂{.ü§˙‰Ô˛ gq≤z4ÅfbB)ì®n‹˛+√≥ Å·"« ∞Ã:Su¶\>Äêvj&s&` JëMJtåø)`+	ÿJRÚgßÙ∫ Bû  Ûö∂´ÚÁP≤SO¨ºıõÿ†0Çc|l»%Rıû˜7Ì˛f¿NeÅœ\</RujFRjπ´üi’¡ÙuªΩÅ è„‡ÒÛˇdˇ`•√0k_dÚ-§ªP $™ü¶Ã)∂6nl¨›n©gyû0°≈ï•:óÄ]XCVë9Eô5 <uõlG?uûX)M’2•ûD›7`/ı5ÓL…ü€º≈k⁄ÅSJR¢	π´@ú“õ•∞!g–Y.V˜ .‰πO"U'˚Üö_Àﬁ]é}≤∆·ˆq ¿cÄHDƒƒ¡“©√e£˚£áJâ
+•L•3é“FTxú[õÍ6ôj-Aàc5∞/‡JNG©"säœ\∞ˆôvàzüJ©aD¿^Ík‹’ú2!W%„7+2&á‹Uß√0©~®ß~≥ﬂr†9e¸∂C¿ÛR˝0Ë‹‹∆)iÚÎü€êÖ„ºò¬jbÍp˘‰°≤ﬁôË’ÍÑáR&(R
+)7Â∞Ö€-¶_OÏ˛Ä9ˇﬂ·>?îh˙láiomÀR¢©ÚCÆ¥∑ûígxM; @ñ:ÍØîêÜ{Í7˚-˚’ΩØ øÂ@Û∆N^#Doº•0’=sRØ	É§%ÍÇIËIvR—ä$≥2Ú^H√Æ‰9:ºì‚ ‡Ÿ`ÎçÕ˝¡>Û.‡yüy'N ≈⁄≠wêhã0BL{ÎòÄx>`;åbâ∂≥+jÚlË_c˛ÔÂ´À/ß@ìdP $!úî  «;‹≥]Ì å<Ì˝ is 4Ó
+8JŸ†CjÜaßeÜSR›  X]ÌëÍu~…Zû	  Fv°/	I(eíPÛÔ*«˙¬;‹o› "EvÎçî<Éíß”ﬁ:gÂr ê•é:Û¿Ê˚#øu¿⁄µ€% ‡? ‡(eíJô$DJç ¿˙-aÎ©€∞ì•çmÛ•ÊÊL–q'•íˆﬁêíÍÜFl•æ¶ΩÄR˝–Œ_óÒ7 Ÿπ1>HbAΩøIàRd ›ïe’<uõ÷√åﬂL{Î @›Îäñ°1-dÜëÆì´@™⁄Óú58%ó®ˆR⁄S+—¿…Nœ…¿Û¥Ø HEVÁkFJô$ÑãT8•‰h7G{p™É°	± hOÌ≠≈IÖD;Pô}aK3'$Äa! ë*üíg“æzY⁄yßæJJ1å¿àø:_d∆±«Q‡Af”˘ÇôÄïgCÑXãÓòízè)95Ìz⁄o.6y®K∑-BÒ6l≥˘Pñ>A?‚üB◊ÇDÍóINb›`¯ÛÕÏ¯∞ IWzãëÇR&9ItÉ¿o;,t!ù¿≥Îa êËá	]
+(eíì(•!5–û⁄S/t-ÿKÿêSî“=`JV(eíÜ…3¶ Ä◊¸á–•t¿Sø ‰q≤Ü7(eíñ<Î ÷mÂ9FËZŒä⁄¸ÊΩN…3&]-(eí•ÃìÜ≥!á∑!~õ3Æ™üyûQ‰Ão…7$!†îIf)ΩØ WıO<èÕ6h˜‘mƒpJ’˚j°kA¢•L2ÎäuÉü…SªAËZ⁄a/˚öÁhEﬁ•ÑD't-H°îInò∂Ën¿pg≈l»%t1ßÒ[˙Ãªâ>•z°kA¢•Lí£T˘ ºK9÷g;˙)@ºåÛfC.€ëè@;ûÊπ8ë$ÜR&˘©˚.†Y˛¶ΩÓÆ¨EE<g-yó993§æÖ$1î2…#•˙·O`8Â8æ4`/∫ﬁ~¸õÄÌà(•@3n°ãAb•Lè@©ÚµÉˇ∆ÛåÂ‡õ!OµÄï∏N¨v◊¨%˛øΩ˚yâ"å„8˛Ã<3ª≥3˚€›’ñ´MXACJ*
+/aóaáÍlW/˝—IºtÎBêßàNA]5ÿX‘¨4X]˜á≥ÓŒé3;O¡ÑB-{6m>Ø€À<sz_füÁÎçƒŒ‹DúÓ
+®å[h©¡pfÿ±ç¬˚{€Oo!¶/æ¨|ôe‚¸ˆ∏N~pVôy¨û%%vÍ∂Èn· N˘„x5?) Z¸Ï®7íi›“Ø°2n√ÙOœ+≥OA
+w›ΩL»ûÊ%ÌGs£RÃ=lîrTâ%Œç ÅNﬁ+¬ÅÇ ∏Q-?Y ﬁgéÂãüéfÜ)œ˜ÖÈ‚Ã#«Z˜ÑN∆˚ÔR_úﬂZp0°2.eÈ´”c÷z^§j(}Õü∫$˘xV€X)œçoND
+wﬂ⁄˚‡¯ü†2Ó≈l£2˜¥∫¯Ç0GR;ÇùW¥éãø<6¸wŸ∆ä˛ıUÌ€[Êÿí⁄ÌQ‚˝˚,R®å€Y˙B)˜¿,~ ÑPOXKhÌdÚ≈úf£î≠-Ω´ØN∆Í	¶o”◊ä/÷ÆÜ  !Ñô•‹⁄¸≥FajÛZ÷RJ[è…xC]ªMA`∂QhîgÕÚåQÃ:÷:!DîTˇ±´¡C¢'ƒˇÂ·†Ce‡´∫XÀøÆ-ΩiÖ≠õ¢Ïó’vÍãã‘'RÖPâ5-fé]∑ÎÀñ±º}¢∂7⁄£•’‰ fû¿T~¬ÿ∆⁄|£ò5ãY≥<ÎX’ùNïò“÷Îçı)±>…óhÕ;¬!Ç ¿.ú›™ÂÌ˙2≥ßi∞¶)PØ(©¢§I⁄IKaS5Ïï æ∞è	 ¯Be Ä/T ¯Be Ä/T ¯Be Ä/T ¯Be Ä/T ¯Be Ä/T ¯Be Ä/T ¯Be Ä/T ¯˙3∂ $
+Ö    IENDÆB`ÇYimage/pngObplist00‘
+X$versionY$archiverT$topX$objects Ü†_NSKeyedArchiver—	_WebResourceResponseÄØ#'-.4567UVWXYZ[\]^_`abcdefghijklmqU$null› !"#$%&___nsurlrequest_proto_prop_obj_6___nsurlrequest_proto_prop_obj_3R$2___nsurlrequest_proto_prop_obj_0R$3___nsurlrequest_proto_prop_obj_4V$class___nsurlrequest_proto_prop_obj_1R$4R$0___nsurlrequest_proto_prop_obj_5___nsurlrequest_proto_prop_obj_2R$1ÄÄÄ	ÄÄ"ÄÄ Ä”()$+,WNS.base[NS.relativeÄ ÄÄ_7https://www.polarsparc.com/xhtml/images/Multi-Nodes.png“/012Z$classnameX$classesUNSURL¢13XNSObject#Aƒ¿úsV¡„ »”89:GTWNS.keysZNS.objects¨;<=>?@ABCDEFÄ	Ä
+ÄÄÄÄÄÄÄÄÄÄ¨IJKLMNOPQRSÄÄÄÄÄÄÄÄÄÄÄÄ Ä!\Content-Type_x-endurance-cache-levelVServerWExpires]x-nginx-cache]Cache-ControlTDate[host-header^Content-LengthX__hhaa__]Accept-Ranges]Last-ModifiedYimage/pngQ2VApache_Wed, 24 Jan 2024 02:48:33 GMTYWordPress_max-age=31536000_Tue, 24 Jan 2023 02:48:33 GMT_c2hhcmVkLmJsdWVob3N0LmNvbQ==U19662_à
+
+YnBsaXN0MDDbAQIDBAUGBwgJCgsMDhASFBYYGhweIFZTZXJ2ZXJcQ29udGVudC1UeXBlXxAXeC1lbmR1cmFuY2UtY2FjaGUtbGV2ZWxdTGFzdC1Nb2RpZmllZF1BY2NlcHQtUmFuZ2VzVERhdGVbaG9zdC1oZWFkZXJdeC1uZ2lueC1jYWNoZV5Db250ZW50LUxlbmd0aFdFeHBpcmVzXUNhY2hlLUNvbnRyb2yhDVZBcGFjaGWhD1lpbWFnZS9wbmehEVEyoRNfEB1UaHUsIDIwIE9jdCAyMDIyIDE4OjI1OjE4IEdNVKEVVWJ5dGVzoRdfEB1UdWUsIDI0IEphbiAyMDIzIDAyOjQ4OjMzIEdNVKEZXxAcYzJoaGNtVmtMbUpzZFdWb2IzTjBMbU52YlE9PaEbWVdvcmRQcmVzc6EdVTE5NjYyoR9fEB1XZWQsIDI0IEphbiAyMDI0IDAyOjQ4OjMzIEdNVKEhXxAQbWF4LWFnZT0zMTUzNjAwMAAIAB8AJgAzAE0AWwBpAG4AegCIAJcAnwCtAK8AtgC4AMIAxADGAMgA6ADqAPAA8gESARQBMwE1AT8BQQFHAUkBaQFrAAAAAAAAAgEAAAAAAAAAIgAAAAAAAAAAAAAAAAAAAX4=Ubytes_Thu, 20 Oct 2022 18:25:18 GMT“/0no_NSMutableDictionary£np3\NSDictionary“/0rs_NSHTTPURLResponse£tu3_NSHTTPURLResponse]NSURLResponse    $ ) 2 7 I L b d ä ê ´ Õ Ô Ú9@behä¨Ø±≥µ∑πªΩø¿¬ƒ∆»œ◊„ÂÁÈ#(3<BENWY[bjuÇÑÜàäåéêíîñòöß©´≠Ø±≥µ∑πªΩø¡ŒËÔ˜$3<JXbdkãï®»ÁÌyü§∫æÀ–‰Ë¸             v              
+_7https://www.polarsparc.com/xhtml/images/Multi-Nodes.png’_WebResourceTextEncodingName_WebResourceFrameNameO‡T<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html><head>
+    <meta http-equiv="content-type" content="application/xhtml+xml; charset=windows-1252">
+    <meta name="author" content="Bhaskar.S">
+    <meta name="description" content="Multi-Node Private Ethereum Network using Docker">
+    <meta name="subject" content="Multi-Node Private Ethereum Network using Docker">
+    <meta name="keywords" content="blockchain, docker, ethereum, geth">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <title>Multi-Node Private Ethereum Network using Docker</title>
+    <link href="../css/polarsparc-v2.2.css" type="text/css" rel="stylesheet">
+  </head>
+  <body>
+    <br>
+    <div id="title-div">
+      <p>Multi-Node Private Ethereum Network using Docker</p>
+    </div>
+    <br>
+    <table id="ad-table">
+      <tbody>
+        <tr>
+          <td class="author-td">Bhaskar S</td>
+          <td class="date-td"><span class="hi-yellow">*UPDATED*</span>10/21/2022</td>
+        </tr>
+      </tbody>
+    </table>
+    <hr class="line-hr">
+    <br>
+    <div id="step-div">
+      <p>Overview</p>
+    </div>
+    <div id="para-div">
+      <p>In <a href="http://www.polarsparc.com/xhtml/Ethereum-1.html" target="_blank"><span class="bold">Introduction to Ethereum -
+        Part 1</span></a>, we demonstrated the simple vehicle buying use-case (involving the buyer, the dealer, and the dmv) using
+        a single node on a private <span class="bold">Ethereum</span> network.</p>
+      <p>In reality, if one were to setup a private <span class="bold">Ethereum</span> network in any Enterprise, it would involve
+        more than one node in the network.</p>
+      <p>In this article, we will lay out the steps to setup a multi-node private <span class="bold">Ethereum</span> network (one
+        for each of the entities - the bank, the buyer, the dealer, and the dmv).</p>
+    </div>
+    <div id="step-div">
+      <p>Installation</p>
+    </div>
+    <div id="para-div">
+      <p>The setup will be on a <span class="bold">Ubuntu 22.04 LTS</span> based Linux desktop.</p>
+      <p>Ensure <span class="bold">Docker</span> is installed and setup. Else, refer to the article
+        <a href="http://www.polarsparc.com/xhtml/Docker.html" target="_blank"><span class="bold">Introduction to Docker</span></a>.</p>
+    </div>
+    <div id="para-div">
+      <p>Assuming that we are logged in as <span class="bold">polarsparc</span> and the current working directory is the user home
+        directory <span class="bold">/home/polarsparc</span>, we will setup a directory structure by executing the following commands:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ mkdir -p Ethereum/conf</p>
+      <p>$ mkdir -p Ethereum/data/bank</p>
+      <p>$ mkdir -p Ethereum/data/buyer</p>
+      <p>$ mkdir -p Ethereum/data/dealer</p>
+      <p>$ mkdir -p Ethereum/data/dmv</p>
+    </div>
+    <div id="para-div">
+      <p>Now, change the current working directory to the directory <span class="bold">/home/polarsparc/Ethereum</span>.</p>
+    </div>
+    <div id="para-div">
+      <p>For our exploration, we will be downloading and using the official docker image <a href="https://hub.docker.com/r/ethereum/client-go" target="_blank"><span class="hi-yellow">ethereum/client-go:alltools-v1.10.25</span></a> for <span class="bold">Ethereum Go
+        Client</span>.</p>
+    </div>
+    <div id="para-div">
+      <p>To pull and download the docker image for <span class="bold">Ethereum Go Client</span>, execute the following command:</p>
+    </div>
+    <div id="cmd-div">
+      <p>docker pull ethereum/client-go:alltools-v1.10.25</p>
+    </div>
+    <div id="para-div">
+      <p>The following should be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.1</h4>
+      <pre>alltools-v1.10.25: Pulling from ethereum/client-go
+213ec9aee27d: Pull complete 
+2963a9ae9217: Pull complete 
+811f758345ec: Pull complete 
+Digest: sha256:22a9874c0cf02914693023ec5fe5fb50a9861d13fd213ffa6492302454484554
+Status: Downloaded newer image for ethereum/client-go:alltools-v1.10.25
+docker.io/ethereum/client-go:alltools-v1.10.25</pre>
+    </div>
+    <div id="para-div">
+      <p>To check everything was ok with the <span class="bold">Ethereum Go Client</span> docker image, execute the following command:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ docker run --rm --name geth ethereum/client-go:alltools-v1.10.25 geth version</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.2</h4>
+      <pre>Geth
+Version: 1.10.25-stable
+Git Commit: 69568c554880b3567bace64f8848ff1be27d084d
+Architecture: amd64
+Go Version: go1.18.6
+Operating System: linux
+GOPATH=
+GOROOT=go</pre>
+    </div>
+    <br>
+    <div id="step-div">
+      <p>Multi-Node Setup</p>
+    </div>
+    <div id="para-div">
+      <p>For this multi-node setup, we will create 4 accounts, one for each of the entities - the bank, the buyer, the dealer, and
+        the dmv. Before we proceed further, we will create text files (.txt) for each of the entities (bank, buyer, dealer, and dmv),
+        in their respective directories, containing their account password. To create the password text files, execute the following
+        commands:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ echo 'bank' data/bank/bank.txt</p>
+      <p>$ echo 'buyer' data/buyer/buyer.txt</p>
+      <p>$ echo 'dealer' data/dealer/dealer.txt</p>
+      <p>$ echo 'dmv' data/dmv/dmv.txt</p>
+    </div>
+    <div id="para-div">
+      <p>The next step in a multi-node private network setup, is to create accounts corresponding to each of the peers, namely, the
+        <span class="bold">bank</span>, the <span class="bold">buyer</span>, the <span class="bold">dealer</span>, and the
+        <span class="bold">dmv</span>.</p>
+      <p>To create an account for the <span class="bold">bank</span> entity, execute the following command:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ docker run -it --rm --name bank -u $(id -u $USER):$(id -g $USER) -v $HOME/Ethereum:/root ethereum/client-go:alltools-v1.10.25 geth --password /root/data/bank/bank.txt --datadir /root/data/bank account new</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.3</h4>
+      <pre>INFO [10-20|22:23:14.050] Maximum peer count                       ETH=50 LES=0 total=50
+INFO [10-20|22:23:14.050] Smartcard socket not found, disabling    err="stat /run/pcscd/pcscd.comm: no such file or directory"
+
+Your new key was generated
+
+Public address of the key:   0xc95eD0386316E2A985B8ad11178eb83757999D3b
+Path of the secret key file: /root/data/bank/keystore/UTC--2022-10-20T22-23-14.050914931Z--c95ed0386316e2a985b8ad11178eb83757999d3b
+
+- You can share your public address with anyone. Others need it to interact with you.
+- You must NEVER share the secret key with anyone! The key controls access to your funds!
+- You must BACKUP your key file! Without the key, it's impossible to access account funds!
+- You must REMEMBER your password! Without the password, it's impossible to decrypt the key!</pre>
+    </div>
+    <div id="para-div">
+      <p>The following is the repetition of the above command to create the remaining 3 accounts for our setup.</p>
+    </div>
+    <div id="para-div">
+      <p>Account <span class="bold">buyer</span>:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ docker run -it --rm --name buyer -u $(id -u $USER):$(id -g $USER) -v $HOME/Ethereum:/root ethereum/client-go:alltools-v1.10.25 geth --password /root/data/buyer/buyer.txt --datadir /root/data/buyer account new</p>
+    </div>
+    <div id="para-div">
+      <p>Account <span class="bold">buyer</span> output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.4</h4>
+      <pre>INFO [10-20|22:23:39.943] Maximum peer count                       ETH=50 LES=0 total=50
+INFO [10-20|22:23:39.944] Smartcard socket not found, disabling    err="stat /run/pcscd/pcscd.comm: no such file or directory"
+
+Your new key was generated
+
+Public address of the key:   0x694D784017852fd6e84a8EbD27cA2162966C40c4
+Path of the secret key file: /root/data/buyer/keystore/UTC--2022-10-20T22-23-39.944789223Z--694d784017852fd6e84a8ebd27ca2162966c40c4
+
+- You can share your public address with anyone. Others need it to interact with you.
+- You must NEVER share the secret key with anyone! The key controls access to your funds!
+- You must BACKUP your key file! Without the key, it's impossible to access account funds!
+- You must REMEMBER your password! Without the password, it's impossible to decrypt the key!</pre>
+    </div>
+    <div id="para-div">
+      <p>Account <span class="bold">dealer</span>:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ docker run -it --rm --name dealer -u $(id -u $USER):$(id -g $USER) -v $HOME/Ethereum:/root ethereum/client-go:alltools-v1.10.25 geth --password /root/data/dealer/dealer.txt --datadir /root/data/dealer account new</p>
+    </div>
+    <div id="para-div">
+      <p>Account <span class="bold">dealer</span> output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.5</h4>
+      <pre>INFO [10-20|22:24:07.580] Maximum peer count                       ETH=50 LES=0 total=50
+INFO [10-20|22:24:07.581] Smartcard socket not found, disabling    err="stat /run/pcscd/pcscd.comm: no such file or directory"
+
+Your new key was generated
+
+Public address of the key:   0xad7430C568AF808D785B7E0B6BAB057cf7EE3e24
+Path of the secret key file: /root/data/dealer/keystore/UTC--2022-10-20T22-24-07.581815941Z--ad7430c568af808d785b7e0b6bab057cf7ee3e24
+
+- You can share your public address with anyone. Others need it to interact with you.
+- You must NEVER share the secret key with anyone! The key controls access to your funds!
+- You must BACKUP your key file! Without the key, it's impossible to access account funds!
+- You must REMEMBER your password! Without the password, it's impossible to decrypt the key!</pre>
+    </div>
+    <div id="para-div">
+      <p>Account <span class="bold">dmv</span>:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ docker run -it --rm --name dmv -u $(id -u $USER):$(id -g $USER) -v $HOME/Ethereum:/root ethereum/client-go:alltools-v1.10.25 geth --password /root/data/dmv/dmv.txt --datadir /root/data/dmv account new</p>
+    </div>
+    <div id="para-div">
+      <p>Account <span class="bold">dmv</span> output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.6</h4>
+      <pre>INFO [10-20|22:24:28.986] Maximum peer count                       ETH=50 LES=0 total=50
+INFO [10-20|22:24:28.986] Smartcard socket not found, disabling    err="stat /run/pcscd/pcscd.comm: no such file or directory"
+
+Your new key was generated
+
+Public address of the key:   0x1cF2Da205D16f1d9cf485e46ADEd945E841946fa
+Path of the secret key file: /root/data/dmv/keystore/UTC--2022-10-20T22-24-28.986842822Z--1cf2da205d16f1d9cf485e46aded945e841946fa
+
+- You can share your public address with anyone. Others need it to interact with you.
+- You must NEVER share the secret key with anyone! The key controls access to your funds!
+- You must BACKUP your key file! Without the key, it's impossible to access account funds!
+- You must REMEMBER your password! Without the password, it's impossible to decrypt the key!</pre>
+    </div>
+    <div id="para-div">
+      <p>In order to setup a private <span class="bold">Ethereum</span> blockchain network, we need to initialize and create the
+        <span class="hi-yellow">Genesis</span> block. The <span class="bold">Genesis</span> block is the first block of the blockchain
+        that has no previous block.</p>
+      <p>We will create an initialization file called <span class="bold">multi-genesis.json</span> that will be located in the directory
+        <span class="bold">conf</span>, with the following contents:</p>
+    </div>
+    <br>
+    <div id="src-outer-div-1">
+      <div class="src-cap-1">multi-genesis.json</div>
+      <div class="src-body-1">
+<pre>{
+  "config": {
+    "chainId": 21,
+    "homesteadBlock": 0,
+    "eip150Block": 0,
+    "eip155Block": 0,
+    "eip158Block": 0,
+    "byzantiumBlock": 0,
+    "constantinopleBlock": 0,
+    "petersburgBlock": 0,
+    "istanbulBlock": 0,
+    "berlinBlock": 0,
+    "clique": {
+      "period": 10,
+      "epoch": 30000
+    }
+  },
+  "difficulty": "0x1",
+  "gasLimit": "0xa00000",
+  "extradata": "0x0000000000000000000000000000000000000000000000000000000000000000c95ed0386316e2a985b8ad11178eb83757999d3b0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "alloc": {
+    "c95ed0386316e2a985b8ad11178eb83757999d3b": { "balance": "20000000000000000000" },
+    "694d784017852fd6e84a8ebd27ca2162966c40c4": { "balance": "10000000000000000000" },
+    "ad7430c568af808d785b7e0b6bab057cf7ee3e24": { "balance": "5000000000000000000" },
+    "1cf2da205d16f1d9cf485e46aded945e841946fa": { "balance": "3000000000000000000" }
+  }
+}</pre>
+      </div>
+    </div>
+    <br>
+    <div id="para-div">
+      <p>To initialize our private <span class="bold">Ethereum</span> network with the <span class="bold">Genesis</span> block,
+        execute the following command for the <span class="bold">bank</span> node:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ docker run -it --rm --name bank -u $(id -u $USER):$(id -g $USER) -v $HOME/Ethereum:/root ethereum/client-go:alltools-v1.10.25 geth --datadir /root/data/bank init /root/conf/multi-genesis.json</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.7</h4>
+      <pre>INFO [10-20|22:26:09.709] Maximum peer count                       ETH=50 LES=0 total=50
+INFO [10-20|22:26:09.710] Smartcard socket not found, disabling    err="stat /run/pcscd/pcscd.comm: no such file or directory"
+INFO [10-20|22:26:09.713] Set global gas cap                       cap=50,000,000
+INFO [10-20|22:26:09.715] Allocated cache and file handles         database=/root/data/bank/geth/chaindata cache=16.00MiB handles=16
+INFO [10-20|22:26:09.732] Opened ancient database                  database=/root/data/bank/geth/chaindata/ancient/chain readonly=false
+INFO [10-20|22:26:09.732] Writing custom genesis block 
+INFO [10-20|22:26:09.732] Persisted trie from memory database      nodes=5 size=764.00B time="52.399√Ç¬µs" gcnodes=0 gcsize=0.00B gctime=0s livenodes=1 livesize=0.00B
+INFO [10-20|22:26:09.733] Successfully wrote genesis state         database=chaindata                      hash=0ba7a6..9957ed
+INFO [10-20|22:26:09.733] Allocated cache and file handles         database=/root/data/bank/geth/lightchaindata cache=16.00MiB handles=16
+INFO [10-20|22:26:09.749] Opened ancient database                  database=/root/data/bank/geth/lightchaindata/ancient/chain readonly=false
+INFO [10-20|22:26:09.749] Writing custom genesis block 
+INFO [10-20|22:26:09.749] Persisted trie from memory database      nodes=5 size=764.00B time="46.037√Ç¬µs" gcnodes=0 gcsize=0.00B gctime=0s livenodes=1 livesize=0.00B
+INFO [10-20|22:26:09.750] Successfully wrote genesis state         database=lightchaindata                      hash=0ba7a6..9957ed</pre>
+    </div>
+    <div id="para-div">
+      <p>Repeat the genesis block initialization for each of the remaining nodes <span class="bold">buyer</span>, <span class="bold">
+        dealer</span>, and <span class="bold">dmv</span> as shown below:</p>
+    </div>
+    <div id="para-div">
+      <p>For account <span class="bold">buyer</span>:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ docker run -it --rm --name buyer -u $(id -u $USER):$(id -g $USER) -v $HOME/Ethereum:/root ethereum/client-go:alltools-v1.10.25 geth --datadir /root/data/buyer init /root/conf/multi-genesis.json</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.8</h4>
+      <pre>INFO [10-20|22:26:31.418] Maximum peer count                       ETH=50 LES=0 total=50
+INFO [10-20|22:26:31.421] Smartcard socket not found, disabling    err="stat /run/pcscd/pcscd.comm: no such file or directory"
+INFO [10-20|22:26:31.428] Set global gas cap                       cap=50,000,000
+INFO [10-20|22:26:31.431] Allocated cache and file handles         database=/root/data/buyer/geth/chaindata cache=16.00MiB handles=16
+INFO [10-20|22:26:31.448] Opened ancient database                  database=/root/data/buyer/geth/chaindata/ancient/chain readonly=false
+INFO [10-20|22:26:31.449] Writing custom genesis block 
+INFO [10-20|22:26:31.449] Persisted trie from memory database      nodes=5 size=764.00B time="52.008√Ç¬µs" gcnodes=0 gcsize=0.00B gctime=0s livenodes=1 livesize=0.00B
+INFO [10-20|22:26:31.450] Successfully wrote genesis state         database=chaindata                       hash=0ba7a6..9957ed
+INFO [10-20|22:26:31.450] Allocated cache and file handles         database=/root/data/buyer/geth/lightchaindata cache=16.00MiB handles=16
+INFO [10-20|22:26:31.473] Opened ancient database                  database=/root/data/buyer/geth/lightchaindata/ancient/chain readonly=false
+INFO [10-20|22:26:31.473] Writing custom genesis block 
+INFO [10-20|22:26:31.474] Persisted trie from memory database      nodes=5 size=764.00B time="81.414√Ç¬µs" gcnodes=0 gcsize=0.00B gctime=0s livenodes=1 livesize=0.00B
+INFO [10-20|22:26:31.474] Successfully wrote genesis state         database=lightchaindata                       hash=0ba7a6..9957ed</pre>
+    </div>
+    <div id="para-div">
+      <p>For account <span class="bold">dealer</span>:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ docker run -it --rm --name dealer -u $(id -u $USER):$(id -g $USER) -v $HOME/Ethereum:/root ethereum/client-go:alltools-v1.10.25 geth --datadir /root/data/dealer init /root/conf/multi-genesis.json</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.9</h4>
+      <pre>INFO [10-20|22:26:51.111] Maximum peer count                       ETH=50 LES=0 total=50
+INFO [10-20|22:26:51.114] Smartcard socket not found, disabling    err="stat /run/pcscd/pcscd.comm: no such file or directory"
+INFO [10-20|22:26:51.121] Set global gas cap                       cap=50,000,000
+INFO [10-20|22:26:51.125] Allocated cache and file handles         database=/root/data/dealer/geth/chaindata cache=16.00MiB handles=16
+INFO [10-20|22:26:51.143] Opened ancient database                  database=/root/data/dealer/geth/chaindata/ancient/chain readonly=false
+INFO [10-20|22:26:51.143] Writing custom genesis block 
+INFO [10-20|22:26:51.144] Persisted trie from memory database      nodes=5 size=764.00B time="46.557√Ç¬µs" gcnodes=0 gcsize=0.00B gctime=0s livenodes=1 livesize=0.00B
+INFO [10-20|22:26:51.144] Successfully wrote genesis state         database=chaindata                        hash=0ba7a6..9957ed
+INFO [10-20|22:26:51.144] Allocated cache and file handles         database=/root/data/dealer/geth/lightchaindata cache=16.00MiB handles=16
+INFO [10-20|22:26:51.159] Opened ancient database                  database=/root/data/dealer/geth/lightchaindata/ancient/chain readonly=false
+INFO [10-20|22:26:51.159] Writing custom genesis block 
+INFO [10-20|22:26:51.160] Persisted trie from memory database      nodes=5 size=764.00B time="425.713√Ç¬µs" gcnodes=0 gcsize=0.00B gctime=0s livenodes=1 livesize=0.00B
+INFO [10-20|22:26:51.161] Successfully wrote genesis state         database=lightchaindata                        hash=0ba7a6..9957ed</pre>
+    </div>
+    <div id="para-div">
+      <p>For account <span class="bold">dmv</span>:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ docker run -it --rm --name dmv -u $(id -u $USER):$(id -g $USER) -v $HOME/Ethereum:/root ethereum/client-go:alltools-v1.10.25 geth --datadir /root/data/dmv init /root/conf/multi-genesis.json</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.10</h4>
+      <pre>INFO [10-20|22:27:14.874] Maximum peer count                       ETH=50 LES=0 total=50
+INFO [10-20|22:27:14.876] Smartcard socket not found, disabling    err="stat /run/pcscd/pcscd.comm: no such file or directory"
+INFO [10-20|22:27:14.880] Set global gas cap                       cap=50,000,000
+INFO [10-20|22:27:14.881] Allocated cache and file handles         database=/root/data/dmv/geth/chaindata cache=16.00MiB handles=16
+INFO [10-20|22:27:14.900] Opened ancient database                  database=/root/data/dmv/geth/chaindata/ancient/chain readonly=false
+INFO [10-20|22:27:14.900] Writing custom genesis block 
+INFO [10-20|22:27:14.901] Persisted trie from memory database      nodes=5 size=764.00B time="54.593√Ç¬µs" gcnodes=0 gcsize=0.00B gctime=0s livenodes=1 livesize=0.00B
+INFO [10-20|22:27:14.901] Successfully wrote genesis state         database=chaindata                     hash=0ba7a6..9957ed
+INFO [10-20|22:27:14.901] Allocated cache and file handles         database=/root/data/dmv/geth/lightchaindata cache=16.00MiB handles=16
+INFO [10-20|22:27:14.916] Opened ancient database                  database=/root/data/dmv/geth/lightchaindata/ancient/chain readonly=false
+INFO [10-20|22:27:14.917] Writing custom genesis block 
+INFO [10-20|22:27:14.918] Persisted trie from memory database      nodes=5 size=764.00B time="311.758√Ç¬µs" gcnodes=0 gcsize=0.00B gctime=0s livenodes=1 livesize=0.00B
+INFO [10-20|22:27:14.919] Successfully wrote genesis state         database=lightchaindata                     hash=0ba7a6..9957ed</pre>
+    </div>
+    <div id="para-div">
+      <p>Open 4 terminal windows, each representing the 4 entities, namely, the <span class="bold">bank</span>, the <span class="bold">
+        buyer</span>, the <span class="bold">dealer</span>, and the <span class="bold">dmv</span>. We will refer to these 4 terminal
+        windows corresponding to the entity they refer. For example, the first terminal will be referred to as the <span class="bold">
+        bank</span>, the second terminal as the <span class="bold">buyer</span>, the third terminal as the <span class="bold">dealer
+        </span> and the fourth terminal as the <span class="bold">dmv</span>.</p>
+      <p>In each of the 4 terminal windows, change the working directory to <span class="bold">/home/polarsparc/Ethereum</span>.</p>
+    </div>
+    <div id="para-div">
+      <p>In the <span class="bold">bank</span> terminal, start an <span class="bold">Ethereum</span> node by executing the following
+        command:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ docker run -it --rm --name bank -u $(id -u $USER):$(id -g $USER) -p 8081:8081 -p 30001:30001 -v $HOME/Ethereum:/root ethereum/client-go:alltools-v1.10.25 geth --networkid "21" --identity "bank" --datadir /root/data/bank --syncmode "full" --ipcdisable --nodiscover --allow-insecure-unlock --unlock 0x2929cc22c9203107509392ab77da1bc17f652c3c --password /root/data/bank/bank.txt --http --http.addr "0.0.0.0" --http.port 8081 --http.corsdomain "*" --port 30001 --verbosity 2 console</p>
+    </div>
+    <div id="para-div">
+      <p>Notice the use of the the option <span class="hi-yellow">password</span> pointing to the text file containing the account
+        password and the option <span class="hi-yellow">unlock</span> specifying the index of the account.</p>
+      <p>The <span class="hi-green">--http*</span> related options enable API access via the <span class="bold">bank</span> node.</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.11</h4>
+      <pre>WARN [10-20|22:30:51.895] Failed to load snapshot, regenerating    err="missing or corrupted snapshot"
+WARN [10-20|22:30:51.896] Error reading unclean shutdown markers   error="leveldb: not found"
+WARN [10-20|22:30:51.896] Engine API enabled                       protocol=eth
+WARN [10-20|22:30:51.896] Engine API started but chain not configured for merge yet 
+Welcome to the Geth JavaScript console!
+
+instance: Geth/bank/v1.10.25-stable-69568c55/linux-amd64/go1.18.6
+coinbase: 0xc95ed0386316e2a985b8ad11178eb83757999d3b
+at block: 0 (Thu Jan 01 1970 00:00:00 GMT+0000 (UTC))
+  datadir: /root/data/bank
+  modules: admin:1.0 clique:1.0 debug:1.0 engine:1.0 eth:1.0 miner:1.0 net:1.0 personal:1.0 rpc:1.0 txpool:1.0 web3:1.0
+
+To exit, press ctrl-d or type exit
+&gt;</pre>
+    </div>
+    <div id="para-div">
+      <p>In the <span class="bold">buyer</span> terminal, start an <span class="bold">Ethereum</span> node by executing the
+        following command:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ docker run -it --rm --name buyer -u $(id -u $USER):$(id -g $USER) -p 30002:30002 -v $HOME/Ethereum:/root ethereum/client-go:alltools-v1.10.25 geth --networkid "21" --identity "buyer" --datadir /root/data/buyer --syncmode "full" --ipcdisable --nodiscover --unlock 0x9a4f8e15ec721adbdf8af75be091279dff159523 --password /root/data/buyer/buyer.txt --port 30002 --verbosity 2 console</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.12</h4>
+      <pre>WARN [10-20|22:31:35.288] Failed to load snapshot, regenerating    err="missing or corrupted snapshot"
+WARN [10-20|22:31:35.289] Error reading unclean shutdown markers   error="leveldb: not found"
+WARN [10-20|22:31:35.289] Engine API enabled                       protocol=eth
+WARN [10-20|22:31:35.289] Engine API started but chain not configured for merge yet 
+Welcome to the Geth JavaScript console!
+
+instance: Geth/buyer/v1.10.25-stable-69568c55/linux-amd64/go1.18.6
+coinbase: 0x694d784017852fd6e84a8ebd27ca2162966c40c4
+at block: 0 (Thu Jan 01 1970 00:00:00 GMT+0000 (UTC))
+  datadir: /root/data/buyer
+  modules: admin:1.0 clique:1.0 debug:1.0 engine:1.0 eth:1.0 miner:1.0 net:1.0 personal:1.0 rpc:1.0 txpool:1.0 web3:1.0
+
+To exit, press ctrl-d or type exit
+&gt;</pre>
+    </div>
+    <div id="para-div">
+      <p>In the <span class="bold">dealer</span> terminal, start an <span class="bold">Ethereum</span> node by executing the
+        following command:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ docker run -it --rm --name dealer -u $(id -u $USER):$(id -g $USER) -p 30003:30003 -v $HOME/Ethereum:/root ethereum/client-go:alltools-v1.10.25 geth --networkid "21" --identity "dealer" --datadir /root/data/dealer --syncmode "full" --ipcdisable --nodiscover --unlock 0xfd23c931300c331343696fc1df24cd99f4cf3191 --password /root/data/dealer/dealer.txt --port 30003 --verbosity 2 console</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.13</h4>
+      <pre>WARN [10-20|22:33:06.202] Failed to load snapshot, regenerating    err="missing or corrupted snapshot"
+WARN [10-20|22:33:06.203] Error reading unclean shutdown markers   error="leveldb: not found"
+WARN [10-20|22:33:06.203] Engine API enabled                       protocol=eth
+WARN [10-20|22:33:06.203] Engine API started but chain not configured for merge yet 
+Welcome to the Geth JavaScript console!
+
+instance: Geth/dealer/v1.10.25-stable-69568c55/linux-amd64/go1.18.6
+coinbase: 0xad7430c568af808d785b7e0b6bab057cf7ee3e24
+at block: 0 (Thu Jan 01 1970 00:00:00 GMT+0000 (UTC))
+  datadir: /root/data/dealer
+  modules: admin:1.0 clique:1.0 debug:1.0 engine:1.0 eth:1.0 miner:1.0 net:1.0 personal:1.0 rpc:1.0 txpool:1.0 web3:1.0
+
+To exit, press ctrl-d or type exit
+&gt;</pre>
+    </div>
+    <div id="para-div">
+      <p>In the <span class="bold">dmv</span> terminal, start an <span class="bold">Ethereum</span> node by executing the following
+        command:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ docker run -it --rm --name dmv -u $(id -u $USER):$(id -g $USER) -p 30004:30004 -v $HOME/Ethereum:/root ethereum/client-go:alltools-v1.10.25 geth --networkid "21" --identity "dmv" --datadir /root/data/dmv --syncmode "full" --ipcdisable --nodiscover --unlock 0x8703b39acc4cad0cb9d0f7a5157ed85499a97486 --password /root/data/dmv/dmv.txt --port 30004 --verbosity 2 console</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.14</h4>
+      <pre>WARN [10-20|22:33:32.364] Failed to load snapshot, regenerating    err="missing or corrupted snapshot"
+WARN [10-20|22:33:32.365] Error reading unclean shutdown markers   error="leveldb: not found"
+WARN [10-20|22:33:32.365] Engine API enabled                       protocol=eth
+WARN [10-20|22:33:32.365] Engine API started but chain not configured for merge yet 
+Welcome to the Geth JavaScript console!
+
+instance: Geth/dmv/v1.10.25-stable-69568c55/linux-amd64/go1.18.6
+coinbase: 0x1cf2da205d16f1d9cf485e46aded945e841946fa
+at block: 0 (Thu Jan 01 1970 00:00:00 GMT+0000 (UTC))
+  datadir: /root/data/dmv
+  modules: admin:1.0 clique:1.0 debug:1.0 engine:1.0 eth:1.0 miner:1.0 net:1.0 personal:1.0 rpc:1.0 txpool:1.0 web3:1.0
+
+To exit, press ctrl-d or type exit
+&gt;</pre>
+    </div>
+    <br>
+    <div id="warn-div">
+      <h4>!!! ATTENTION !!!</h4>
+      <pre>The values for the <span class="bold">port</span> has to be unique for every <span class="bold">Ethereum</span> node in the private network.</pre>
+    </div>
+    <br>
+    <div id="para-div">
+      <p>Every node in the private <span class="bold">Ethereum</span> network has a unique endpoint address. Note that we have started
+        each of the 4 nodes with the <span class="bold">nodiscover</span> option. This means the 4 nodes in our private network have
+        no knowledge of each other. We need to manually connect the nodes to each other so they are aware of their peers in our private
+        network. In order to achieve this, we need the endpoint address for the nodes <span class="bold">bank</span>, <span class="bold">
+        buyer</span>, and <span class="bold">dealer</span>.</p>
+      <p>For our private network, we will add the endpoint address of the <span class="bold">bank</span> as a peer to the 3 nodes
+        <span class="bold">buyer</span>, <span class="bold">dealer</span>, and <span class="bold">dmv</span>.</p>
+      <p>Next, we will add the endpoint address of the <span class="bold">buyer</span> as a peer to the nodes <span class="bold">dealer
+        </span> and <span class="bold">dmv</span>.</p>
+      <p>Finally, we will add the endpoint address of the <span class="bold">dealer</span> as a peer to the node <span class="bold">dmv
+        </span>.</p>
+    </div>
+    <div id="para-div">
+      <p>The end result is a private network with nodes as shown in the illustration below:</p>
+    </div>
+    <div id="img-outer-div"> <img class="img-cls" src="./images/Multi-Nodes.png" alt="Private Network">
+      <div class="img-cap">Our Private Network</div>
+    </div>
+    <div id="para-div">
+      <p>Note that the node <span class="bold">bank</span> is also the miner (the transaction authorizer).</p>
+    </div>
+    <div id="para-div">
+      <p>To identify the endpoint address of the <span class="bold">bank</span>, execute the following command in the Javascript
+        prompt of the <span class="bold">bank</span> terminal:</p>
+    </div>
+    <div id="cmd-div">
+      <p>&gt; admin.nodeInfo</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.15</h4>
+      <pre>{
+  enode: "enode://0fad6ce97abfb06faaec281068316c1cfe5301fe617a36e63c217700c8335a88003a8d5e4bc28245b12ab28d0a9898c68b8f66dd7d9644d2b04063021b885428@127.0.0.1:30001?discport=0",
+  enr: "enr:-Jy4QI6Hghb5cPy_-AhIt_8gwYl1sv0VQWkwImp_kOmAYZnNQjTZCksluJR9G84la9cq7PaSS8ZjfWgZNFBOnCRTgqmGAYP3hKtqg2V0aMfGhEvaIuaAgmlkgnY0gmlwhH8AAAGJc2VjcDI1NmsxoQIPrWzper-wb6rsKBBoMWwc_lMB_mF6NuY8IXcAyDNaiIRzbmFwwIN0Y3CCdTE",
+  id: "1c3aa3c637a4af6b9cfaf0cf0903f54295e8b4a6ddd0ffdba7f317deb2c09f41",
+  ip: "127.0.0.1",
+  listenAddr: "[::]:30001",
+  name: "Geth/bank/v1.10.25-stable-69568c55/linux-amd64/go1.18.6",
+  ports: {
+    discovery: 0,
+    listener: 30001
+  },
+  protocols: {
+    eth: {
+      config: {
+        berlinBlock: 0,
+        byzantiumBlock: 0,
+        chainId: 21,
+        clique: {...},
+        constantinopleBlock: 0,
+        eip150Block: 0,
+        eip150Hash: "0x0000000000000000000000000000000000000000000000000000000000000000",
+        eip155Block: 0,
+        eip158Block: 0,
+        homesteadBlock: 0,
+        istanbulBlock: 0,
+        petersburgBlock: 0
+      },
+      difficulty: 1,
+      genesis: "0x0ba7a661645bed437de13cc78f2c7e1dddd0af6240a9f1f0e5dcc839469957ed",
+      head: "0x0ba7a661645bed437de13cc78f2c7e1dddd0af6240a9f1f0e5dcc839469957ed",
+      network: 21
+    },
+    snap: {}
+  }
+}</pre>
+    </div>
+    <div id="para-div">
+      <p>The trimmed string value <span class="hi-yellow">enode://0fad6ce...@127.0.0.1:30001?discport=0</span> is the endpoint address
+        for the node <span class="bold">bank</span>.</p>
+    </div>
+    <div id="para-div">
+      <p>Next, to identify the endpoint address of the <span class="bold">buyer</span>, execute the following command in the Javascript
+        promt of the <span class="bold">buyer</span> terminal:</p>
+    </div>
+    <div id="cmd-div">
+      <p>&gt; admin.nodeInfo</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.16</h4>
+      <pre>{
+  enode: "enode://13c5e8704608292825030e7d9fb4f0ef283fd533c7177a8d43d3d2415f93ecb7d350ea59998618adb76d1732682218b4b5226cf1875a95ebfdc287ef1eb83b98@127.0.0.1:30002?discport=0",
+  enr: "enr:-Jy4QNE096uFK8lTZk4If-9a1bX9Hw6Oen4eihAi_127LFxzCoPWgryv-dfyDQxZJXnLl5Pw_HQdmILj-zNoL-krTliGAYP3hfaBg2V0aMfGhEvaIuaAgmlkgnY0gmlwhH8AAAGJc2VjcDI1NmsxoQITxehwRggpKCUDDn2ftPDvKD_VM8cXeo1D09JBX5Pst4RzbmFwwIN0Y3CCdTI",
+  id: "8512ec46f1a6d302cc9af09e7117235909d3f8d25d5d830915ade41aa2899a16",
+  ip: "127.0.0.1",
+  listenAddr: "[::]:30002",
+  name: "Geth/buyer/v1.10.25-stable-69568c55/linux-amd64/go1.18.6",
+  ports: {
+    discovery: 0,
+    listener: 30002
+  },
+  protocols: {
+    eth: {
+      config: {
+        berlinBlock: 0,
+        byzantiumBlock: 0,
+        chainId: 21,
+        clique: {...},
+        constantinopleBlock: 0,
+        eip150Block: 0,
+        eip150Hash: "0x0000000000000000000000000000000000000000000000000000000000000000",
+        eip155Block: 0,
+        eip158Block: 0,
+        homesteadBlock: 0,
+        istanbulBlock: 0,
+        petersburgBlock: 0
+      },
+      difficulty: 1,
+      genesis: "0x0ba7a661645bed437de13cc78f2c7e1dddd0af6240a9f1f0e5dcc839469957ed",
+      head: "0x0ba7a661645bed437de13cc78f2c7e1dddd0af6240a9f1f0e5dcc839469957ed",
+      network: 21
+    },
+    snap: {}
+  }
+}</pre>
+    </div>
+    <div id="para-div">
+      <p>The trimmed string value <span class="hi-yellow">enode://13c5e87...@127.0.0.1:30002?discport=0</span> is the endpoint address
+        for the node <span class="bold">buyer</span>.</p>
+    </div>
+    <div id="para-div">
+      <p>Finally, to identify the endpoint address of the <span class="bold">dealer</span>, execute the following command in the
+        Javascript promt of the <span class="bold">dealer</span> terminal:</p>
+    </div>
+    <div id="cmd-div">
+      <p>&gt; admin.nodeInfo</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.17</h4>
+      <pre>{
+  enode: "enode://8cd44ef8f159ce3d267220476b376194fcec9b5adcdcbf4d5001c553ab7ddd4f73218da6494754f054ed6ccf21c20858b6b87bc1fb47726349e24fa7ede1ff52@127.0.0.1:30003?discport=0",
+  enr: "enr:-Jy4QKjw0Fv2jTEfuGgBsSCPkU-oXI1dhEqQoYrN62RT5wj2EDggY0ZSGBFnTTahq_UqbGs3nb15qoH7iCFYzSR_X0aGAYP3h1mjg2V0aMfGhEvaIuaAgmlkgnY0gmlwhH8AAAGJc2VjcDI1NmsxoQKM1E748VnOPSZyIEdrN2GU_OybWtzcv01QAcVTq33dT4RzbmFwwIN0Y3CCdTM",
+  id: "fa0c135282b8b1b30c65863b98db67c98a1473d02ac262712a7627a3db9d07e9",
+  ip: "127.0.0.1",
+  listenAddr: "[::]:30003",
+  name: "Geth/dealer/v1.10.25-stable-69568c55/linux-amd64/go1.18.6",
+  ports: {
+    discovery: 0,
+    listener: 30003
+  },
+  protocols: {
+    eth: {
+      config: {
+        berlinBlock: 0,
+        byzantiumBlock: 0,
+        chainId: 21,
+        clique: {...},
+        constantinopleBlock: 0,
+        eip150Block: 0,
+        eip150Hash: "0x0000000000000000000000000000000000000000000000000000000000000000",
+        eip155Block: 0,
+        eip158Block: 0,
+        homesteadBlock: 0,
+        istanbulBlock: 0,
+        petersburgBlock: 0
+      },
+      difficulty: 1,
+      genesis: "0x0ba7a661645bed437de13cc78f2c7e1dddd0af6240a9f1f0e5dcc839469957ed",
+      head: "0x0ba7a661645bed437de13cc78f2c7e1dddd0af6240a9f1f0e5dcc839469957ed",
+      network: 21
+    },
+    snap: {}
+  }
+}</pre>
+    </div>
+    <div id="para-div">
+      <p>The trimmed string value <span class="hi-yellow">enode://8cd44e...@127.0.0.1:30003?discport=0</span> is the endpoint address
+        for the node <span class="bold">dealer</span>.</p>
+    </div>
+    <div id="para-div">
+      <p>We also need the IP address of the <span class="bold">Docker</span> containers running the <span class="bold">bank</span>,
+        <span class="bold">buyer</span>, and <span class="bold">dealer</span> nodes.</p>
+    </div>
+    <div id="para-div">
+      <p>Open a new terminal window and execute the following command:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ docker ps -a</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.18</h4>
+      <pre>CONTAINER ID   IMAGE                                  COMMAND                  CREATED              STATUS              PORTS                                                                                                                           NAMES
+4c9c4a78c564   ethereum/client-go:alltools-v1.10.25   "geth --networkid 21√¢‚Ç¨¬¶"   About a minute ago   Up About a minute   8545-8546/tcp, 30303/tcp, 0.0.0.0:30004-&gt;30004/tcp, :::30004-&gt;30004/tcp, 30303/udp                                              dmv
+54a2aaf5950a   ethereum/client-go:alltools-v1.10.25   "geth --networkid 21√¢‚Ç¨¬¶"   About a minute ago   Up About a minute   8545-8546/tcp, 30303/tcp, 0.0.0.0:30003-&gt;30003/tcp, :::30003-&gt;30003/tcp, 30303/udp                                              dealer
+14b3eb39ccba   ethereum/client-go:alltools-v1.10.25   "geth --networkid 21√¢‚Ç¨¬¶"   3 minutes ago        Up 3 minutes        8545-8546/tcp, 30303/tcp, 0.0.0.0:30002-&gt;30002/tcp, :::30002-&gt;30002/tcp, 30303/udp                                              buyer
+ea96fe103568   ethereum/client-go:alltools-v1.10.25   "geth --networkid 21√¢‚Ç¨¬¶"   4 minutes ago        Up 4 minutes        0.0.0.0:8081-&gt;8081/tcp, :::8081-&gt;8081/tcp, 8545-8546/tcp, 0.0.0.0:30001-&gt;30001/tcp, :::30001-&gt;30001/tcp, 30303/tcp, 30303/udp   bank</pre>
+    </div>
+    <div id="para-div">
+      <p>From the above Output.18, the <span class="bold">Docker</span> instances for the <span class="bold">bank</span>, the
+        <span class="bold">buyer</span>, and the <span class="bold">dealer</span> nodes are <span class="hi-yellow">ea96fe103568</span>,
+        <span class="hi-yellow">14b3eb39ccba</span>, and <span class="hi-yellow">54a2aaf5950a</span> respectively.</p>
+    </div>
+    <div id="para-div">
+      <p>To extract the IP address of the <span class="bold">bank</span> node, execute the following command:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' ea96fe103568</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.19</h4>
+      <pre>172.17.0.2</pre>
+    </div>
+    <div id="para-div">
+      <p>Next, to extract the IP address of the <span class="bold">buyer</span> node, execute the following command:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' 14b3eb39ccba</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.20</h4>
+      <pre>172.17.0.3</pre>
+    </div>
+    <div id="para-div">
+      <p>Finally, to extract the IP address of the <span class="bold">dealer</span> node, execute the following command:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' 54a2aaf5950a</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.21</h4>
+      <pre>172.17.0.4</pre>
+    </div>
+    <div id="para-div">
+      <p>From the above Output.19, Output.20, and Output.21, the IP address for the <span class="bold">bank</span>, the
+        <span class="bold">buyer</span>, and the <span class="bold">dealer</span> nodes are <span class="hi-yellow">172.17.0.2</span>,
+        <span class="hi-yellow">172.17.0.3</span>, and <span class="hi-yellow">172.17.0.4</span> respectively.</p>
+    </div>
+    <div id="para-div">
+      <p>To add the endpoint address of the <span class="bold">bank</span> as a peer to the nodes <span class="bold">buyer</span>,
+        <span class="bold">dealer</span>, and <span class="bold">dmv</span>, execute the following command in the Javascript prompt
+        of the corresponding terminals <span class="bold">buyer</span>, <span class="bold">dealer</span>, and
+        <span class="bold">dmv</span>:</p>
+    </div>
+    <div id="cmd-div">
+      <p>&gt; admin.addPeer('enode://0fad6ce97abfb06faaec281068316c1cfe5301fe617a36e63c217700c8335a88003a8d5e4bc28245b12ab28d0a9898c68b8f66dd7d9644d2b0
+        4063021b885428@172.17.0.2:30001')</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.22</h4>
+      <pre>true</pre>
+    </div>
+    <div id="para-div">
+      <p>Next, add the endpoint address of the <span class="bold">buyer</span> as a peer to the nodes <span class="bold">dealer</span>
+        and <span class="bold">dmv</span> by executing the following command in the Javascript prompt of the corresponding terminals
+        <span class="bold">dealer</span> and <span class="bold">dmv</span>:</p>
+    </div>
+    <div id="cmd-div">
+      <p>&gt; admin.addPeer('enode://13c5e8704608292825030e7d9fb4f0ef283fd533c7177a8d43d3d2415f93ecb7d350ea59998618adb76d1732682218b4b5226cf1875a95ebfd
+        c287ef1eb83b98@172.17.0.3:30002')</p>
+    </div>
+    <div id="para-div">
+      <p>Finally, add the endpoint address of the <span class="bold">dealer</span> as a peer to the node <span class="bold">dmv</span>
+        by executing the following command in the Javascript prompt of the corresponding terminal <span class="bold">dmv</span>:</p>
+    </div>
+    <div id="cmd-div">
+      <p>&gt; admin.addPeer('enode://8cd44ef8f159ce3d267220476b376194fcec9b5adcdcbf4d5001c553ab7ddd4f73218da6494754f054ed6ccf21c20858b6b87bc1fb47726349
+        e24fa7ede1ff52@172.17.0.4:30003')</p>
+    </div>
+    <div id="para-div">
+      <p>To verify the peers connected to any of the nodes, execute the following command in the Javascript promt of the corresponding
+        terminal:</p>
+    </div>
+    <div id="cmd-div">
+      <p>&gt; admin.peers</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.23</h4>
+      <pre>[{
+    caps: ["eth/66", "eth/67", "snap/1"],
+    enode: "enode://0fad6ce97abfb06faaec281068316c1cfe5301fe617a36e63c217700c8335a88003a8d5e4bc28245b12ab28d0a9898c68b8f66dd7d9644d2b04063021b885428@172.17.0.2:30001",
+    id: "1c3aa3c637a4af6b9cfaf0cf0903f54295e8b4a6ddd0ffdba7f317deb2c09f41",
+    name: "Geth/bank/v1.10.25-stable-69568c55/linux-amd64/go1.18.6",
+    network: {
+      inbound: false,
+      localAddress: "172.17.0.5:56192",
+      remoteAddress: "172.17.0.2:30001",
+      static: true,
+      trusted: false
+    },
+    protocols: {
+      eth: {
+        difficulty: 1,
+        head: "0x0ba7a661645bed437de13cc78f2c7e1dddd0af6240a9f1f0e5dcc839469957ed",
+        version: 67
+      },
+      snap: {
+        version: 1
+      }
+    }
+}, {
+    caps: ["eth/66", "eth/67", "snap/1"],
+    enode: "enode://13c5e8704608292825030e7d9fb4f0ef283fd533c7177a8d43d3d2415f93ecb7d350ea59998618adb76d1732682218b4b5226cf1875a95ebfdc287ef1eb83b98@172.17.0.3:30002",
+    id: "8512ec46f1a6d302cc9af09e7117235909d3f8d25d5d830915ade41aa2899a16",
+    name: "Geth/buyer/v1.10.25-stable-69568c55/linux-amd64/go1.18.6",
+    network: {
+      inbound: false,
+      localAddress: "172.17.0.5:49414",
+      remoteAddress: "172.17.0.3:30002",
+      static: true,
+      trusted: false
+    },
+    protocols: {
+      eth: {
+        difficulty: 1,
+        head: "0x0ba7a661645bed437de13cc78f2c7e1dddd0af6240a9f1f0e5dcc839469957ed",
+        version: 67
+      },
+      snap: {
+        version: 1
+      }
+    }
+}, {
+    caps: ["eth/66", "eth/67", "snap/1"],
+    enode: "enode://8cd44ef8f159ce3d267220476b376194fcec9b5adcdcbf4d5001c553ab7ddd4f73218da6494754f054ed6ccf21c20858b6b87bc1fb47726349e24fa7ede1ff52@172.17.0.4:30003",
+    id: "fa0c135282b8b1b30c65863b98db67c98a1473d02ac262712a7627a3db9d07e9",
+    name: "Geth/dealer/v1.10.25-stable-69568c55/linux-amd64/go1.18.6",
+    network: {
+      inbound: false,
+      localAddress: "172.17.0.5:43204",
+      remoteAddress: "172.17.0.4:30003",
+      static: true,
+      trusted: false
+    },
+    protocols: {
+      eth: {
+        difficulty: 1,
+        head: "0x0ba7a661645bed437de13cc78f2c7e1dddd0af6240a9f1f0e5dcc839469957ed",
+        version: 67
+      },
+      snap: {
+        version: 1
+      }
+    }
+}]</pre>
+    </div>
+    <div id="para-div">
+      <p>The following is a custom Javascript utility function to display account balances (in ethers):</p>
+    </div>
+    <br>
+    <div id="src-outer-div-1">
+      <div class="src-cap-1">showBalances</div>
+      <div class="src-body-1">
+<pre>function showBalances() {
+  var i = 0;
+  eth.accounts.forEach(function(e) {
+     console.log("---&gt; eth.accounts["+i+"]: " + e + " \tbalance: " + web3.fromWei(eth.getBalance(e), "ether") + " ether");
+     i++;
+  })
+};</pre>
+      </div>
+    </div>
+    <br>
+    <div id="para-div">
+      <p>Paste the above code in the Javascript shell prompt of all the 4 terminals.</p>
+    </div>
+    <div id="para-div">
+      <p>To display account balances using the Javascript utility function <span class="bold">showBalances</span>, execute the
+        following command in the Javascript shell prompt of each of the 4 terminals:</p>
+    </div>
+    <div id="cmd-div">
+      <p>&gt; showBalances()</p>
+    </div>
+    <div id="para-div">
+      <p>In the <span class="bold">bank</span> terminal, the following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.24</h4>
+      <pre>---&gt; eth.accounts[0]: 0xc95ed0386316e2a985b8ad11178eb83757999d3b 	balance: 20 ether
+undefined</pre>
+    </div>
+    <div id="para-div">
+      <p>In the <span class="bold">buyer</span> terminal, the following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.25</h4>
+      <pre>---&gt; eth.accounts[0]: 0x694d784017852fd6e84a8ebd27ca2162966c40c4 	balance: 10 ether
+undefined</pre>
+    </div>
+    <div id="para-div">
+      <p>In the <span class="bold">dealer</span> terminal, the following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.26</h4>
+      <pre>---&gt; eth.accounts[0]: 0xad7430c568af808d785b7e0b6bab057cf7ee3e24 	balance: 5 ether
+undefined</pre>
+    </div>
+    <div id="para-div">
+      <p>Finally, in the <span class="bold">dmv</span> terminal, the following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.27</h4>
+      <pre>---&gt; eth.accounts[0]: 0x1cf2da205d16f1d9cf485e46aded945e841946fa 	balance: 3 ether
+undefined</pre>
+    </div>
+    <br>
+    <div id="warn-div">
+      <h4>!!! ATTENTION !!!</h4>
+      <pre>It is *<span class="underbold">EXTREMELY IMPORTANT</span>* that the <span class="bold">miner</span> is running before sending any transactions. Else, the transactions will be stuck in the pending state forever.</pre>
+    </div>
+    <br>
+    <div id="para-div">
+      <p>Given that the <span class="bold">bank</span> is the authorized signer (<span class="bold">miner</span>), start the miner
+        (with one mining thread) by executing the following command in the Javascript shell prompt of the <span class="bold">bank</span>
+        terminal:</p>
+    </div>
+    <div id="cmd-div">
+      <p>&gt; miner.start(1)</p>
+    </div>
+    <div id="para-div">
+      <p>In the <span class="bold">buyer</span> terminal, assign the variables <span class="hi-blue">buyer</span> and
+        <span class="hi-blue">dealer</span> with their corresponding account address using the Javascript shell as shown below:</p>
+    </div>
+    <div id="cmd-div">
+      <p>&gt; buyer = "0x694d784017852fd6e84a8ebd27ca2162966c40c4"</p>
+      <p>&gt; dealer = "0xad7430c568af808d785b7e0b6bab057cf7ee3e24"</p>
+    </div>
+    <div id="para-div">
+      <p>To send a transaction to transfer 1 <span class="bold">ether</span> from the <span class="bold">buyer</span> to the
+        <span class="bold">dealer</span>, execute the following command in the Javascript shell prompt of the <span class="bold">
+        buyer</span> terminal:</p>
+    </div>
+    <div id="cmd-div">
+      <p>&gt; eth.sendTransaction({from: buyer, to: dealer, value: web3.toWei(1, "ether")})</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.28</h4>
+      <pre>"0xadb276931f378f2dfd21b5006e45a2e5b5f2ca99c964cc0bb9cd07bc7e261452"</pre>
+    </div>
+    <div id="para-div">
+      <p>To display all the pending transactions on this private network, execute the following command in the Javascript shell
+        prompt of the <span class="bold">buyer</span> terminal:</p>
+    </div>
+    <div id="cmd-div">
+      <p>&gt; eth.pendingTransactions</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.29</h4>
+      <pre>[{
+    blockHash: null,
+    blockNumber: null,
+    chainId: "0x15",
+    from: "0x694d784017852fd6e84a8ebd27ca2162966c40c4",
+    gas: 21000,
+    gasPrice: 1000000000,
+    hash: "0xadb276931f378f2dfd21b5006e45a2e5b5f2ca99c964cc0bb9cd07bc7e261452",
+    input: "0x",
+    nonce: 0,
+    r: "0x24c10bbb6453bd36be2b291d3b54c0128b9c232b8edbdf4bc5d49f8810ca14b3",
+    s: "0x125bb21059c3dd271f7e6580105f8246a2dcb974d79041247c489683736b8570",
+    to: "0xad7430c568af808d785b7e0b6bab057cf7ee3e24",
+    transactionIndex: null,
+    type: "0x0",
+    v: "0x4d",
+    value: 1000000000000000000
+}]</pre>
+    </div>
+    <div id="para-div">
+      <p>Wait a few seconds and check the status of the sent transaction by executing the following command in the Javascript shell
+        prompt of the <span class="bold">buyer</span> terminal:</p>
+    </div>
+    <div id="cmd-div">
+      <p>&gt; eth.pendingTransactions</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.30</h4>
+      <pre>[]</pre>
+    </div>
+    <div id="para-div">
+      <p>To stop the miner, execute the following command in the Javascript shell prompt of the <span class="bold">bank</span>
+        terminal:</p>
+    </div>
+    <div id="cmd-div">
+      <p>&gt; miner.stop()</p>
+    </div>
+    <div id="para-div">
+      <p>Now, we check the account balances using the Javascript utility function <span class="bold">showBalances</span>, execute
+        the following command in the Javascript shell prompt of each of the 4 terminals:</p>
+    </div>
+    <div id="cmd-div">
+      <p>&gt; showBalances()</p>
+    </div>
+    <div id="para-div">
+      <p>In the <span class="bold">bank</span> terminal, the following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.31</h4>
+      <pre>---&gt; eth.accounts[0]: 0xc95ed0386316e2a985b8ad11178eb83757999d3b 	balance: 20.000021 ether
+undefined</pre>
+    </div>
+    <div id="para-div">
+      <p>In the <span class="bold">buyer</span> terminal, the following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.32</h4>
+      <pre>---&gt; eth.accounts[0]: 0x694d784017852fd6e84a8ebd27ca2162966c40c4 	balance: 8.999979 ether
+undefined</pre>
+    </div>
+    <div id="para-div">
+      <p>In the <span class="bold">dealer</span> terminal, the following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.33</h4>
+      <pre>---&gt; eth.accounts[0]: 0xad7430c568af808d785b7e0b6bab057cf7ee3e24 	balance: 6 ether
+undefined</pre>
+    </div>
+    <div id="para-div">
+      <p>Finally, in the <span class="bold">dmv</span> terminal, the following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.34</h4>
+      <pre>---&gt; eth.accounts[0]: 0x1cf2da205d16f1d9cf485e46aded945e841946fa 	balance: 3 ether
+undefined</pre>
+    </div>
+    <div id="para-div">
+      <p>As is evident from the Output.32 and Output.33 above, the account balance for the <span class="bold">buyer</span> has
+        decreased, while the account balance for the <span class="bold">dealer</span> has increased.</p>
+    </div>
+    <div id="para-div">
+      <p>Now, we will make a few API requests via the JSON-RPC HTTP interface using the <span class="hi-yellow">curl</span> command.
+        Note that the <span class="bold">bank</span> exposes the JSON-RPC HTTP interface at the network endpoint <span class="bold">
+        localhost:8081</span>.</p>
+      <p>In order to execute the <span class="bold">curl</span> commands, open a new terminal window.</p>
+    </div>
+    <div id="para-div">
+      <p>To get the endpoint version, execute the following command:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ curl --location --request POST 'localhost:8081/' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+        "jsonrpc":"2.0",
+        "method":"web3_clientVersion",
+        "params":[],
+        "id":1
+}'</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.35</h4>
+      <pre>{"jsonrpc":"2.0","id":1,"result":"Geth/bank/v1.10.25-stable-69568c55/linux-amd64/go1.18.6"}</pre>
+    </div>
+    <div id="para-div">
+      <p>To get the list of accounts, execute the following command:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ curl --location --request POST 'localhost:8081/' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+  "jsonrpc":"2.0",
+  "method":"eth_accounts",
+  "params":[],
+  "id":1
+}'</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.36</h4>
+      <pre>{"jsonrpc":"2.0","id":1,"result":["0xc95ed0386316e2a985b8ad11178eb83757999d3b"]}</pre>
+    </div>
+    <div id="para-div">
+      <p>To get the balance of a specified account, execute the following command:</p>
+    </div>
+    <div id="cmd-div">
+      <p>$ curl --location --request POST 'localhost:8081/' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+  "jsonrpc":"2.0",
+  "method":"eth_getBalance",
+  "params":[
+          "0xc95ed0386316e2a985b8ad11178eb83757999d3b", 
+          "latest"
+  ],
+  "id":1
+}'</p>
+    </div>
+    <div id="para-div">
+      <p>The following would be the typical output:</p>
+    </div>
+    <div id="out-div">
+      <h4>Output.37</h4>
+      <pre>{"jsonrpc":"2.0","id":1,"result":"0x1158e5922855a5000"}</pre>
+    </div>
+    <div id="para-div">
+      <p><span class="hi-green">HOORAY</span> !!! At this point we have successfully demonstrated a 4-node private <span class="bold">
+        Ethereum</span> network using <span class="bold">Docker</span>.</p>
+    </div>
+    <br>
+    <div id="section-div">
+      <p>References</p>
+    </div>
+    <div id="para-div">
+      <p><a href="http://www.polarsparc.com/xhtml/Ethereum-1.html" target="_blank"><span class="bold">Introduction to Ethereum - Part 1</span></a></p>
+      <p><a href="https://ethereum.org/en/developers/docs/" target="_blank"><span class="bold">Official Ethereum Developer Documentation</span></a></p>
+      <p><a href="https://geth.ethereum.org/docs/interface/private-network" target="_blank"><span class="bold">Ethereum Private Network</span></a></p>
+      <p><a href="https://geth.ethereum.org/docs/interface/command-line-options" target="_blank"><span class="bold">Command-line Options for the Ethereum Go (geth) client</span></a></p>
+      <p><a href="https://geth.ethereum.org/docs/rpc/server" target="_blank"><span class="bold">Ethereum JSON-RPC Server</span></a></p>
+      <p><a href="http://http://www.polarsparc.com/xhtml/Blockchain.html" target="_blank"><span class="bold">Introduction to Blockchain</span></a></p>
+      <p><a href="http://www.polarsparc.com/xhtml/Docker.html" target="_blank"><span class="bold">Introduction to Docker</span></a></p>
+    </div>
+  
+
+</body></html>Ytext/htmlUUTF-8_6https://www.polarsparc.com/xhtml/PrivateEthDocker.htmlP            1   4   =   O   e   {   ä  w˝  x  Äª  Ä  Ä˘  ÕÀ  Õ’  ’Ô  ÷)  ÷4  ÷R  ÷i ∂¡ ∂À ∂— ∑
+                          ∑
