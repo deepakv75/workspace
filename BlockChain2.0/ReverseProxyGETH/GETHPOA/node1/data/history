@@ -1,0 +1,3 @@
+admin.nodeInfo
+eth.getBalance("0x1D5e01673736Ed0d0B51A54A1d726af5b33a861F")
+admin.nodeInfo

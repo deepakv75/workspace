@@ -1,0 +1,155 @@
+-http.vhosts "*" is must to start reverse proxy
+
+
+1. 1 Machine - 3 Nodes - (Local & 1 EC2 Machine) (8545, 8546, 8547) open
+
+shell script for creating
+
+
+2. 3 Machine - 3 Nodes (no local & AWS) (same port 8545) + ALB + NLB  (optional)
+
+3. 1 Machine - 3 Nodes - (Local & 1 EC2 Machine) (8545, 8546, 8547) docker (8545)
+
+docker compose for creating
+
+4. 3 Machine - 3 Nodes (no local & AWS) ( docker same port 8545) + ALB + NLB (optional)
+
+5. ECS - (3 EC2 or (1 EC2 with 3 Docker) or (3 EC2 with 3 Docker) + Docker (Fargate)
+
+6. AWS Managed Ethereum Template
+
+7. Azure private etherum
+
+
+
+3 Nodes - 2 Airline Accounts (Miner/Singers) - 4 Customer Accounts
+
+(POA / POW / POS)
+
+consensus 
+
+Bitcoin / Before Join Ethereum  (POW) - Ethas
+Ethereum (POS) - 
+POA (development) - clique (Miner) - 15 10 Automated miner
+
+(Automate mine ) --mine --minethread=1 / miner.start()/ miner.stop() 
+
+------------------------------------------------------------------------------------
+
+Geth Node => Networking => 
+
+1. Internal Network P2P Networking (30301 - bootnode, 30303 - Miner, 30304 - Member)
+2. HTTP RPC => (web3) => (8545 - http) http.api "eth, web3, net, admin"
+3. ipcdisable
+4. --authrpc.port 9551
+
+
+Node 1 - > --authrpc.port 9551
+Node 2 -> --authrpc.rpc 9552
+
+IPC, HTTP, WS (
+
+
+rpc => http-rpc
+
+--authrpc.port 8551
+
+
+
+get attach node1/data/geth.ipc
+
+get attach http://127.0.0.1:8545
+
+17.16.3.4:8545 "8545" = >security group -> EC2 /AWS
+
+flash backend - 8080 security fo
+
+enode
+
+30301-30305 - TCP
+30301-30305 - UDP
+8545-8547 - TCP
+
+http://easyairline.com/
+
+Nginx 80 -> reverse proxy -> 127.0.0.1:8545 node 20 
+
+Forntend - 80 - > Backend 8080
+Angular
+
+admin.addPeer()
+
+
+4 Node 
+
+1 add (2) (3) (4)
+2 (3) (4)
+3 (4)
+4 (1)
+
+
+--------------------------------------------------------------------------------------
+
+1) Public Blochain / Permissioned Private Networ / Non Permissioned Private Network
+
+
+Public == Accessible to every one (equal rights to connect, use)  mainnet
+Permissoned Private Network => Nestle / Wallmart - > private blockchain (20,000 supplier 
+all over the world ) POW/ Intel (ECPA)
+
+Non Permissoned PV - HR, ADMIN, (IT - view / CEO - View)
+
+
+----------------------------------------------------------------------
+
+http - without ssl -> http (never) - > AWS 
+https - ssl certificatiing
+
+
+letsencrypt
+
+
+
+
+
+
+
+0x1fbc7a58576131a35173548476B8baC4c60B6a0a
+
+0x2E37069112FeFFa0D6c1FBb18b2b2c4Bfc36b495
+
+geth --networkid 14333 --datadir "./data" --syncmode "full" -port 30304 -http --http.vhosts '*' -http.addr '0.0.0.0'  --http.port 8545 -http.api 'admin,eth,miner,net,txpool,personal,web3' --http.corsdomain "*" --mine --allow-insecure-unlock --unlock '0x1fbc7a58576131a35173548476B8baC4c60B6a0a' --password password.txt console
+
+geth --http --http.corsdomain="https://remix.ethereum.org" --http.api web3,eth,debug,personal,net --vmdebug --datadir "./data" --dev console
+
+geth --networkid 14333 --datadir "./data" --syncmode "full" -port 30305 -http -http.addr '0.0.0.0' --http.port 8546 -http.api 'admin,eth,miner,net,txpool,personal,web3' --http.corsdomain ='https://remix.ethereum.org' --allow-insecure-unlock --unlock '0x2E37069112FeFFa0D6c1FBb18b2b2c4Bfc36b495' --authrpc.port 8552 --password password.txt
+
+"enode://82a420988467f2a0629ae0ad90e00ca45c34c352a564e7b3ffb36e118e839d0ad4a77226c1be01fa7608320ef7c8afbe698a2795803e6cf72efdbd3172fcffb6@43.205.177.148:30304"
+
+"enode://18bc41fefec7fc9853c0f4f0f312152a6d741f6b23bb0f86a7a6e641ed027726843f5d45fd04fdd40ef5ffc1d17c46b3e8bb796cfd7611bb8c34d844d17e3567@43.205.177.148:30305"
+
+
+
+
+
+
+proxy_set_header   Host $host:$server_port;
+proxy_set_header   X-Real-IP $remote_addr;
+proxy_set_header   X-Forwarded-Proto "https";
+proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+proxy_set_header   X-Forwarded-Port 8545;
+proxy_pass         http://127.0.0.1:8545;
+
+
+
+
+
+
+https://www.nginx.com/resources/wiki/start/topics/recipes/geth/
+
+
+
+eth.sendTransaction({from: "0x1fbc7a58576131a35173548476B8baC4c60B6a0a",to: "0x74c669654A610d659363e08ba17994bB62DBb728", value: "1000000000000000000000"})
+
+
+

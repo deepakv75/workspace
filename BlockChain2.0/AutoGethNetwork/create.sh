@@ -74,7 +74,7 @@ ENODE=$(grep "enode" "$LOG")
 geth --datadir ./$NETWORK/$MEMBER_NODE/data init ./$NETWORK/genesis.json >> $LOG 2>&1
 
 # Running Member Node
-geth --networkid $NETWORK_ID --datadir ./$NETWORK/$MEMBER_NODE/data --bootnodes "$ENODE" --port $PORT_MEMBER_NODE --syncmode "full" --http --allow-insecure-unlock --http.corsdomain "*" --http.port $HTTP_PORT_MEMBER_NODE --authrpc.port $AUTHRPC_PORT_MEMBER_NODE --unlock "0,1,2,3" --password ./$NETWORK/$MEMBER_NODE/password.txt >> $LOG 2>&1 &
+geth --networkid $NETWORK_ID --datadir ./$NETWORK/$MEMBER_NODE/data --bootnodes "$ENODE" --port $PORT_MEMBER_NODE --syncmode "full" --http --allow-insecure-unlock --http.corsdomain "*" --http.api "eth,web3,net,admin,personal" --http.port $HTTP_PORT_MEMBER_NODE --authrpc.port $AUTHRPC_PORT_MEMBER_NODE --unlock "0,1,2,3" --password ./$NETWORK/$MEMBER_NODE/password.txt >> $LOG 2>&1 &
 
 # Sleep to wait for the member node to up
 sleep 5
@@ -85,7 +85,7 @@ sleep 5
 geth --datadir ./$NETWORK/$MINER_NODE_1/data init ./$NETWORK/genesis.json >> $LOG 2>&1
 
 # Running Miner Node 1
-geth --networkid $NETWORK_ID --datadir ./$NETWORK/$MINER_NODE_1/data --bootnodes "$ENODE" --port $PORT_MINER_NODE_1 --syncmode "full" --http --allow-insecure-unlock --http.corsdomain "*" --http.port $HTTP_PORT_MINER_NODE_1 --authrpc.port $AUTHRPC_PORT_MINER_NODE_1 --unlock "0x$ADDR_MINER_NODE_1
+geth --networkid $NETWORK_ID --datadir ./$NETWORK/$MINER_NODE_1/data --bootnodes "$ENODE" --port $PORT_MINER_NODE_1 --syncmode "full" --http --allow-insecure-unlock --http.corsdomain "*" --http.api "eth,web3,net,admin,personal" --http.port $HTTP_PORT_MINER_NODE_1 --authrpc.port $AUTHRPC_PORT_MINER_NODE_1 --unlock "0x$ADDR_MINER_NODE_1
 " --password ./$NETWORK/$MINER_NODE_1/password.txt --mine >> $LOG 2>&1 &
 
 # Sleep to wait for the miner node 1 to up
@@ -95,7 +95,7 @@ sleep 5
 geth --datadir ./$NETWORK/$MINER_NODE_2/data init ./$NETWORK/genesis.json >> $LOG 2>&1
 
 # Running Miner Node 2
-geth --networkid $NETWORK_ID --datadir ./$NETWORK/$MINER_NODE_2/data --bootnodes "$ENODE" --port $PORT_MINER_NODE_2 --syncmode "full" --http --allow-insecure-unlock --http.corsdomain "*" --http.port $HTTP_PORT_MINER_NODE_2 --authrpc.port $AUTHRPC_PORT_MINER_NODE_2 --unlock "0x$ADDR_MINER_NODE_2
+geth --networkid $NETWORK_ID --datadir ./$NETWORK/$MINER_NODE_2/data --bootnodes "$ENODE" --port $PORT_MINER_NODE_2 --syncmode "full" --http --allow-insecure-unlock --http.corsdomain "*" --http.api "eth,web3,net,admin,personal" --http.port $HTTP_PORT_MINER_NODE_2 --authrpc.port $AUTHRPC_PORT_MINER_NODE_2 --unlock "0x$ADDR_MINER_NODE_2
 " --password ./$NETWORK/$MINER_NODE_2/password.txt --mine >> $LOG 2>&1 &
 
 # Sleep to wait for the miner node 2dd to up
