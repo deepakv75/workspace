@@ -1,0 +1,8 @@
+admin.peers
+eth.pendingTransactions
+eth.getBalance("{"address":"5b00e8b674907433bed50a893746ae0bcedac634","crypto":{"cipher":"aes-128-ctr","ciphertext":"dac8b82705a0e6fb8053472037d852925f5023d14030f0f5dfe74a93b2b70a53","cipherparams":{"iv":"606312fe52445efd17f10f5e43e60b15"},"kdf":"scrypt","kdfparams":{"dklen":32,"n":262144,"p":1,"r":8,"salt":"353d818e4073af8e7b51f963902650cb00556b95b25bf341b73dac1592b23344"},"mac":"6cf037dae9b8f59338b20ab4445d2f313bbaf527f56baa686c638bc388ca7d84"},"id":"73429dc0-233d-459a-9e90-8e818dc315a7","version":3}
+")
+eth.getBalance("0x5b00e8b674907433bed50a893746ae0bcedac634")
+eth.account
+eth.accounts
+eth.getBalance("0x5bd9cf28066b6d8c16e23110ad090af71e6a7e5a")

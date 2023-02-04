@@ -1,0 +1,12 @@
+admin.peers
+clear
+eth.accounts
+net.peerCount
+eth.getBalance("0xF1DDce97f9124691DbcABDf2Dfd6fe9b884EAE43")
+eth.sendTransaction({"from" : "0xbbDAFbA3d1aEe56AB0328320Cb05e3fFd111a4b1", "to" : "0xF1DDce97f9124691DbcABDf2Dfd6fe9b884EAE43", "value" : "200000000000000000000"})
+eth.pendingTransactions
+eth.getBalance("0xF1DDce97f9124691DbcABDf2Dfd6fe9b884EAE43")
+admin.peers
+net.peerCount
+eth.accounts
+eth.getBalance("0xF1DDce97f9124691DbcABDf2Dfd6fe9b884EAE43")

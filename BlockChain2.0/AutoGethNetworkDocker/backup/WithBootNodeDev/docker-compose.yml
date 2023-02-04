@@ -1,0 +1,30 @@
+version: '3.9'
+services:
+  miner-1:
+    build: ./eth-node/miner-1
+    container_name: miner-1
+    hostname: miner-1
+    env_file:
+      - .env
+    command: 
+        --networkid ${NETWORK_ID}
+        --datadir=~/.ethereum/
+       --syncmode "full"
+        --ipcdisable 
+        --port 30303
+        --allow-insecure-unlock
+        --http
+        --http.addr "0.0.0.0"
+        --http.corsdomain "*"
+        --http.api "admin,eth,miner,net,txpool,personal,web3"
+        --http.port 8546
+        --mine
+    volumes:
+      - ./eth-node/miner-1/password.txt:/root/password.txt:ro
+      - ./eth-node/genesis/genesis.json:/root/genesis.json:ro
+    ports:
+      - "30303:30303"
+      - "30303:30303/udp"
+      - "8546:8546"
+      - "8552:8552"
+    

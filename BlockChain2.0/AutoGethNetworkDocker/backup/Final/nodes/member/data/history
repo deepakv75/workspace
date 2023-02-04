@@ -1,0 +1,12 @@
+eth.accounts
+eth.sendTransaction({"from" : "0x40eb60feae02844489523237bedd49ca97011eb5", "to" : "0x95068f04ceff8ad691f230378a12e75f4e9ca52a", "value" : "20000000000000000000"})
+eth.pendingTransactions
+eth.accounts
+eth.getBalance("0x95068f04ceff8ad691f230378a12e75f4e9ca52a")
+eth.getBlockNumber()
+eth.sendTransaction({"from" : "0x40eb60feae02844489523237bedd49ca97011eb5", "to" : "0x95068f04ceff8ad691f230378a12e75f4e9ca52a", "value" : "20000000000000000000"})
+eth.pendingTransactions
+eth.getTransaction("0x6cc23821490b884c31ed6514296d7f19a43c81d9951f6b6f7b303cd66c3c8a7c")
+eth.getBlockNumber(26)
+eth.getBlockNumber("26")
+eth.blockNumber

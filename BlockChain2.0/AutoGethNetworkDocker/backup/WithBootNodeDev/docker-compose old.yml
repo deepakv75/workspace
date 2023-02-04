@@ -1,0 +1,93 @@
+version: '3.9'
+services:
+  bootnode:
+    build: ./eth-node/bootnode
+    container_name: bootnode
+    hostname: bootnode
+    env_file:
+      - .env
+    command: 
+        -nodekey /root/boot.key
+        -verbosity 7
+    volumes:
+      - ./eth-node/bootnode:/root:rw
+    ports:
+      - "30301:30301"
+      - "30301:30301/udp"
+    networks:
+      priv-eth-net:
+
+  member:
+    build: ./eth-node/member
+    container_name: member
+    hostname: member
+    env_file:
+      - .env
+    entrypoint: /root/start.sh
+    command: 
+        --networkid ${NETWORK_ID}
+        --datadir "/root/data"
+        --bootnodes "enode://62f8da1708ff6077389a8232ce5c707667587cb1114c11068ca45682fcd096557a569afce2c93848d773dcab1365e6389546e55accbc8a98ee19414aa35680e7@bootnode:30301"
+        --syncmode "full"
+        --ipcdisable 
+        --port 30302
+        --allow-insecure-unlock
+        --http
+        --http.addr "0.0.0.0"
+        --http.corsdomain "*"
+        --http.api "admin,eth,miner,net,txpool,personal,web3"
+        --http.port 8545
+        --authrpc.port 8551
+        --unlock "0,1,2,3"
+        --password /root/password.txt
+    volumes:
+      - ./eth-node/member/password.txt:/root/password.txt:ro
+      - ./eth-node/genesis/genesis.json:/root/genesis.json:ro
+      - ./eth-node/member/data:/root/data:rw
+    ports:
+      - "30302:30302"
+      - "30302:30302/udp"
+      - "8545:8545"
+      - "8551:8551"
+    networks:
+      priv-eth-net:
+
+  miner-1:
+    build: ./eth-node/miner-1
+    container_name: miner-1
+    hostname: miner-1
+    env_file:
+      - .env
+    entrypoint: /root/start.sh
+    command: 
+        --networkid ${NETWORK_ID}
+        --datadir "/root/data"
+        --bootnodes "enode://62f8da1708ff6077389a8232ce5c707667587cb1114c11068ca45682fcd096557a569afce2c93848d773dcab1365e6389546e55accbc8a98ee19414aa35680e7@bootnode:30301"
+        --syncmode "full"
+        --ipcdisable 
+        --port 30303
+        --allow-insecure-unlock
+        --http
+        --http.addr "0.0.0.0"
+        --http.corsdomain "*"
+        --http.api "admin,eth,miner,net,txpool,personal,web3"
+        --http.port 8546
+        --authrpc.port 8552
+        --unlock "0x5bd9cf28066b6d8c16e23110ad090af71e6a7e5a"
+        --password /root/password.txt
+        --mine
+    volumes:
+      - ./eth-node/miner-1/password.txt:/root/password.txt:ro
+      - ./eth-node/genesis/genesis.json:/root/genesis.json:ro
+      - ./eth-node/miner-1/data:/root/data:rw
+    ports:
+      - "30303:30303"
+      - "30303:30303/udp"
+      - "8546:8546"
+      - "8552:8552"
+    networks:
+      priv-eth-net:
+
+networks:
+  priv-eth-net:
+    driver: bridge

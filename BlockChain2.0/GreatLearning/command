@@ -1,0 +1,7 @@
+geth --networkid 14333 --datadir ./data --bootnodes "enode://651edfc23bf2fd105d5249469f2e47170216c7b3218788f02e0f5051a06ee2736c4d5ca6c5324146292bf3183efc61decaef8b7f4be1352851befa9cca3393e2@127.0.0.1:30301" --http --http.addr "0.0.0.0" --port 30304 --ipcdisable --syncmode "full" --http.port 8546 --allow-insecure-unlock --http.corsdomain "*" --unlock "0xad24cd6057a1049c003fa25e4fedbae0255984dd" --netristrict 192.168.68.0/28 --authrpc.port 8553 --password password.txt --mine console
+
+geth --networkid 14333 --datadir ./data --bootnodes "enode://651edfc23bf2fd105d5249469f2e47170216c7b3218788f02e0f5051a06ee2736c4d5ca6c5324146292bf3183efc61decaef8b7f4be1352851befa9cca3393e2@127.0.0.1:30301" --http --http.addr "0.0.0.0" --port 30306 --ipcdisable --syncmode "full" --http.port 8547 --allow-insecure-unlock --http.corsdomain "*" --unlock "0xe45A30aC472b9C37294e199D07e3c7c98A37B753" --authrpc.port 8554 --password password.txt console
+
+ geth --networkid 14333 --datadir ./data --bootnodes "enode://651edfc23bf2fd105d5249469f2e47170216c7b3218788f02e0f5051a06ee2736c4d5ca6c5324146292bf3183efc61decaef8b7f4be1352851befa9cca3393e2@127.0.0.1:30301" --http --http.addr "0.0.0.0" --port 30305 --ipcdisable --syncmode "full" --http.port 8545 --allow-insecure-unlock --http.corsdomain "*"  --authrpc.port 8552 --unlock "0xecc29747e8d64ca74b8f0918e3f6e1e94dbd0409" --password password.txt console
+
+ geth --networkid 14333 --nodekey boot.key --nodiscover  --port 30301 

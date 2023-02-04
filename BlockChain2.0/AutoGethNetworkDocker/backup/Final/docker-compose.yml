@@ -1,0 +1,99 @@
+version: '3.9'
+services:
+  geth-bootnode:
+    hostname: geth-bootnode
+    env_file:
+      - .env
+    image: geth-client
+    build:
+      context: ./geth-client
+    entrypoint: ["bootnode"]
+    command: 
+        -nodekey="/root/.ethereum/boot.key"
+        -verbosity=7
+    volumes:
+      - ./nodes/bootnode/boot.key:/root/.ethereum/boot.key:ro
+    ports:
+      - "30301:30301"
+      - "30301:30301/udp"
+    networks:
+      priv-eth-net:
+
+  geth-rpc-endpoint:
+    hostname: geth-rpc-endpoint
+    env_file:
+      - .env
+    image: geth-client
+    depends_on:
+      - geth-bootnode 
+    build:
+      context: ./geth-client
+    command: 
+        --networkid=${NETWORK_ID}
+        --datadir="~/.ethereum"
+        --bootnodes="enode://62f8da1708ff6077389a8232ce5c707667587cb1114c11068ca45682fcd096557a569afce2c93848d773dcab1365e6389546e55accbc8a98ee19414aa35680e7@geth-bootnode:30301"
+        --syncmode="full"
+        --ipcdisable 
+        --port=30302
+        --allow-insecure-unlock
+        --http
+        --http.addr="0.0.0.0"
+        --http.corsdomain="*"
+        --http.api="admin,eth,miner,net,txpool,personal,web3"
+        --http.port=8545
+        --authrpc.port=8551
+        --unlock="0,1,2,3"
+        --password="/root/.ethereum/password.txt"
+    volumes:
+      - ./nodes/member/password.txt:/root/.ethereum/password.txt:ro
+      - ./nodes/member/data/keystore:/root/.ethereum/keystore:rw
+    ports:
+      - "30302:30302"
+      - "30302:30302/udp"
+      - "8545:8545"
+      - "8551:8551"
+    networks:
+      priv-eth-net:
+  
+  geth-miner-1:
+    hostname: geth-miner-1
+    env_file:
+      - .env
+    image: geth-client
+    depends_on:
+      - geth-bootnode 
+    build:
+      context: ./geth-client
+    command: 
+        --networkid=${NETWORK_ID}
+        --datadir="~/.ethereum"
+        --bootnodes="enode://62f8da1708ff6077389a8232ce5c707667587cb1114c11068ca45682fcd096557a569afce2c93848d773dcab1365e6389546e55accbc8a98ee19414aa35680e7@geth-bootnode:30301"
+        --syncmode="full"
+        --ipcdisable 
+        --port=30303
+        --allow-insecure-unlock
+        --http
+        --http.addr="0.0.0.0"
+        --http.corsdomain="*"
+        --http.api="admin,eth,miner,net,txpool,personal,web3"
+        --http.port=8546
+        --authrpc.port=8552
+        --unlock="0x5bd9cf28066b6d8c16e23110ad090af71e6a7e5a"
+        --password="/root/.ethereum/password.txt"
+        --mine
+        --miner.etherbase="0x5bd9cf28066b6d8c16e23110ad090af71e6a7e5a"
+        --miner.threads=1
+    volumes:
+      - ./nodes/miner-1/password.txt:/root/.ethereum/password.txt:ro
+      - ./nodes/miner-1/data/keystore:/root/.ethereum/keystore:rw
+    ports:
+      - "30303:30303"
+      - "30303:30303/udp"
+      - "8546:8546"
+      - "8552:8552"
+    networks:
+      priv-eth-net:
+
+networks:
+  priv-eth-net:
+    driver: bridge

@@ -1,0 +1,10 @@
+admin.peers
+net.peerCount
+eth.pendingTransactions
+eth.getBalance("0x5bd9cf28066b6d8c16e23110ad090af71e6a7e5a")
+eth.accounts
+eth.getBalance("0x5b00e8b674907433bed50a893746ae0bcedac634")
+eth.accounts
+eth.getBalance("0x5b00e8b674907433bed50a893746ae0bcedac634")
+personal.listAccounts
+personal.listWallets

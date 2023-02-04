@@ -1,0 +1,138 @@
+version: '3.9'
+services:
+  geth-bootnode:
+    hostname: geth-bootnode
+    env_file:
+      - .env
+    image: geth-client
+    build:
+      context: ./geth-client
+    entrypoint: ["bootnode"]
+    command: 
+        -nodekey="/root/.ethereum/boot.key"
+        -verbosity=7
+    volumes:
+      - ./nodes/bootnode/boot.key:/root/.ethereum/boot.key:ro
+    ports:
+      - "30301:30301"
+      - "30301:30301/udp"
+    networks:
+      priv-eth-net:
+
+  geth-rpc-endpoint:
+    hostname: geth-rpc-endpoint
+    env_file:
+      - .env
+    image: geth-client
+    depends_on:
+      - geth-bootnode 
+    build:
+      context: ./geth-client
+    command: 
+        --networkid=${NETWORK_ID}
+        --datadir="~/.ethereum"
+        --bootnodes="enode://79ba7e6acc48afe680b7026593150a49b1ec4e7ec17bc607279dac85b26553686805a6953f2ef2ab882f6a797b1b086ac50e07b1f685a151db2b67558582b958@geth-bootnode:30301"
+        --syncmode="full"
+        --ipcdisable 
+        --port=30302
+        --allow-insecure-unlock
+        --http
+        --http.addr="0.0.0.0"
+        --http.corsdomain="*"
+        --http.api="admin,eth,miner,net,txpool,personal,web3"
+        --http.port=8545
+        --authrpc.port=8551
+        --unlock="0,1,2,3"
+        --password="/root/.ethereum/password.txt"
+    volumes:
+      - ./nodes/member/password.txt:/root/.ethereum/password.txt:ro
+      - ./nodes/member/data/keystore:/root/.ethereum/keystore:rw
+    ports:
+      - "30302:30302"
+      - "30302:30302/udp"
+      - "8545:8545"
+      - "8551:8551"
+    networks:
+      priv-eth-net:
+  
+  geth-miner1:
+    hostname: geth-miner1
+    env_file:
+      - .env
+    image: geth-client
+    depends_on:
+      - geth-bootnode 
+    build:
+      context: ./geth-client
+    command: 
+        --networkid=${NETWORK_ID}
+        --datadir="~/.ethereum"
+        --bootnodes="enode://79ba7e6acc48afe680b7026593150a49b1ec4e7ec17bc607279dac85b26553686805a6953f2ef2ab882f6a797b1b086ac50e07b1f685a151db2b67558582b958@geth-bootnode:30301"
+        --syncmode="full"
+        --ipcdisable 
+        --port=30303
+        --allow-insecure-unlock
+        --http
+        --http.addr="0.0.0.0"
+        --http.corsdomain="*"
+        --http.api="admin,eth,miner,net,txpool,personal,web3"
+        --http.port=8546
+        --authrpc.port=8552
+        --unlock="0x6aAABF14bE76825bb64d53B13bB665ac65Ec7b2f"
+        --password="/root/.ethereum/password.txt"
+        --mine
+        --miner.threads=1
+        --miner.etherbase="0x6aAABF14bE76825bb64d53B13bB665ac65Ec7b2f"
+    volumes:
+      - ./nodes/miner1/password.txt:/root/.ethereum/password.txt:ro
+      - ./nodes/miner1/data/keystore:/root/.ethereum/keystore:rw
+    ports:
+      - "30303:30303"
+      - "30303:30303/udp"
+      - "8546:8546"
+      - "8552:8552"
+    networks:
+      priv-eth-net:
+
+  geth-miner2:
+    hostname: geth-miner2
+    env_file:
+      - .env
+    image: geth-client
+    depends_on:
+      - geth-bootnode 
+    build:
+      context: ./geth-client
+    command: 
+        --networkid=${NETWORK_ID}
+        --datadir="~/.ethereum"
+        --bootnodes="enode://79ba7e6acc48afe680b7026593150a49b1ec4e7ec17bc607279dac85b26553686805a6953f2ef2ab882f6a797b1b086ac50e07b1f685a151db2b67558582b958@geth-bootnode:30301"
+        --syncmode="full"
+        --ipcdisable 
+        --port=30304
+        --allow-insecure-unlock
+        --http
+        --http.addr="0.0.0.0"
+        --http.corsdomain="*"
+        --http.api="admin,eth,miner,net,txpool,personal,web3"
+        --http.port=8547
+        --authrpc.port=8553
+        --unlock="0x138DCEEDc0F730c7114E0134EB8809c2F0365b62"
+        --password="/root/.ethereum/password.txt"
+        --mine
+        --miner.threads=1
+        --miner.etherbase="0x138DCEEDc0F730c7114E0134EB8809c2F0365b62"
+    volumes:
+      - ./nodes/miner2/password.txt:/root/.ethereum/password.txt:ro
+      - ./nodes/miner2/data/keystore:/root/.ethereum/keystore:rw
+    ports:
+      - "30304:30304"
+      - "30304:30304/udp"
+      - "8547:8547"
+      - "8553:8553"
+    networks:
+      priv-eth-net:
+
+networks:
+  priv-eth-net:
+    driver: bridge

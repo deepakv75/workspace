@@ -1,0 +1,30 @@
+=============== Feb 4, 2023 (IST) ===============
+18:48:28.057390 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+18:48:28.073214 db@open opening
+18:48:28.076536 version@stat F·[] S·0B[] Sc·[]
+18:48:28.080423 db@janitor F·2 G·0
+18:48:28.080609 db@open done T·7.377875ms
+18:48:28.136709 db@close closing
+18:48:28.136787 db@close done T·77µs
+=============== Feb 4, 2023 (IST) ===============
+18:49:27.515174 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+18:49:27.515909 version@stat F·[] S·0B[] Sc·[]
+18:49:27.515921 db@open opening
+18:49:27.515967 journal@recovery F·1
+18:49:27.518740 journal@recovery recovering @1
+18:49:27.527552 memdb@flush created L0@2 N·635 S·53KiB "\x02d\xfc..\x19Ba,v436":"\xfe\x88\xcf..H\xef\xcc,v368"
+18:49:27.528726 version@stat F·[1] S·53KiB[53KiB] Sc·[0.25]
+18:49:27.548913 db@janitor F·3 G·0
+18:49:27.549133 db@open done T·33.205792ms
+18:51:06.716165 db@close closing
+18:51:06.716523 db@close done T·354.959µs
+=============== Feb 4, 2023 (IST) ===============
+18:53:15.992784 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+18:53:15.993308 version@stat F·[1] S·53KiB[53KiB] Sc·[0.25]
+18:53:15.993326 db@open opening
+18:53:15.993369 journal@recovery F·1
+18:53:15.994713 journal@recovery recovering @3
+18:53:15.999235 memdb@flush created L0@5 N·429 S·18KiB "Dat..ion,v638":"unc..own,v907"
+18:53:16.026230 version@stat F·[2] S·71KiB[71KiB] Sc·[0.50]
+18:53:16.044704 db@janitor F·4 G·0
+18:53:16.044735 db@open done T·51.40175ms

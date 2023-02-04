@@ -1,0 +1,77 @@
+version: '3.9'
+services:
+  geth-bootnode:
+    hostname: geth-bootnode
+    env_file:
+      - .env
+    image: geth-client
+    build:
+      context: ./geth-client
+    command: 
+        --nodekeyhex="ff2a04334d96f08e166153eb8587dd151866cc98c2376fd5f684f2f8413c4cba"
+        --nodiscover
+        --syncmode="full"
+        --ipcdisable
+        --networkid=${NETWORK_ID}
+        --netrestrict="172.16.254.0/28"
+    volumes:
+      - ./nodes/bootnode/password.txt:/root/.ethereum/password.txt:ro
+      - ./nodes/bootnode/data/keystore:/root/.ethereum/keystore:rw
+    networks:
+      priv-eth-net:
+
+  geth-rpc-endpoint:
+    hostname: geth-rpc-endpoint
+    env_file:
+      - .env
+    image: geth-client
+    depends_on:
+      - geth-bootnode 
+    build:
+      context: ./geth-client
+    command: 
+      --bootnodes="enode://79ba7e6acc48afe680b7026593150a49b1ec4e7ec17bc607279dac85b26553686805a6953f2ef2ab882f6a797b1b086ac50e07b1f685a151db2b67558582b958@geth-bootnode:30303"
+      --syncmode="full"
+      --allow-insecure-unlock
+      --http
+      --http.addr="0.0.0.0"
+      --http.api="eth,web3,net,admin,personal"
+      --http.corsdomain="*"
+      --networkid=${NETWORK_ID}
+      --netrestrict="172.16.254.0/28"
+    volumes:
+      - ./nodes/member/password.txt:/root/.ethereum/password.txt:ro
+      - ./nodes/member/data/keystore:/root/.ethereum/keystore:rw
+    ports:
+      - "8545:8545"
+    networks:
+      priv-eth-net:
+  
+  geth-miner1:
+    hostname: geth-miner1
+    env_file:
+      - .env
+    image: geth-client
+    depends_on:
+      - geth-bootnode 
+    build:
+      context: ./geth-client
+    command: 
+      --bootnodes="enode://79ba7e6acc48afe680b7026593150a49b1ec4e7ec17bc607279dac85b26553686805a6953f2ef2ab882f6a797b1b086ac50e07b1f685a151db2b67558582b958@geth-bootnode:30303"
+      --syncmode="full"
+      --mine
+      --miner.threads=1
+      --networkid=${NETWORK_ID}
+      --netrestrict="172.16.254.0/28"
+    volumes:
+      - ./nodes/miner1/password.txt:/root/.ethereum/password.txt:ro
+      - ./nodes/miner1/data/keystore:/root/.ethereum/keystore:rw
+    networks:
+      priv-eth-net:
+
+networks:
+  priv-eth-net:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 172.16.254.0/28

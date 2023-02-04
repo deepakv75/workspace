@@ -1,0 +1,71 @@
+cd miner1
+geth --datadir ./data account new
+echo "123456" >> password.txt
+miner1 acc - 0x22B066DF684DA1820daf97f29F61B5892E6e95F3
+
+cd miner2
+get --datadir ./data account new
+ech "123456" >> password.txt
+miner2 acc - 0x22b69e1a1d045Da1B453b37adc8120CB201008dA
+
+cd member
+get --datadir ./data account new 
+echo "123456" >> password.txt (run this 4 times)
+member acc1 - 0xbbDAFbA3d1aEe56AB0328320Cb05e3fFd111a4b1
+member acc2 - 0xF1DDce97f9124691DbcABDf2Dfd6fe9b884EAE43
+member acc3 - 0x35aE77ad41Db8B88bA08223d5bA02d42D014A3B4
+member acc4 - 0x52D9f08402b816AD655218293a394F909AA7B2c5
+
+cd Terminal
+puppeth
+network name - capstone
+press 2 - Configure new gensis
+press 1 - Create new gensis from scratch
+press 2 - Clique - password
+Enter 5 seconds
+Enter the first miner1 account
+Enter the second miner2 account
+Enter all the member accounts
+Enter yes
+Enter chanin id 14333
+Enter 2 - Manage existing genesis
+Enter 2 - Expor genesis configurations
+Press Enter again (it will be saved as <network>.json)
+CTRL-C then CTRL-D
+
+mv <network>.json genesis.json
+
+cd miner1
+geth --datadir ./data init ../genesis.json
+
+cd miner2
+geth --datadir ./data init ../genesis.json
+
+cd member
+geth --datadir ./data init ../genesis.json
+
+cd bootnode 
+bootnode --genkey boot.key
+bootnode --nodekey boot.key --addr :30301
+
+in production
+
+geth --networkid 14333 --nodekey boot.key --port 30301 --nodiscover --ipcdisable
+
+cd miner1
+geth --networkid 14333 --datadir ./data --port 30302 --bootnodes "enode://b137322d97431ea083d731b1865e8f7baab6fb164b3e6b51f21f4ba88761db04534fa56882a9f69820ac8f7ca41d2e83edbe8abe8010b8514624ffdf66d67efc@127.0.0.1:30301" --ipcdisable --syncmode "full" --allow-insecure-unlock --http --http.addr "0.0.0.0" --http.port 8546 --http.corsdomain "*" --http.api "eth,web3,net,admin,personal" --authrpc.port 8552 --unlock "0x22B066DF684DA1820daf97f29F61B5892E6e95F3" --password password.txt --mine console
+
+cd miner1
+geth --networkid 14333 --datadir ./data --port 30303 --bootnodes "enode://b137322d97431ea083d731b1865e8f7baab6fb164b3e6b51f21f4ba88761db04534fa56882a9f69820ac8f7ca41d2e83edbe8abe8010b8514624ffdf66d67efc@127.0.0.1:30301" --ipcdisable --syncmode "full" --allow-insecure-unlock --http --http.addr "0.0.0.0" --http.port 8547 --http.corsdomain "*" --http.api "eth,web3,net,admin,personal" --authrpc.port 8553 --unlock "0x22b69e1a1d045Da1B453b37adc8120CB201008dA" --password password.txt --mine console
+
+cd member
+geth --networkid 14333 --datadir ./data --port 30304 --bootnodes "enode://b137322d97431ea083d731b1865e8f7baab6fb164b3e6b51f21f4ba88761db04534fa56882a9f69820ac8f7ca41d2e83edbe8abe8010b8514624ffdf66d67efc@127.0.0.1:30301" --ipcdisable --syncmode "full" --allow-insecure-unlock --http --http.addr "0.0.0.0" --http.port 8545 --http.corsdomain "*" --http.api "eth,web3,net,admin,personal" --authrpc.port 8554 --unlock "0,1,2,3" --password password.txt console
+
+admin.peers
+net.peerCount
+eth.sendTransaction({"from" : "0xbbDAFbA3d1aEe56AB0328320Cb05e3fFd111a4b1", "to" : "0xF1DDce97f9124691DbcABDf2Dfd6fe9b884EAE43", "value" : "20000000000000000000"})
+eth.pendingTransactions
+
+
+
+
