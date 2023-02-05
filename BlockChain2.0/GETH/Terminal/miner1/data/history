@@ -24,3 +24,8 @@ admin.peers
 admin.nodeInfo
 admin.peers
 admin.nodeInfo
+admin.peers
+admin.nodeInfo
+admin.peers
+net.peerCount
+admin.nodeInfo

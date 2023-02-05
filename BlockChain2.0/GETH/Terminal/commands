@@ -66,6 +66,21 @@ net.peerCount
 eth.sendTransaction({"from" : "0xbbDAFbA3d1aEe56AB0328320Cb05e3fFd111a4b1", "to" : "0xF1DDce97f9124691DbcABDf2Dfd6fe9b884EAE43", "value" : "20000000000000000000"})
 eth.pendingTransactions
 
+- netrestrict (on local)
 
+bootnode
+bootnode --nodekey boot.key --netrestrict 10.200.88.0/24
+
+geth as bootnode
+geth --nodekey boot.key --port 30301 --netrestrict 10.200.88.0/24
+
+miner1 - netrestrict
+geth --networkid 14333 --datadir ./data --port 30303 --bootnodes "enode://b137322d97431ea083d731b1865e8f7baab6fb164b3e6b51f21f4ba88761db04534fa56882a9f69820ac8f7ca41d2e83edbe8abe8010b8514624ffdf66d67efc@127.0.0.1:30301" --ipcdisable --syncmode "full" --allow-insecure-unlock --http --http.addr "0.0.0.0" --http.port 8547 --http.corsdomain "*" --http.api "eth,web3,net,admin,personal" --authrpc.port 8553 --unlock "0x22b69e1a1d045Da1B453b37adc8120CB201008dA" --password password.txt --mine --netrestrict 10.200.88.0/24 console
+
+miner2 - netrestrict
+geth --networkid 14333 --datadir ./data --port 30303 --bootnodes "enode://b137322d97431ea083d731b1865e8f7baab6fb164b3e6b51f21f4ba88761db04534fa56882a9f69820ac8f7ca41d2e83edbe8abe8010b8514624ffdf66d67efc@127.0.0.1:30301" --ipcdisable --syncmode "full" --allow-insecure-unlock --http --http.addr "0.0.0.0" --http.port 8547 --http.corsdomain "*" --http.api "eth,web3,net,admin,personal" --authrpc.port 8553 --unlock "0x22b69e1a1d045Da1B453b37adc8120CB201008dA" --password password.txt --mine --netrestrict 10.200.88.0/24 console
+
+member
+geth --networkid 14333 --datadir ./data --port 30304 --bootnodes "enode://b137322d97431ea083d731b1865e8f7baab6fb164b3e6b51f21f4ba88761db04534fa56882a9f69820ac8f7ca41d2e83edbe8abe8010b8514624ffdf66d67efc@127.0.0.1:30301" --ipcdisable --syncmode "full" --allow-insecure-unlock --http --http.addr "0.0.0.0" --http.port 8545 --http.corsdomain "*" --http.api "eth,web3,net,admin,personal" --authrpc.port 8554 --unlock "0,1,2,3" --password password.txt --netrestrict 10.200.88.0/24 console
 
 

@@ -136,3 +136,52 @@
 12:48:17.640085 table@remove removed @27
 12:48:48.545955 db@close closing
 12:48:48.547057 db@close done T·1.100959ms
+=============== Feb 5, 2023 (IST) ===============
+20:29:16.359100 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+20:29:16.359605 version@stat F·[0 1] S·55KiB[0B 55KiB] Sc·[0.00 0.00]
+20:29:16.359615 db@open opening
+20:29:16.359646 journal@recovery F·1
+20:29:16.360054 journal@recovery recovering @29
+20:29:16.365362 memdb@flush created L0@32 N·155 S·6KiB "loc..seq,v2206":"n:\xfc..ong,v2321"
+20:29:16.365935 version@stat F·[1 1] S·61KiB[6KiB 55KiB] Sc·[0.25 0.00]
+20:29:16.380451 db@janitor F·5 G·1
+20:29:16.380460 db@janitor removing table-28
+20:29:16.380523 db@open done T·20.902833ms
+20:29:16.384733 table@compaction L0·1 -> L1·1 S·61KiB Q·2360
+20:29:16.387170 table@build created L1@35 N·1752 S·60KiB "loc..seq,v2206":"version,v1"
+20:29:16.387187 version@stat F·[0 1] S·60KiB[0B 60KiB] Sc·[0.00 0.00]
+20:29:16.390052 table@compaction committed F-1 S-660B Ke·0 D·16 T·5.299541ms
+20:29:16.391805 table@remove removed @31
+20:30:56.829606 db@close closing
+20:30:56.830185 db@close done T·574.625µs
+=============== Feb 5, 2023 (IST) ===============
+20:32:40.392125 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+20:32:40.392632 version@stat F·[0 1] S·60KiB[0B 60KiB] Sc·[0.00 0.00]
+20:32:40.392644 db@open opening
+20:32:40.392680 journal@recovery F·1
+20:32:40.393099 journal@recovery recovering @33
+20:32:40.397464 memdb@flush created L0@36 N·782 S·7KiB "loc..seq,v2362":"n:\xfc..ong,v2529"
+20:32:40.397943 version@stat F·[1 1] S·68KiB[7KiB 60KiB] Sc·[0.25 0.00]
+20:32:40.411782 db@janitor F·5 G·1
+20:32:40.411793 db@janitor removing table-32
+20:32:40.411846 db@open done T·19.195792ms
+20:33:14.424251 table@compaction L0·1 -> L1·1 S·68KiB Q·3418
+20:33:14.434414 table@build created L1@39 N·1841 S·63KiB "loc..seq,v2362":"version,v1"
+20:33:14.434559 version@stat F·[0 1] S·63KiB[0B 63KiB] Sc·[0.00 0.00]
+20:33:14.438385 table@compaction committed F-1 S-5KiB Ke·0 D·693 T·14.02075ms
+20:33:14.439530 table@remove removed @35
+20:37:26.520854 db@close closing
+20:37:26.521210 db@close done T·355.958µs
+=============== Feb 5, 2023 (IST) ===============
+20:38:41.496877 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+20:38:41.497428 version@stat F·[0 1] S·63KiB[0B 63KiB] Sc·[0.00 0.00]
+20:38:41.497442 db@open opening
+20:38:41.497477 journal@recovery F·1
+20:38:41.497877 journal@recovery recovering @37
+20:38:41.504094 memdb@flush created L0@40 N·2037 S·21KiB "loc..seq,v3144":"n:\xff..ong,v4443"
+20:38:41.504737 version@stat F·[1 1] S·84KiB[21KiB 63KiB] Sc·[0.25 0.00]
+20:38:41.517627 db@janitor F·5 G·1
+20:38:41.517639 db@janitor removing table-36
+20:38:41.517695 db@open done T·20.247292ms
+20:39:17.228542 db@close closing
+20:39:17.229819 db@close done T·1.276916ms
