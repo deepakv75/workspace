@@ -1,0 +1,141 @@
+version: '3.9'
+services:
+  geth-bootnode:
+    hostname: geth-bootnode
+    env_file:
+      - .env
+    image: geth-client
+    build:
+      context: ./geth-client
+    entrypoint: ['bootnode']
+    command: 
+        --nodekey /root/.ethereum/boot.key
+        --addr :30301
+        --netrestrict="172.16.254.0/28"
+    volumes:
+      - ./bootnode/boot.key:/root/.ethereum/boot.key:ro
+    ports:
+      - "30301:30301"
+      - "30301:30301/udp"
+    networks:
+      priv-eth-net:
+
+  geth-miner1:
+    hostname: geth-miner1
+    env_file:
+      - .env
+    image: geth-client
+    depends_on:
+      - geth-bootnode 
+    build:
+      context: ./geth-client
+    command: 
+        --networkid ${NETWORK_ID}
+        --datadir ~/.ethereum
+        --port 30302
+        --bootnodes "enode://764561feb8a0ea3e84ea322caecc1425caed1f513a24cd6f3dd82fe132edfe2f62bcd38c27a7173275703d8b1ab66c82f8cf04b465f5a5311e2141f7092ae347@geth-bootnode:30301"
+        --ipcdisable
+        --syncmode "full"
+        --allow-insecure-unlock
+        --http
+        --http.addr "0.0.0.0"
+        --http.port 8546
+        --http.corsdomain "*"
+        --http.api "eth,web3,net,admin,personal"
+        --authrpc.port 8552
+        --unlock "0x67B967b78fc86Be58D97dC229Abb9D4A5072bD26"
+        --password /root/.ethereum/password.txt
+        --mine
+        --netrestrict="172.16.254.0/28"
+    volumes:
+      - ./miner1/password.txt:/root/.ethereum/password.txt:ro
+      - ./miner1/data/keystore:/root/.ethereum/keystore:rw
+    ports:
+      - "30302:30302"
+      - "30302:30302/udp"
+      - "8546:8546"
+      - "8552:8552"
+    networks:
+      priv-eth-net:
+
+  geth-miner2:
+    hostname: geth-miner3
+    env_file:
+      - .env
+    image: geth-client
+    depends_on:
+      - geth-bootnode 
+    build:
+      context: ./geth-client
+    command: 
+        --networkid ${NETWORK_ID}
+        --datadir ~/.ethereum
+        --port 30303
+        --bootnodes "enode://764561feb8a0ea3e84ea322caecc1425caed1f513a24cd6f3dd82fe132edfe2f62bcd38c27a7173275703d8b1ab66c82f8cf04b465f5a5311e2141f7092ae347@geth-bootnode:30301"
+        --ipcdisable
+        --syncmode "full"
+        --allow-insecure-unlock
+        --http
+        --http.addr "0.0.0.0"
+        --http.port 8547
+        --http.corsdomain "*"
+        --http.api "eth,web3,net,admin,personal"
+        --authrpc.port 8553
+        --unlock "0x4952AcB4FC4c89fc144E85F154F4A6025EE03aDC"
+        --password /root/.ethereum/password.txt
+        --mine
+        --netrestrict="172.16.254.0/28"
+    volumes:
+      - ./miner2/password.txt:/root/.ethereum/password.txt:ro
+      - ./miner2/data/keystore:/root/.ethereum/keystore:rw
+    ports:
+      - "30303:30303"
+      - "30303:30303/udp"
+      - "8547:8547"
+      - "8553:8553"
+    networks:
+      priv-eth-net:
+
+  geth-rpc-endpoint:
+    hostname: geth-rpc-endpoint
+    env_file:
+      - .env
+    image: geth-client
+    depends_on:
+      - geth-bootnode 
+    build:
+      context: ./geth-client
+    command: 
+        --networkid ${NETWORK_ID}
+        --datadir ~/.ethereum
+        --port 30304
+        --bootnodes "enode://764561feb8a0ea3e84ea322caecc1425caed1f513a24cd6f3dd82fe132edfe2f62bcd38c27a7173275703d8b1ab66c82f8cf04b465f5a5311e2141f7092ae347@geth-bootnode:30301"
+        --ipcdisable
+        --syncmode "full"
+        --allow-insecure-unlock
+        --http
+        --http.addr "0.0.0.0"
+        --http.port 8545
+        --http.corsdomain "*"
+        --http.api "eth,web3,net,admin,personal"
+        --authrpc.port 8554
+        --unlock "0,1,2,3"
+        --password /root/.ethereum/password.txt
+        --netrestrict="172.16.254.0/28"
+    volumes:
+      - ./member/password.txt:/root/.ethereum/password.txt:ro
+      - ./member/data/keystore:/root/.ethereum/keystore:rw
+    ports:
+      - "30304:30304"
+      - "30304:30304/udp"
+      - "8545:8545"
+      - "8554:855"
+    networks:
+      priv-eth-net:
+
+networks:
+  priv-eth-net:
+     driver: bridge
+     ipam:
+      config:
+      - subnet: 172.16.254.0/28

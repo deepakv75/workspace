@@ -10,3 +10,16 @@ admin.peers
 net.peerCount
 eth.accounts
 eth.getBalance("0xF1DDce97f9124691DbcABDf2Dfd6fe9b884EAE43")
+admin.nodeInfo
+admin.peers
+net.peerCount
+admin.peers
+net.peerCount
+admin.peers
+net.peerCount
+admin.nodeInfo
+net.peerCount
+admin.nodeInfo
+admin.peers
+net.peerCount
+admin.peers

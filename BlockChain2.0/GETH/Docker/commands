@@ -1,0 +1,91 @@
+mkdir bootnode
+mkdir member
+mkdir miner1
+mkdir miner2
+
+cd miner1
+geth --datadir ./data account new
+echo "123456" >> password.txt
+miner1 acc - 0x67B967b78fc86Be58D97dC229Abb9D4A5072bD26
+
+cd miner2
+get --datadir ./data account new
+ech "123456" >> password.txt
+miner2 acc - 0x4952AcB4FC4c89fc144E85F154F4A6025EE03aDC
+
+cd member
+get --datadir ./data account new 
+echo "123456" >> password.txt (run this 4 times)
+member acc1 - 0xEBc5F3e10B147Ea9832c3B35F6C46CF4F6cD2864
+member acc2 - 0xED4B4f91aA821d495D2f2D5BB1773CF716C06191
+member acc3 - 0xeCe73e09733b429C7b720afc18ACB9680181bb6d
+member acc4 - 0x78Ab81B44ff3C4d9106e7F0FdD20fbC8800329c8
+
+cd Docker
+puppeth
+network name - capstone
+press 2 - Configure new gensis
+press 1 - Create new gensis from scratch
+press 2 - Clique - password
+Enter 5 seconds
+Enter the first miner1 account
+Enter the second miner2 account
+Enter all the member accounts
+Enter yes
+Enter chanin id 14333
+Enter 2 - Manage existing genesis
+Enter 2 - Expor genesis configurations
+Press Enter again (it will be saved as <network>.json)
+CTRL-C then CTRL-D
+
+mv <network>.json genesis.json
+
+mkdir geth-client
+create a Dockerfile
+copy genesis.json to geth-client
+
+# In this excercise we are first building a image of geth inialize by our genesis.json
+# created earlier.
+
+create a docker-composer.yml to create the images and containers
+
+enode://764561feb8a0ea3e84ea322caecc1425caed1f513a24cd6f3dd82fe132edfe2f62bcd38c27a7173275703d8b1ab66c82f8cf04b465f5a5311e2141f7092ae347@127.0.0.1:30301
+
+
+
+
+-------------------------------------------------------------------------------
+cd miner1
+geth --datadir ./data init ../genesis.json
+
+cd miner2
+geth --datadir ./data init ../genesis.json
+
+cd member
+geth --datadir ./data init ../genesis.json
+
+cd bootnode 
+bootnode --genkey boot.key
+bootnode --nodekey boot.key --addr :30301
+
+in production
+
+geth --networkid 14333 --nodekey boot.key --port 30301 --nodiscover --ipcdisable
+
+cd miner1
+geth --networkid 14333 --datadir ./data --port 30302 --bootnodes "enode://764561feb8a0ea3e84ea322caecc1425caed1f513a24cd6f3dd82fe132edfe2f62bcd38c27a7173275703d8b1ab66c82f8cf04b465f5a5311e2141f7092ae347@127.0.0.1:30301" --ipcdisable --syncmode "full" --allow-insecure-unlock --http --http.addr "0.0.0.0" --http.port 8546 --http.corsdomain "*" --http.api "eth,web3,net,admin,personal" --authrpc.port 8552 --unlock "0x67B967b78fc86Be58D97dC229Abb9D4A5072bD26" --password password.txt --mine console
+
+cd miner2
+geth --networkid 14333 --datadir ./data --port 30303 --bootnodes "enode://764561feb8a0ea3e84ea322caecc1425caed1f513a24cd6f3dd82fe132edfe2f62bcd38c27a7173275703d8b1ab66c82f8cf04b465f5a5311e2141f7092ae347@127.0.0.1:30301" --ipcdisable --syncmode "full" --allow-insecure-unlock --http --http.addr "0.0.0.0" --http.port 8547 --http.corsdomain "*" --http.api "eth,web3,net,admin,personal" --authrpc.port 8553 --unlock "0x4952AcB4FC4c89fc144E85F154F4A6025EE03aDC" --password password.txt --mine console
+
+cd member
+geth --networkid 14333 --datadir ./data --port 30304 --bootnodes "enode://b137322d97431ea083d731b1865e8f7baab6fb164b3e6b51f21f4ba88761db04534fa56882a9f69820ac8f7ca41d2e83edbe8abe8010b8514624ffdf66d67efc@127.0.0.1:30301" --ipcdisable --syncmode "full" --allow-insecure-unlock --http --http.addr "0.0.0.0" --http.port 8545 --http.corsdomain "*" --http.api "eth,web3,net,admin,personal" --authrpc.port 8554 --unlock "0,1,2,3" --password password.txt console
+
+admin.peers
+net.peerCount
+eth.sendTransaction({"from" : "0xbbDAFbA3d1aEe56AB0328320Cb05e3fFd111a4b1", "to" : "0xF1DDce97f9124691DbcABDf2Dfd6fe9b884EAE43", "value" : "20000000000000000000"})
+eth.pendingTransactions
+
+
+
+
