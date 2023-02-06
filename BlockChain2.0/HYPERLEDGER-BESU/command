@@ -1,0 +1,17 @@
+follow this
+
+https://besu.hyperledger.org/en/stable/private-networks/tutorials/clique/#6-start-node-3
+
+besu --data-path=data public-key export-address --to=data/node1Address
+
+
+besu --data-path=data --genesis-file=../cliqueGenesis.json --network-id 123 --rpc-http-enabled --rpc-http-api=ETH,NET,CLIQUE --host-allowlist="*" --rpc-http-cors-origins="all"
+
+enode://51df9fa502685c87bb3e5b9e576942c916cbe75bb164ec2bb265ec10e32f5c099382e883a58099267f10a2cc3fb1048ff5c17a79284fe5ade358afc9f02e0327@127.0.0.1:30303
+
+
+besu --data-path=data --genesis-file=../cliqueGenesis.json --bootnodes="enode://51df9fa502685c87bb3e5b9e576942c916cbe75bb164ec2bb265ec10e32f5c099382e883a58099267f10a2cc3fb1048ff5c17a79284fe5ade358afc9f02e0327@127.0.0.1:30303" --network-id 123 --p2p-port=30304 --rpc-http-enabled --rpc-http-api=ETH,NET,CLIQUE --host-allowlist="*" --rpc-http-cors-origins="all" --rpc-http-port=8546
+
+besu --data-path=data --genesis-file=../cliqueGenesis.json --bootnodes="enode://51df9fa502685c87bb3e5b9e576942c916cbe75bb164ec2bb265ec10e32f5c099382e883a58099267f10a2cc3fb1048ff5c17a79284fe5ade358afc9f02e0327@127.0.0.1:30303" --network-id 123 --p2p-port=30305 --rpc-http-enabled --rpc-http-api=ETH,NET,CLIQUE --host-allowlist="*" --rpc-http-cors-origins="all" --rpc-http-port=8547
+
+curl -X POST --data '{"jsonrpc":"2.0","method":"net_peerCount","params":[],"id":1}' localhost:8545
