@@ -1,0 +1,57 @@
+Install Tessera (Transaction Manager)
+
+https://docs.tessera.consensys.net/docs/HowTo/Get-started/Install/Distribution
+
+1. brew install libsodium
+2. download tessera from https://github.com/ConsenSys/tessera/releases/tag/tessera-22.10.1
+3. ./tessera-<version>/bin/tessera help
+4. export PATH=$PATH:tessera-[version]/bin
+5. add to ./zsrhc file and reload it with exec zsh
+tessera help
+
+https://besu.hyperledger.org/en/stable/private-networks/tutorials/privacy/#1-create-tessera-directories
+
+6. Now create a folder structure
+7. tessera -keygen -filename nodeKey (in each Tessera directory)
+8. start tessera
+
+tessera -configfile tessera.conf
+
+
+First create IBFT network 
+
+https://besu.hyperledger.org/en/stable/private-networks/tutorials/ibft/#2-create-a-configuration-file
+
+1. create ibftConfigFile.json
+2. besu operator generate-blockchain-config --config-file=ibftConfigFile.json --to=networkFiles --private-key-file-name=key
+3. folder networkFiles having nodekey and address (4accounts private and pub key)
+4. 
+Nod-1
+
+besu --data-path=data --genesis-file=../genesis.json --rpc-http-enabled --rpc-http-api=ETH,NET,IBFT --host-allowlist="*" --rpc-http-cors-origins="all"
+5. copy enode for Node-1
+
+enode://c7abde1f4aef80a79177b45a2734904e5c11e81888f0c0039b4eaf31737e03e87ceecc8e2a0a2d8ee7ddcd083e76a1a329ab37d0f3142151793fa8edbefe2ea6@127.0.0.1:30303
+
+Node2
+
+besu --data-path=data --genesis-file=../genesis.json --bootnodes="enode://c7abde1f4aef80a79177b45a2734904e5c11e81888f0c0039b4eaf31737e03e87ceecc8e2a0a2d8ee7ddcd083e76a1a329ab37d0f3142151793fa8edbefe2ea6@127.0.0.1:30303" --p2p-port=30304 --rpc-http-enabled --rpc-http-api=ETH,NET,IBFT --host-allowlist="*" --rpc-http-cors-origins="all" --rpc-http-port=8546
+
+Node 3
+
+besu --data-path=data --genesis-file=../genesis.json --bootnodes="enode://c7abde1f4aef80a79177b45a2734904e5c11e81888f0c0039b4eaf31737e03e87ceecc8e2a0a2d8ee7ddcd083e76a1a329ab37d0f3142151793fa8edbefe2ea6@127.0.0.1:30303" --p2p-port=30305 --rpc-http-enabled --rpc-http-api=ETH,NET,IBFT --host-allowlist="*" --rpc-http-cors-origins="all" --rpc-http-port=8547
+
+node 4
+
+besu --data-path=data --genesis-file=../genesis.json --bootnodes="enode://c7abde1f4aef80a79177b45a2734904e5c11e81888f0c0039b4eaf31737e03e87ceecc8e2a0a2d8ee7ddcd083e76a1a329ab37d0f3142151793fa8edbefe2ea6@127.0.0.1:30303" --p2p-port=30306 --rpc-http-enabled --rpc-http-api=ETH,NET,IBFT --host-allowlist="*" --rpc-http-cors-origins="all" --rpc-http-port=8548
+
+
+
+
+
+
+
+
+
+
+
