@@ -106,5 +106,15 @@ CUSTOMER6_UTC=$(echo "$output" | awk '/data/ {print $7}' | awk 'sub(/^.{0}/,"")'
 echo "$CUSTOMER6_ADDR - Customer6" >> ./info/address.txt
 cp ./$CUSTOMER6_UTC ./$INFO_FOLDER/keystore/Customer6-UTC
 
-# updating accounts in genesis.json and stored in network folder
-sed  "s/#network-id#/$NETWORK_ID/; s/#miner1#/$MINER1_ADDR/; s/#miner2#/$MINER2_ADDR/; s/#aai#/$AAI_ADDR/; s/#airline1#/$AIRLINE1_ADDR/; s/#airline2#/$AIRLINE2_ADDR/; s/#airline3#/$AIRLINE3_ADDR/; s/#customer1#/$CUSTOMER1_ADDR/; s/#customer2#/$CUSTOMER2_ADDR/; s/#customer3#/$CUSTOMER3_ADDR/; s/#customer4#/$CUSTOMER4_ADDR/; s/#customer5#/$CUSTOMER5_ADDR/; s/#customer6#/$CUSTOMER6_ADDR/" "./genesis/genesis.json" > "$NETWORK/genesis.json"
+# Updating accounts in genesis.json and stored in network folder
+sed  "s/#network-id#/$NETWORK_ID/; s/#miner1#/$MINER1_ADDR/; s/#miner2#/$MINER2_ADDR/; s/#aai#/$AAI_ADDR/; s/#airline1#/$AIRLINE1_ADDR/; s/#airline2#/$AIRLINE2_ADDR/; s/#airline3#/$AIRLINE3_ADDR/; s/#customer1#/$CUSTOMER1_ADDR/; s/#customer2#/$CUSTOMER2_ADDR/; s/#customer3#/$CUSTOMER3_ADDR/; s/#customer4#/$CUSTOMER4_ADDR/; s/#customer5#/$CUSTOMER5_ADDR/; s/#customer6#/$CUSTOMER6_ADDR/" "./genesis/$GENESIS_FILE_NAME" > "$NETWORK/$GENESIS_FILE_NAME"
+
+# Setup bootnode key hex and generate a enode to be used
+# Initalize the all the nodes
+output=$(geth --datadir ./$NETWORK/$MINER1/data init ./$NETWORK/$GENESIS_FILE_NAME 2>&1)
+output=$(geth --datadir ./$NETWORK/$MINER2/data init ./$NETWORK/$GENESIS_FILE_NAME 2>&1)
+output=$(geth --datadir ./$NETWORK/$AAI_RPC/data init ./$NETWORK/$GENESIS_FILE_NAME 2>&1)
+output=$(geth --datadir ./$NETWORK/$CUSTOMER_RPC/data init ./$NETWORK/$GENESIS_FILE_NAME 2>&1)
+
+output=$(bootnode -nodekey ./$NETWORK/$MINER1/data/geth/nodekey --writeaddress 2>&1)
+echo "ENODE=http://$output@#private-ip#>:$MINER1_PORT" >> ./$INFO_FOLDER/enode.txt
