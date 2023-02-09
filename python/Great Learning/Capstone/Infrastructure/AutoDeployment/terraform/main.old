@@ -1,0 +1,177 @@
+provider "aws" {
+  region = "ap-south-1"
+  profile = "carzso"
+}
+
+resource "null_resource" "geth-prepare" {
+    provisioner "local-exec" {
+        command = "../scripts/create.sh"
+    }
+}
+
+data "aws_subnet" "ECSubnet" {
+  id = var.SubnetId
+}
+
+resource "aws_security_group" "ECServerSecurityGroup" {
+  name        = "ECServerSecurityGroup"
+  description = "Enable Ports"
+  vpc_id      = var.VPCId
+
+  ingress {
+    description = "SSH from VPC"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+  ingress {
+    description = "HTTP RPC End Point"
+    from_port   = 8545
+    to_port     = 8545
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+  ingress {
+    description = "GETH Node Port"
+    from_port   = 30301
+    to_port     = 30305
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+  ingress {
+    description = "GETH Node Port"
+    from_port   = 30301
+    to_port     = 30305
+    protocol    = "udp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+  ingress {
+    description = "HTTPS"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+  ingress {
+    description = "HTTP"
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "ECServerSecurityGroup"
+  }
+
+  depends_on = [
+    null_resource.geth-prepare
+  ]
+}
+
+resource "tls_private_key" "pk" {
+  algorithm = "RSA"
+  rsa_bits  = 4096
+  
+  depends_on = [
+    aws_security_group.ECServerSecurityGroup
+  ]
+}
+
+resource "aws_key_pair" "ec2-server-key" {
+  key_name   = var.KeyName       # Create a "myKey" to AWS!!
+  public_key = tls_private_key.pk.public_key_openssh
+  
+  depends_on = [
+    tls_private_key.pk
+  ]
+}
+
+resource "local_file" "ssh_key" {
+  filename = "../ssh-key/${aws_key_pair.ec2-server-key.key_name}.pem"
+  content = tls_private_key.pk.private_key_pem
+  
+  depends_on = [
+    aws_key_pair.ec2-server-key
+  ]
+}
+
+resource "aws_network_interface" "EC2ServerNetworkInterface" {
+  subnet_id       = var.SubnetId
+  security_groups = [aws_security_group.ECServerSecurityGroup.id]
+  
+  depends_on = [
+    aws_security_group.ECServerSecurityGroup
+  ]
+
+}
+
+resource "aws_instance" "Miner1" {
+  ami = var.InstanceAMI
+  instance_type = var.InstanceType
+  key_name  = aws_key_pair.ec2-server-key.key_name
+
+  network_interface {
+    network_interface_id  = aws_network_interface.EC2ServerNetworkInterface.id
+    device_index          = 0
+    delete_on_termination = false
+  }
+  user_data = file("install-geth.sh")
+  tags = {
+    Name = "Miner1"
+  }
+
+  connection {
+      type        = "ssh"
+      user        = "ubuntu"
+      private_key = file("../ssh-key/${var.KeyName}.pem")
+      host        = self.public_dns
+    }
+
+  provisioner "local-exec" {
+    command = <<EOT
+      "ip=$(echo "${self.private_ip}" | sed 's/\//\\\//g')"
+      "cidr=$(echo "${data.aws_subnet.ECSubnet.cidr_block}" | sed 's/\//\\\//g')"
+      "sed -i '.backup' 's/\$1/$ip/; s/\$2/$cidr/' ../${var.InfoFolder}/run-scripts/miner1.sh"
+    EOT
+  }
+
+  provisioner "remote-exec" {
+    inline = [
+      "mkdir /home/ubuntu/${var.Network}",
+    ]
+  }
+
+  provisioner "file" {
+    source      = "../${var.Network}/${var.Miner1}"
+    destination = "/home/ubuntu/${var.Network}/${var.Miner1}"  
+  }
+
+  provisioner "file" {
+    source      = "../${var.InfoFolder}/run-scripts/miner1.sh"
+    destination = "/home/ubuntu/miner1.sh"  
+  }
+
+  depends_on = [
+    aws_network_interface.EC2ServerNetworkInterface
+  ]
+}
+
+resource "null_resource" "run-app" {
+provisioner "local-exec" {
+    command = "chmod 400 ../ssh-key/${var.KeyName}.pem"
+}
+
+  depends_on = [
+    aws_instance.Miner1
+  ]
+}
+
