@@ -1,0 +1,8 @@
+=============== Feb 9, 2023 (IST) ===============
+23:53:10.042322 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+23:53:10.052462 db@open opening
+23:53:10.052782 version@stat F·[] S·0B[] Sc·[]
+23:53:10.060196 db@janitor F·2 G·0
+23:53:10.060214 db@open done T·7.694709ms
+23:53:10.102165 db@close closing
+23:53:10.102272 db@close done T·104µs
