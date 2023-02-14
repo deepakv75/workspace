@@ -1,0 +1,11 @@
+https://github.com/ethers-io/ethers.js/issues/1102
+
+https://stackoverflow.com/questions/69013697/get-events-from-a-transaction-receipt-in-hardhat
+
+reading events from trasactions
+
+const tx = await randomSVG.create()
+// Wait until the tx has been confirmed (default is 1 confirmation)
+const receipt = await tx.wait()
+// Receipt should now contain the logs
+console.log(receipt.logs)

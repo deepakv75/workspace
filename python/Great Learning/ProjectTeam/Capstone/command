@@ -1,0 +1,18 @@
+1. npm init - > to create empty package.json file
+2. npm install --save-dev hardhat
+3. npx hardhat
+4. npm install --save-dev @nomicfoundation/hardhat-toolbox
+add require("@nomicfoundation/hardhat-toolbox"); ti hardhat.config.js
+https://hardhat.org/hardhat-runner/plugins/nomicfoundation-hardhat-toolbox
+5. Create 'contracts' and 'test'
+6. npx hardhat compile - compiling the contracts
+7. npx hardhat test - running test cases
+
+
+Web3.js Web3.eth.accounts()
+Ethers.js ethers.getSigners()
+Web3.py
+Remix (Web3.js)
+Metamask (Web3.js)
+
+Geth -> console (GUI) eth.accounts
