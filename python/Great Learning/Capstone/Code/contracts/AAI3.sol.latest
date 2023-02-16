@@ -176,6 +176,11 @@ contract AAI {
         string memory name,
         address payable wallet
     ) public isAAI {
+        require(
+            keccak256(abi.encodePacked(Airlines[code].code)) !=
+                keccak256(abi.encodePacked(code)),
+            "Already Registered"
+        );
         Airlines[code] = Airline({code: code, name: name, wallet: wallet});
         emit AirlineRegistered(code, name);
     }
