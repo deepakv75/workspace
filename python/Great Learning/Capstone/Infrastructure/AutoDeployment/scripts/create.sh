@@ -134,12 +134,12 @@ echo "geth --networkid $NETWORK_ID --datadir ./data  --syncmode \"full\" --port 
 # Miner1 Run Script
 echo "#!/bin/bash" >> $INFO_FOLDER/run-scripts/miner1.sh
 echo "cd \"/home/ubuntu/$NETWORK/$MINER1\"" >> $INFO_FOLDER/run-scripts/miner1.sh
-echo "geth --networkid $NETWORK_ID --datadir ./data --syncmode \"full\" --port $MINER1_PORT --bootnodes \"$ENODE\" --allow-insecure-unlock --ipcdisable --authrpc.port $MINER1_AUTHRPC_PORT --unlock \"$MINER1_ADDR\" --password password.txt --netrestrict \"\$2\" --mine console" >> $INFO_FOLDER/run-scripts/miner1.sh
+echo "geth --networkid $NETWORK_ID --datadir ./data --syncmode \"full\" --port $MINER1_PORT --bootnodes \"$ENODE\" --allow-insecure-unlock --ipcdisable --authrpc.port $MINER1_AUTHRPC_PORT --unlock \"$MINER1_ADDR\" --password password.txt --netrestrict \"\$2\" --mine --miner.etherbase \"$MINER1_ADDR\" console" >> $INFO_FOLDER/run-scripts/miner1.sh
 
 # Miner2 Run Script
 echo "#!/bin/bash" >> $INFO_FOLDER/run-scripts/miner2.sh
 echo "cd \"/home/ubuntu/$NETWORK/$MINER2\"" >> $INFO_FOLDER/run-scripts/miner2.sh
-echo "geth --networkid $NETWORK_ID --datadir ./data  --syncmode \"full\" --port $MINER2_PORT  --bootnodes \"$ENODE\" --allow-insecure-unlock --ipcdisable --authrpc.port $MINER2_AUTHRPC_PORT --unlock \"$MINER2_ADDR\" --password password.txt --netrestrict \"\$2\" --mine console" >> $INFO_FOLDER/run-scripts/miner2.sh
+echo "geth --networkid $NETWORK_ID --datadir ./data  --syncmode \"full\" --port $MINER2_PORT  --bootnodes \"$ENODE\" --allow-insecure-unlock --ipcdisable --authrpc.port $MINER2_AUTHRPC_PORT --unlock \"$MINER2_ADDR\" --password password.txt --netrestrict \"\$2\" --mine --miner.etherbase \"$MINER2_ADDR\" console" >> $INFO_FOLDER/run-scripts/miner2.sh
 
 # Customer RPC Run Script
 echo "#!/bin/bash" >> $INFO_FOLDER/run-scripts/customer-rpc.sh

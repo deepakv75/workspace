@@ -13,13 +13,13 @@ variable "SubnetId" {
 variable "InstanceAMI" {
   description = "EC2 instance AMI"
   type        = string
-  default     = "ami-06984ea821ac0a879"
+  default     = "ami-0f8ca728008ff5af4"
 }
 
 variable "InstanceType" {
   description = "EC2 server instance type"
   type        = string
-  default     = "t2.micro"
+  default     = "t2.small"
 }
 
 variable "TagKey" {
