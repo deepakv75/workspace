@@ -1,0 +1,122 @@
+{
+	"compiler": {
+		"version": "0.8.17+commit.8df45f5f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "LogValue",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "a1",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "a2",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "a3",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "a4",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "a5",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "a6",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "a7",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "a8",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "a9",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "a10",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "a11",
+						"type": "uint256"
+					}
+				],
+				"name": "logArg",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/TestStack.sol": "TestStackError"
+		},
+		"evmVersion": "london",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/TestStack.sol": {
+			"keccak256": "0xd7c64459418b8bb7b54e2d1fb7259053bd048a92a95fc4dd475efe42ad8db4cf",
+			"license": "UNLICENSED",
+			"urls": [
+				"bzz-raw://3a8233b211181829346c228e8402b359fcd7c72200e6d9c8566f393d6f632b31",
+				"dweb:/ipfs/QmStNndAK8pgdm8Z8caFnbJihKYSv1bPsDcEhPZSh5vuaF"
+			]
+		}
+	},
+	"version": 1
+}

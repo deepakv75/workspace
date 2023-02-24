@@ -1,0 +1,548 @@
+{
+	"compiler": {
+		"version": "0.8.17+commit.8df45f5f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "_flightNo",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_ticketPrice",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint8",
+						"name": "_maxSeatsAvailable",
+						"type": "uint8"
+					},
+					{
+						"internalType": "string",
+						"name": "_source",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "_destination",
+						"type": "string"
+					},
+					{
+						"internalType": "uint16",
+						"name": "_year",
+						"type": "uint16"
+					},
+					{
+						"internalType": "uint8",
+						"name": "_month",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint8",
+						"name": "_date",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint8",
+						"name": "_hour",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint8",
+						"name": "_min",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint8",
+						"name": "_percentageOfCancelPenalty",
+						"type": "uint8"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "LogCustomerCIDMapping",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					},
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					},
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "enum FlightTicket.FlightState",
+						"name": "",
+						"type": "uint8"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint8",
+						"name": "",
+						"type": "uint8"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "LogFlightData",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "LogRefundAmount",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"components": [
+							{
+								"internalType": "uint256",
+								"name": "pricePaid",
+								"type": "uint256"
+							},
+							{
+								"internalType": "address payable",
+								"name": "customerAddress",
+								"type": "address"
+							},
+							{
+								"internalType": "enum FlightTicket.TicketState",
+								"name": "ticketState",
+								"type": "uint8"
+							},
+							{
+								"internalType": "uint256",
+								"name": "confirmationID",
+								"type": "uint256"
+							}
+						],
+						"indexed": false,
+						"internalType": "struct FlightTicket.TicketData",
+						"name": "",
+						"type": "tuple"
+					}
+				],
+				"name": "LogTicketData",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "Received",
+				"type": "event"
+			},
+			{
+				"stateMutability": "payable",
+				"type": "fallback"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "CIDtoTicket",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "pricePaid",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address payable",
+						"name": "customerAddress",
+						"type": "address"
+					},
+					{
+						"internalType": "enum FlightTicket.TicketState",
+						"name": "ticketState",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint256",
+						"name": "confirmationID",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "confirmationID",
+						"type": "uint256"
+					}
+				],
+				"name": "cancelTicket",
+				"outputs": [],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "confirmationID",
+						"type": "uint256"
+					}
+				],
+				"name": "claimRefund",
+				"outputs": [],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getBalance",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint16",
+						"name": "_Year",
+						"type": "uint16"
+					},
+					{
+						"internalType": "uint8",
+						"name": "_Month",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint8",
+						"name": "_Date",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint8",
+						"name": "_Hour",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint8",
+						"name": "_Minutes",
+						"type": "uint8"
+					}
+				],
+				"name": "getStdTime",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint16",
+						"name": "_year",
+						"type": "uint16"
+					},
+					{
+						"internalType": "uint8",
+						"name": "_month",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint8",
+						"name": "_date",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint8",
+						"name": "_hour",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint8",
+						"name": "_min",
+						"type": "uint8"
+					}
+				],
+				"name": "setETA",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "showFlightDetails",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					},
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					},
+					{
+						"internalType": "enum FlightTicket.FlightState",
+						"name": "",
+						"type": "uint8"
+					},
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					},
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					},
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					},
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "showTicketDetails",
+				"outputs": [
+					{
+						"internalType": "uint256[]",
+						"name": "",
+						"type": "uint256[]"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint8",
+						"name": "no_of_tickets",
+						"type": "uint8"
+					}
+				],
+				"name": "ticketPayment",
+				"outputs": [],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "ticketPrice",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "enum FlightTicket.FlightState",
+						"name": "updatedState",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint16",
+						"name": "year",
+						"type": "uint16"
+					},
+					{
+						"internalType": "uint8",
+						"name": "month",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint8",
+						"name": "date",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint8",
+						"name": "hour",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint8",
+						"name": "min",
+						"type": "uint8"
+					}
+				],
+				"name": "updateFlightData",
+				"outputs": [],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"stateMutability": "payable",
+				"type": "receive"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {
+				"setETA(uint16,uint8,uint8,uint8,uint8)": {
+					"notice": "Set the ETA using this function since it is not available via the constructor"
+				}
+			},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/other/Flight.sol": "FlightTicket"
+		},
+		"evmVersion": "london",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/other/Flight.sol": {
+			"keccak256": "0x8af1920ee9794ba2f7ed11d7ec41762594c562f55c557a6334359b679186b2bf",
+			"license": "UNLICENSED",
+			"urls": [
+				"bzz-raw://f2d83771a0ec4a595144b49328cb0d9434fb621550b734e9e4c4ea84dc7480d3",
+				"dweb:/ipfs/QmZybidYx6ePY76N9SA9WMgyYrfkVzoE1wx6t6jkJR78uR"
+			]
+		},
+		"https://github.com/bokkypoobah/BokkyPooBahsDateTimeLibrary/blob/master/contracts/BokkyPooBahsDateTimeLibrary.sol": {
+			"keccak256": "0xd8dd2fb707fdd435f8335add9d1891eb2c9d7f501672ff4ee82b2f152cdfeeeb",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://f374b9806f048ff28712624c0be02b29a0b72368ff76085f025e5aca6d19c38e",
+				"dweb:/ipfs/QmPTjZD7sT4BbsjT3JsWokmhrrpVMURGCt9pfEABYunuDo"
+			]
+		}
+	},
+	"version": 1
+}

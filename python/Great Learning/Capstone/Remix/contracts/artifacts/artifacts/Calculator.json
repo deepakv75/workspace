@@ -1,0 +1,115 @@
+{
+	"deploy": {
+		"VM:-": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		},
+		"main:1": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		},
+		"ropsten:3": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		},
+		"rinkeby:4": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		},
+		"kovan:42": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		},
+		"goerli:5": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		},
+		"Custom": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		}
+	},
+	"data": {
+		"bytecode": {
+			"functionDebugData": {},
+			"generatedSources": [],
+			"linkReferences": {},
+			"object": "",
+			"opcodes": "",
+			"sourceMap": ""
+		},
+		"deployedBytecode": {
+			"functionDebugData": {},
+			"generatedSources": [],
+			"immutableReferences": {},
+			"linkReferences": {},
+			"object": "",
+			"opcodes": "",
+			"sourceMap": ""
+		},
+		"gasEstimates": null,
+		"methodIdentifiers": {
+			"addFlight(string,string,string,string,string,uint256,uint256,uint256,uint256,uint8)": "7dd8fa1b"
+		}
+	},
+	"abi": [
+		{
+			"inputs": [
+				{
+					"internalType": "string",
+					"name": "number",
+					"type": "string"
+				},
+				{
+					"internalType": "string",
+					"name": "departure_city",
+					"type": "string"
+				},
+				{
+					"internalType": "string",
+					"name": "arrival_city",
+					"type": "string"
+				},
+				{
+					"internalType": "string",
+					"name": "departure_time",
+					"type": "string"
+				},
+				{
+					"internalType": "string",
+					"name": "arrival_time",
+					"type": "string"
+				},
+				{
+					"internalType": "uint256",
+					"name": "delay_in_mins",
+					"type": "uint256"
+				},
+				{
+					"internalType": "uint256",
+					"name": "duration_in_mins",
+					"type": "uint256"
+				},
+				{
+					"internalType": "uint256",
+					"name": "total_seats",
+					"type": "uint256"
+				},
+				{
+					"internalType": "uint256",
+					"name": "seat_price_in_eth",
+					"type": "uint256"
+				},
+				{
+					"internalType": "enum Calculator.FlightStatus",
+					"name": "status",
+					"type": "uint8"
+				}
+			],
+			"name": "addFlight",
+			"outputs": [],
+			"stateMutability": "nonpayable",
+			"type": "function"
+		}
+	]
+}

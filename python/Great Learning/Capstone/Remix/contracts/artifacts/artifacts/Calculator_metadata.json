@@ -1,0 +1,104 @@
+{
+	"compiler": {
+		"version": "0.8.17+commit.8df45f5f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "number",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "departure_city",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "arrival_city",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "departure_time",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "arrival_time",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "delay_in_mins",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "duration_in_mins",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "total_seats",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "seat_price_in_eth",
+						"type": "uint256"
+					},
+					{
+						"internalType": "enum Calculator.FlightStatus",
+						"name": "status",
+						"type": "uint8"
+					}
+				],
+				"name": "addFlight",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/artifacts/seeder.sol": "Calculator"
+		},
+		"evmVersion": "london",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/artifacts/seeder.sol": {
+			"keccak256": "0xaf6e47d46024fb436a4bb8f14a7c7a4dbd7a2dc73a2c0778276d4a0d5a18000d",
+			"license": "UNLICENSED",
+			"urls": [
+				"bzz-raw://9c0ca17753b7c682494909cf7aaba2a40f06d6e8582c7e353f0880f95444fe6a",
+				"dweb:/ipfs/QmWTqjkYqWHW1khaDXoWdLHUcWV9wkyijQjobnS6sdWJHF"
+			]
+		}
+	},
+	"version": 1
+}

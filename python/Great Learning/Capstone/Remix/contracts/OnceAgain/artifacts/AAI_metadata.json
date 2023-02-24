@@ -1,0 +1,332 @@
+{
+	"compiler": {
+		"version": "0.8.17+commit.8df45f5f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "flight_number",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "flight_date",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "departure_city",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "arrival_city",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "departure_time",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "arrival_time",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "departure_timestamp",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "arrival_timestamp",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint8",
+						"name": "cancel_penality_percentage",
+						"type": "uint8"
+					}
+				],
+				"name": "AddFlight",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "flight_number",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "seat_category",
+						"type": "string"
+					},
+					{
+						"internalType": "uint16",
+						"name": "total_seats",
+						"type": "uint16"
+					},
+					{
+						"internalType": "uint256",
+						"name": "seat_price",
+						"type": "uint256"
+					}
+				],
+				"name": "AddFlightSeatDetails",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "code",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "name",
+						"type": "string"
+					},
+					{
+						"internalType": "address",
+						"name": "wallet",
+						"type": "address"
+					}
+				],
+				"name": "RegisterAirline",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "name",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "email",
+						"type": "string"
+					}
+				],
+				"name": "RegisterCustomer",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "wallet",
+						"type": "address"
+					}
+				],
+				"name": "getAirlines",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "wallet",
+						"type": "address"
+					}
+				],
+				"name": "getCustomer",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "flight_number",
+						"type": "string"
+					}
+				],
+				"name": "getFlight",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "number",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "flight_date",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "airline_code",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "departure_city",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "arrival_city",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "departure_time",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "arrival_time",
+						"type": "string"
+					},
+					{
+						"internalType": "uint8",
+						"name": "_cancel_penality_percentage",
+						"type": "uint8"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "flight_number",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "seat_category",
+						"type": "string"
+					}
+				],
+				"name": "getFlightSeatDeatils",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "category",
+						"type": "string"
+					},
+					{
+						"internalType": "uint16",
+						"name": "seats",
+						"type": "uint16"
+					},
+					{
+						"internalType": "uint16",
+						"name": "seats_available",
+						"type": "uint16"
+					},
+					{
+						"internalType": "uint256",
+						"name": "seat_price",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint16",
+						"name": "flight_total_seats",
+						"type": "uint16"
+					},
+					{
+						"internalType": "uint256",
+						"name": "flight_booked_seats",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/OnceAgain/AAI.sol": "AAI"
+		},
+		"evmVersion": "london",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/OnceAgain/AAI.sol": {
+			"keccak256": "0x4bc676acf2695f3454cb5d9ba08d981506892bc750b5584c357418d925279155",
+			"license": "UNLICENSED",
+			"urls": [
+				"bzz-raw://542b6e9de2b10e69c94994a29e06ca8a722e0943a1d09e5607f2c3ad4ad4bd80",
+				"dweb:/ipfs/QmYKeTvAVL824q9N8vVkxCUJVuvEUGkrsVmJy6JZtHw9eL"
+			]
+		},
+		"https://github.com/bokkypoobah/BokkyPooBahsDateTimeLibrary/blob/master/contracts/BokkyPooBahsDateTimeLibrary.sol": {
+			"keccak256": "0xd8dd2fb707fdd435f8335add9d1891eb2c9d7f501672ff4ee82b2f152cdfeeeb",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://f374b9806f048ff28712624c0be02b29a0b72368ff76085f025e5aca6d19c38e",
+				"dweb:/ipfs/QmPTjZD7sT4BbsjT3JsWokmhrrpVMURGCt9pfEABYunuDo"
+			]
+		}
+	},
+	"version": 1
+}

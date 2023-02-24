@@ -1,0 +1,9 @@
+function buyTicket(string memory flight_number, string memory category, uint32 no_of_seats) public payable isCustomer returns(uint32[] memory){
+        // Checking Flight Availability
+        bool status;
+        string memory message;
+        uint price;
+        (status, message, price) = getFlightAvailability(flight_number, category, no_of_seats);
+        require(status==true, "Tickets are not available");
+        
+    }

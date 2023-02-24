@@ -1,0 +1,57 @@
+{
+	"compiler": {
+		"version": "0.8.17+commit.8df45f5f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "AAI_address",
+						"type": "address"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/artifacts/seeder.sol": "seeder"
+		},
+		"evmVersion": "london",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/artifacts/seeder.sol": {
+			"keccak256": "0x1dab750c1e802b8410456c352c3d1cefb729a1396321cbee300343abe21626f7",
+			"license": "UNLICENSED",
+			"urls": [
+				"bzz-raw://a95e963e214e826573267dd1b45dca47e893a7cfe6e02d16cedeb72d1bd1bef8",
+				"dweb:/ipfs/QmccSSDUZ82HtHjG1QVmModRhnwTByi7LXjcHSx1A9uAW3"
+			]
+		}
+	},
+	"version": 1
+}

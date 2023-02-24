@@ -1,0 +1,151 @@
+{
+	"compiler": {
+		"version": "0.8.17+commit.8df45f5f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_initiator",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "_responder",
+						"type": "address"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "_initiator_hash",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint8",
+						"name": "_choice",
+						"type": "uint8"
+					},
+					{
+						"internalType": "string",
+						"name": "_randomStr",
+						"type": "string"
+					}
+				],
+				"name": "addInitiatorChoice",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint8",
+						"name": "_choice",
+						"type": "uint8"
+					},
+					{
+						"internalType": "string",
+						"name": "_randomStr",
+						"type": "string"
+					}
+				],
+				"name": "addResponderChoice",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "_responder_hash",
+						"type": "bytes32"
+					}
+				],
+				"name": "addResponse",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getResult",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					},
+					{
+						"internalType": "enum RPSGame.RPSGameState",
+						"name": "",
+						"type": "uint8"
+					},
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/RPS.sol": "RPSGame"
+		},
+		"evmVersion": "london",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/RPS.sol": {
+			"keccak256": "0xa28172c27c27494978ab9699be7d8564bcfe2c50074fe32624eff2739e173df8",
+			"license": "UNLICENSED",
+			"urls": [
+				"bzz-raw://4f3e941a308fcf51ba2cb63b9a678ea19231dadd1917fa00817f3ad7623e0d4e",
+				"dweb:/ipfs/QmPxJnYnMWQdQKUvhLLJQRGhVUt2xzPd5zS5XeuDMi43ST"
+			]
+		}
+	},
+	"version": 1
+}

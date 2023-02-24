@@ -1,0 +1,79 @@
+{
+	"compiler": {
+		"version": "0.8.17+commit.8df45f5f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"name": "get",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "set",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "aai",
+						"type": "address"
+					}
+				],
+				"name": "setAAIAddress",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/TxOrigin-Deploy.sol": "Deployment"
+		},
+		"evmVersion": "london",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/TxOrigin-Deploy.sol": {
+			"keccak256": "0xc640be9d4af6373a6afe76c21021ee0231b2d269556fe710587bb3cf345988a6",
+			"license": "UNLICENSED",
+			"urls": [
+				"bzz-raw://5eb1f16a0f746a8ba1df0e195ed4cbbe9857793d81aecedaa2cfb76eba8a8af4",
+				"dweb:/ipfs/Qme9FHNU8H19CyPzrmNsrUnvq2ak8PiUVXcTQ3SVwia9GK"
+			]
+		}
+	},
+	"version": 1
+}
