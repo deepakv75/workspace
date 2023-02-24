@@ -56,7 +56,7 @@ mkdir $INFO_FOLDER/run-scripts
 # AAI RPC Run Script
 echo "#!/bin/bash" >> $INFO_FOLDER/run-scripts/aai-rpc.sh
 echo "cd \"/home/ubuntu/$NETWORK/$AAI_RPC\"" >> $INFO_FOLDER/run-scripts/aai-rpc.sh
-echo "geth --networkid $NETWORK_ID --datadir ./data  --syncmode \"full\" --port $AAI_RPC_PORT --allow-insecure-unlock --ipcdisable --http --http.addr \"0.0.0.0\" --http.vhosts \"*\" --http.api \"admin,eth,miner,net,txpool,personal,web3\" --http.corsdomain \"*\" --http.port $AAI_RPC_HTTPRPC_PORT --authrpc.port $AAI_RPC_AUTHRPC_PORT --unlock \"0,1,2,3\" --password password.txt --netrestrict \"\$2\" console" >> $INFO_FOLDER/run-scripts/aai-rpc.sh
+echo "geth --networkid $NETWORK_ID --datadir ./data  --syncmode \"full\" --port $AAI_RPC_PORT --allow-insecure-unlock --ipcdisable --http --http.addr \"0.0.0.0\" --http.vhosts \"*\" --http.api \"admin,eth,miner,net,txpool,personal,web3\" --http.corsdomain \"*\" --http.port $AAI_RPC_HTTPRPC_PORT --authrpc.port $AAI_RPC_AUTHRPC_PORT --unlock \"0\" --password password.txt --netrestrict \"\$2\" console" >> $INFO_FOLDER/run-scripts/aai-rpc.sh
 
 # Miner1 Run Script
 echo "#!/bin/bash" >> $INFO_FOLDER/run-scripts/miner1.sh
@@ -71,4 +71,4 @@ echo "geth --networkid $NETWORK_ID --datadir ./data  --syncmode \"full\" --port 
 # Customer RPC Run Script
 echo "#!/bin/bash" >> $INFO_FOLDER/run-scripts/customer-rpc.sh
 echo "cd \"/home/ubuntu/$NETWORK/$CUSTOMER_RPC\"" >> $INFO_FOLDER/run-scripts/customer-rpc.sh
-echo "geth --networkid $NETWORK_ID --datadir ./data  --syncmode \"full\" --port $CUSTOMER_RPC_PORT --bootnodes \"$ENODE\" --allow-insecure-unlock --ipcdisable --http --http.addr \"0.0.0.0\" --http.vhosts \"*\" --http.api \"admin,eth,miner,net,txpool,personal,web3\" --http.corsdomain \"*\" --http.port $CUSTOMER_RPC_HTTPRPC_PORT --authrpc.port $CUSTOMER_RPC_AUTHRPC_PORT --unlock \"0,1,2,3,4,5\" --password password.txt --netrestrict \"\$2\" console" >> $INFO_FOLDER/run-scripts/customer-rpc.sh
+echo "geth --networkid $NETWORK_ID --datadir ./data  --syncmode \"full\" --port $CUSTOMER_RPC_PORT --bootnodes \"$ENODE\" --allow-insecure-unlock --ipcdisable --http --http.addr \"0.0.0.0\" --http.vhosts \"*\" --http.api \"admin,eth,miner,net,txpool,personal,web3\" --http.corsdomain \"*\" --http.port $CUSTOMER_RPC_HTTPRPC_PORT --authrpc.port $CUSTOMER_RPC_AUTHRPC_PORT --unlock \"0\" --password password.txt --netrestrict \"\$2\" console" >> $INFO_FOLDER/run-scripts/customer-rpc.sh

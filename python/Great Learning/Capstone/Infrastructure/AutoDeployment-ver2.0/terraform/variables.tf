@@ -1,25 +1,25 @@
 variable "VPCId" {
   description = "Default VPC Id"
   type        = string
-  default     = "vpc-0fdcc2736719f0bc2"
+  default     = "vpc-0ea9159792d342269"
 }
 
 variable "SubnetId" {
   description = "Default Subnet Id"
   type        = string
-  default     = "subnet-0ea5c75ac0a0f4bcc"
+  default     = "subnet-0f9100e7b17f8a8f5"
 }
 
 variable "InstanceAMI" {
   description = "EC2 instance AMI"
   type        = string
-  default     = "ami-0f8ca728008ff5af4"
+  default     = "ami-0557a15b87f6559cf"
 }
 
 variable "InstanceType" {
   description = "EC2 server instance type"
   type        = string
-  default     = "t2.small"
+  default     = "t2.micro"
 }
 
 variable "TagKey" {

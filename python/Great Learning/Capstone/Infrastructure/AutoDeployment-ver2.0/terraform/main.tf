@@ -1,6 +1,6 @@
 provider "aws" {
-  region  = "ap-south-1"
-  profile = "carzso"
+  region  = "us-east-1"
+  profile = "capstone"
 }
 
 resource "null_resource" "geth-prepare" {
