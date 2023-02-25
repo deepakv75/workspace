@@ -850,7 +850,7 @@ contract AAI{
      *  @dev BusinessRule-4 - Can claim refund, 24 after the revised departure time
      *  @dev BusinessRule-5 - If flight is cancelled by airline than customer should get a full refund
      *  @dev BusinessRule-6 - If flight is delay than customer should get refund minus delay penalty as per delay penality slot defined by AAI
-     *  @dev BusinessRule-7 - If flight is landed but delay in arrival time more than 30 mins then would be treated as cancel (SET BY US)
+     *  @dev BusinessRule-7 - If flight is landed but delay in arrival time more than 30 mins then would be treated as cancel (SET BY US) - removed 
      *  @dev BusinessRule-8 - If status is not updated by airline within 24 hours of departure time then would be treated as full return to customer
      *
      *  @dev ForTesting - For testing setting current_time to Wednesday, 15 February 2023 09:30:20
@@ -868,7 +868,7 @@ contract AAI{
         uint flight_id = FlightSeats[flight_seat_id].flight_id;
         uint flight_route_id = Flights[flight_id].flight_route_id;
         //uint current_time = block.timestamp;
-        uint current_timestamp = 1676453420; // Wednesday, 15 February 2023 09:30:20
+        uint current_timestamp = 1676449800; // Wednesday, 15 February 2023 08:30:20
         uint revised_departure_timestamp = Flights[flight_id].revised_departure_timestamp;
         // checking claim refunct 24 hours after revised departure time
         require((revised_departure_timestamp + 24 hours) < current_timestamp, "Claim Refund, 24 hours after revised departure time");
@@ -891,8 +891,6 @@ contract AAI{
                 delay_penalty_percentage = delay_penalty_slots.delay_more_than_4hours;
             else if(actual_arrival_timestamp <= (arrival_timestamp + 2 hours))
                 delay_penalty_percentage = delay_penalty_slots.delay_more_than_2hours;
-            else if(actual_arrival_timestamp <= (arrival_timestamp + 30 minutes))
-                delay_penalty_percentage = FlightRoutes[flight_route_id].delay_penalty_percentage; 
             //uint delay_penalty_percentage = FlightRoutes[flight_route_id].delay_penalty_percentage;
             address airline_address = Airlines[FlightRoutes[flight_route_id].airline_id].wallet;
             uint penalty = _ticket.seat_price * delay_penalty_percentage/100;

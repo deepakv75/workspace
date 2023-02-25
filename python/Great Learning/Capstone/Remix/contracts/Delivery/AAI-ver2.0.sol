@@ -75,13 +75,13 @@ contract AAI{
     }
 
     //  Customer Email to Customer unique key (primary key) map - for quick access of Customer data by its email
-    mapping(string => uint) CustomerEmailMap; // ['deepakv75@gmail.com'] => CustomerCounter
+    mapping(string => uint) public CustomerEmailMap; // ['deepakv75@gmail.com'] => CustomerCounter
 
     //  Customer Address to Customer unqiue key (primary key) map - for quick access of Customer data by its address
-    mapping(address => uint)  CustomerAddressMap; // [address] => CustomerCounter
+    mapping(address => uint)  public CustomerAddressMap; // [address] => CustomerCounter
 
     //  Customer unquie key to Customer struct object map - for stroing all the customers
-    mapping(uint => Customer)  Customers; // CustomerCounter => Customer
+    mapping(uint => Customer)  public Customers; // CustomerCounter => Customer
 
     //  Customer event emits when Customer Register
     event CustomerRegistered(uint customer_id,string name, string email); 
@@ -100,13 +100,13 @@ contract AAI{
     }
     
     //  Airline Code to Airline unique key (primary key) map - for quick access of Airline data by its Code
-    mapping(string => uint) AirlineCodeMap; // ['6E'] => AirlineCounter
+    mapping(string => uint) public AirlineCodeMap; // ['6E'] => AirlineCounter
    
     //  Airline Address to Airline unique key (primary key) map - for quikc access of Airline data by its Address
-    mapping(address => uint) AirlineAddressMap; // [address] => AirlineCounter
+    mapping(address => uint) public AirlineAddressMap; // [address] => AirlineCounter
     
     //  Airline unique key (primary key) to Airline struct Object map - to store data for all the Airlines 
-    mapping(uint => Airline)  Airlines; // '1' => Airline
+    mapping(uint => Airline) public Airlines; // '1' => Airline
 
     //  Airline event emits when Airline successfully register
     event AirlineRegistered(uint airline_id, string code, string name); 
@@ -139,7 +139,7 @@ contract AAI{
     }
 
     //  FlightRoute unquie key to FlightRoute struct object map - for stroing all the FlightRoutes
-    mapping(uint => FlightRoute) FlightRoutes;
+    mapping(uint => FlightRoute) public FlightRoutes;
 
     // FlightRoute event emits when FlightRoute added 
     event FlightRouteAdded(uint flight_route_id, string number, string airline_code, string departure_city, string arrival_city); // emit when Flight Added
@@ -165,7 +165,7 @@ contract AAI{
     }
 
     //  Flight unquie key to Flight struct object map - for stroing all the Flights
-    mapping(uint => Flight) Flights;
+    mapping(uint => Flight) public Flights;
 
     // Flight event emits when Fligh added 
     event FlightAdded(uint flight_id, string number, string airline_code, string date); // emit when Flight Added Date Wise
@@ -186,7 +186,7 @@ contract AAI{
     }
 
     //  FlightSeat unquie key to FlightSeat struct object map - for stroing all the FlightSeats
-    mapping(uint => FlightSeat) FlightSeats;
+    mapping(uint => FlightSeat) public FlightSeats;
 
     //  FlightSeat event emits when FlighSeat added 
     event FlightSeatsAdded(uint flight_seat_id, string flight_number, string flight_date, string seat_category, uint16 total_seats, uint price); // emit when Flight Seats Added
@@ -217,7 +217,7 @@ contract AAI{
     }
 
     //  Ticket confirmation id to Ticket struct object map - for stroing all the Tickets
-    mapping(uint32 => Ticket)  Tickets;
+    mapping(uint32 => Ticket)  public Tickets;
 
     //  Ticket event emits when Ticket issued 
     event TicketIssued(uint32 confirmation_id, string flight_number, string flight_date, string seat_category, string departure_time, string arrival_time, uint price); // emit when Ticket Issued
@@ -786,7 +786,7 @@ contract AAI{
         uint flight_id = FlightSeats[flight_seat_id].flight_id;
         uint flight_route_id = Flights[flight_id].flight_route_id;
         //uint current_time = block.timestamp;
-        uint current_timestamp = 1676453420; // Wednesday, 15 February 2023 09:30:20
+        uint current_timestamp = 1676449800; // Wednesday, 15 February 2023 08:30:20
         uint revised_departure_timestamp = Flights[flight_id].revised_departure_timestamp;
         // checking claim refunct 24 hours after revised departure time
         require((revised_departure_timestamp + 24 hours) < current_timestamp, "Claim Refund, 24 hours after revised departure time");
@@ -797,7 +797,7 @@ contract AAI{
             payable(_ticket.customer).transfer(_ticket.seat_price);
 
         }
-        else if(_ticket.status == TicketStatus.DELAYED || (_ticket.status == TicketStatus.COMPLETED && actual_arrival_timestamp < (arrival_timestamp + 30 minutes))){
+        else if(_ticket.status == TicketStatus.DELAYED || (_ticket.status == TicketStatus.COMPLETED && actual_arrival_timestamp > (arrival_timestamp + 30 minutes))){
             // more then 30 mins delay in arrival treated as refund also
             uint delay_penalty_percentage = FlightRoutes[flight_route_id].delay_penalty_percentage;
             address airline_address = Airlines[FlightRoutes[flight_route_id].airline_id].wallet;
