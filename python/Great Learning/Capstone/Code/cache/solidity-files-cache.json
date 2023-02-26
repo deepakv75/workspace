@@ -1,15 +1,50 @@
 {
   "_format": "hh-sol-cache-2",
   "files": {
-    "/Users/deepak/workspace/python/Great Learning/Capstone/Code/contracts/AAI.sol": {
-      "lastModificationDate": 1676514485807,
-      "contentHash": "7910e74c159fd47b9a0c6858ad575837",
-      "sourceName": "contracts/AAI.sol",
+    "/Users/deepak/workspace/python/Great Learning/Capstone/Code/contracts/AAI-ver2.0-Advance.sol": {
+      "lastModificationDate": 1677386958835,
+      "contentHash": "f579ef0478438bdc36a1979058c65f7e",
+      "sourceName": "contracts/AAI-ver2.0-Advance.sol",
       "solcConfig": {
         "version": "0.8.17",
         "settings": {
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
+            "runs": 200
+          },
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.17"
+      ],
+      "artifacts": [
+        "AAIAdvance"
+      ]
+    },
+    "/Users/deepak/workspace/python/Great Learning/Capstone/Code/contracts/AAI-ver2.0.sol": {
+      "lastModificationDate": 1677386065112,
+      "contentHash": "ab0195efa094ed7dc061cb246fa6b4a3",
+      "sourceName": "contracts/AAI-ver2.0.sol",
+      "solcConfig": {
+        "version": "0.8.17",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
             "runs": 200
           },
           "outputSelection": {
