@@ -1,19 +1,19 @@
 variable "VPCId" {
   description = "Default VPC Id"
   type        = string
-  default     = "vpc-0ea9159792d342269"
+  default     = "vpc-0fdcc2736719f0bc2"
 }
 
 variable "SubnetId" {
   description = "Default Subnet Id"
   type        = string
-  default     = "subnet-0f9100e7b17f8a8f5"
+  default     = "subnet-0ea5c75ac0a0f4bcc"
 }
 
 variable "InstanceAMI" {
   description = "EC2 instance AMI"
   type        = string
-  default     = "ami-0557a15b87f6559cf"
+  default     = "ami-0f8ca728008ff5af4"
 }
 
 variable "InstanceType" {
@@ -43,7 +43,7 @@ variable "KeyName" {
 variable "ElasticIPs" {
   description = "Allow Elastic IP's or not"
   type        = string
-  default     = false
+  default     = true
 }
 
 variable "ElasticIpForAAI-RPC" {
@@ -55,7 +55,19 @@ variable "ElasticIpForAAI-RPC" {
 variable "ElasticIpForCustomer-RPC" {
   description = "Elastic IP Allocation ID for Customer-RPC"
   type        = string
-  default     = "13.234.210.207"
+  default     = "13.126.184.66"
+}
+
+variable "ElasticIpForMiner-1" {
+  description = "Elastic IP Allocation ID for Customer-RPC"
+  type        = string
+  default     = "3.7.26.147"
+}
+
+variable "ElasticIpForMiner-2" {
+  description = "Elastic IP Allocation ID for Customer-RPC"
+  type        = string
+  default     = "65.1.179.173"
 }
 
 variable "Network" {

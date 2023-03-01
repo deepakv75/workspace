@@ -1,6 +1,6 @@
 provider "aws" {
-  region  = "us-east-1"
-  profile = "capstone"
+  region  = "ap-south-1"
+  profile = "carzso"
 }
 
 resource "null_resource" "geth-prepare" {
@@ -260,6 +260,18 @@ resource "aws_instance" "Miner1" {
   ]
 }
 
+
+data "aws_eip" "ElasticIpAllocationForMiner-1" {
+  count = var.ElasticIPs ? 1 : 0
+  public_ip = var.ElasticIpForMiner-1
+}
+
+resource "aws_eip_association" "Miner-1-ElasticIP" {
+  count = var.ElasticIPs ? 1 : 0
+  instance_id   = aws_instance.Miner1.id
+  allocation_id = data.aws_eip.ElasticIpAllocationForMiner-1[count.index].id
+}
+
 resource "aws_instance" "Miner2" {
   ami           = var.InstanceAMI
   instance_type = var.InstanceType
@@ -311,7 +323,16 @@ resource "aws_instance" "Miner2" {
   ]
 }
 
+data "aws_eip" "ElasticIpAllocationForMiner-2" {
+  count = var.ElasticIPs ? 1 : 0
+  public_ip = var.ElasticIpForMiner-2
+}
 
+resource "aws_eip_association" "Miner-2-ElasticIP" {
+  count = var.ElasticIPs ? 1 : 0
+  instance_id   = aws_instance.Miner2.id
+  allocation_id = data.aws_eip.ElasticIpAllocationForMiner-2[count.index].id
+}
 
 resource "aws_instance" "Customer-RPC" {
   ami           = var.InstanceAMI

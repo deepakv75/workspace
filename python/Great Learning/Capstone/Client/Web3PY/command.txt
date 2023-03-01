@@ -1,0 +1,61 @@
+
+
+Errors - Learning
+
+Problem :
+raise ExtraDataLengthError(
+web3.exceptions.ExtraDataLengthError: The field extraData is 97 bytes, but should be 32. It is quite likely that you are connected to a POA chain. Refer to http://web3py.readthedocs.io/en/stable/middleware.html#geth-style-proof-of-authority for more details. The full extraData is: HexBytes('0xd983010a1a846765746888676f312e31392e338664617277696e0000000000007419a21493ce77a21459a74600957dd700c0c3aae6da665110cb8cc7ac6da74a655f7fcbde260e08ff5c5c7aa29d380fa4ed3deb083e8a3e18e2d550b26233d701')
+
+Solution:
+Add this line because it a geth POA
+w3.middleware_onion.inject(geth_poa_middleware, layer=0)
+
+Learning
+========
+
+1. Hosted Accounts 
+    - Private GETH network also act as a wallet for these Accounts
+    - To access these accounts, accounts needs to unlock with personal.unlockAccount or --unlock switch in geth
+    - From Web3.py you can unlock the account by w3.geth.personal.unlock_account which intern call geth personal.unlockAccount
+    - In case of hosted account transactions signing performed by the geth wallet internally, if you not send the signed transaction then geth signed it automatically
+2. Locaal Accounts
+    - In case if you have a UTC and password, you can get the password
+    - You can also load the UTC in Metamask and access the metamask window.ethereum ingestor
+    _ In this case we need to sign the tranactions ourseleves in the code coz GETH have no clue about the primarykey, so even if your account is hosted account and it's unlock you can use
+    signing process to perform task
+
+***** At the end of GETH either get wallet sign or you sign, whether account unlock or locked, Ethereum network will also receive the signed transaction, no tranactions which is not signed will not be entertain
+
+3. Deploying the contracts
+    - For deploying the contract you need to install py-solcx compilier
+    - Once installed the max version it suppors 0.8.0, so if you are compiling beyound 0.8.0 it will give a Errors
+    - You can use the settings 'optimezer' with 200 runs to optimize the excess code
+    - Once compiled json file would be made, take out abi and bytecode object to deploy the contract
+    - Use contract constuctor function to deploy the contract
+    - After successful deployment you will get contract address which can be use to call the contract functions
+
+**** Calcuating gas fee not required or not mandatory to be calculated before sending the signed tranactions to the network
+
+
+https://coinsbench.com/how-to-deploy-and-interact-with-solidity-contracts-with-python-and-ganache-be63334323e6
+
+https://github.com/khabdrick/beginner-solidity-python
+
+https://github.com/ethereum/web3.py/issues/2145
+
+https://community.infura.io/t/web3-py-how-to-send-eip-1559-transactions-eth-erc-20-tokens/5115
+
+https://sesamedisk.com/smart-contracts-in-python-complete-guide/
+
+https://blog.logrocket.com/web3-py-tutorial-guide-ethereum-blockchain-development-with-python/
+
+https://www.dappuniversity.com/articles/web3-py-intro
+
+https://coinsbench.com/interaction-with-smart-contract-on-csc-using-web3-py-167bc4b5cefd
+
+https://leftasexercise.com/2021/08/22/using-web3-py-to-interact-with-a-smart-contract/
+
+https://cryptomarketpool.com/getting-started-with-python-and-web3-py/
+
+https://web3py.readthedocs.io/en/v5/index.html
+
