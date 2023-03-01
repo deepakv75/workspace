@@ -18,8 +18,8 @@ Learning
     - To access these accounts, accounts needs to unlock with personal.unlockAccount or --unlock switch in geth
     - From Web3.py you can unlock the account by w3.geth.personal.unlock_account which intern call geth personal.unlockAccount
     - In case of hosted account transactions signing performed by the geth wallet internally, if you not send the signed transaction then geth signed it automatically
-2. Locaal Accounts
-    - In case if you have a UTC and password, you can get the password
+2. Local Accounts
+    - In case if you have a UTC and password, you can get the primary key
     - You can also load the UTC in Metamask and access the metamask window.ethereum ingestor
     _ In this case we need to sign the tranactions ourseleves in the code coz GETH have no clue about the primarykey, so even if your account is hosted account and it's unlock you can use
     signing process to perform task

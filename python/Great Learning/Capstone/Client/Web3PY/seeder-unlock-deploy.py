@@ -5,7 +5,7 @@ from web3.middleware import geth_poa_middleware
 from web3.exceptions import ContractLogicError
 
 # Connecting to the network
-w3 = Web3(Web3.HTTPProvider('http://13.126.39.6:8545'))
+w3 = Web3(Web3.HTTPProvider('http://127.0.0.1:8545'))
 w3.middleware_onion.inject(geth_poa_middleware, layer=0)
 print(w3.isConnected())
 
