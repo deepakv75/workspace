@@ -1,0 +1,32 @@
+https://ethereum.stackexchange.com/questions/143687/difference-between-provider-sendtransaction-vs-signer-sendtransaction
+
+https://ethereum.stackexchange.com/questions/87683/trying-to-send-a-transaction-with-ethers-js
+
+https://ethereum.stackexchange.com/questions/142121/how-to-sign-with-raw-transaction-data-ethersjs-infura
+
+https://coinsbench.com/estimate-transaction-gas-with-ethers-js-and-eip-1559-4f87d8244cbf
+
+https://javascript.plainenglish.io/complete-guide-for-reading-file-in-nodejs-3cf6b3d0b2f4
+
+https://andy-carter.com/blog/variable-scope-in-modern-javascript
+
+
+
+
+VERY Import Link for EIP - 1559 (TYPE-2 transaction)
+https://github.com/ethereum/go-ethereum/issues/24661
+
+https://github.com/ethers-io/ethers.js/discussions/2268
+
+
+async function main() {
+
+}
+
+or 
+
+main = async () =>{
+
+}
+
+or

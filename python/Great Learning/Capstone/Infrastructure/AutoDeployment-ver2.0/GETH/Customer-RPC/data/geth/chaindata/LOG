@@ -1,8 +1,8 @@
-=============== Feb 28, 2023 (IST) ===============
-20:54:58.092322 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
-20:54:58.104651 db@open opening
-20:54:58.105248 version@stat F·[] S·0B[] Sc·[]
-20:54:58.112915 db@janitor F·2 G·0
-20:54:58.112948 db@open done T·8.2655ms
-20:54:58.174074 db@close closing
-20:54:58.174155 db@close done T·80.958µs
+=============== Mar 4, 2023 (IST) ===============
+15:21:48.483145 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+15:21:48.497368 db@open opening
+15:21:48.498229 version@stat F·[] S·0B[] Sc·[]
+15:21:48.501804 db@janitor F·2 G·0
+15:21:48.501823 db@open done T·4.428542ms
+15:21:48.550124 db@close closing
+15:21:48.550178 db@close done T·54.083µs
