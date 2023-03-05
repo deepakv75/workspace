@@ -527,6 +527,19 @@
 	},
 	{
 		"inputs": [],
+		"name": "GetAAIBalance",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "Balance",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [],
 		"name": "GetAllFlightRoutes",
 		"outputs": [
 			{

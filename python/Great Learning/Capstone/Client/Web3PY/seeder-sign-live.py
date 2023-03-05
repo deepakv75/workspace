@@ -29,7 +29,7 @@ srimathi_address = Web3.toChecksumAddress('0x8404F1A6654fa8C567a2138d2Ce0234f902
 abhinay_address = Web3.toChecksumAddress('0x7706b51CF2f7d2Cf43b3844838d26473a9Bc785A')
 jipsy_address = Web3.toChecksumAddress('0xD4D165dEC45406FC15e1E5692545F2aF9760eb45')
 # AAI Contract Addres
-contract_address = Web3.toChecksumAddress('0x0d0a2C94D514F58a56170C8dfd8F847f754b4245')
+contract_address = Web3.toChecksumAddress('0xe3f42f24910e441e4c4C28c2B2Dd9C8c7e24bDA0')
 
 try:
 
