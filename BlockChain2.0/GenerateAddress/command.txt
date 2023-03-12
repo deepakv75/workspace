@@ -1,0 +1,37 @@
+Ethereum 
+
+https://www.quicknode.com/guides/ethereum-development/wallets/how-to-generate-a-new-ethereum-address-in-python/
+
+1. Generate a random private key of (64 (hex) characters / 256 bits / 32 bytes) 
+2. A Public key is derived from the private key (128 (hex) characters / 512 bits / 64 bytes) using Elliptic Curve Digital Signature Algorithm (ECDSA)
+3. Then Keccak-256 hash function is applied on (128 characters / 64 bytes) public key, which gives out a  (64 characters / 32 bytes) hash string, the last 40 characters / 20 bytes when prefixed with 0x is the Ethereum address.
+
+https://www.arthurkoziel.com/generating-ethereum-addresses-in-python/
+
+https://github.com/pcaversaccio/ethereum-key-generation-python
+
+https://www.rareskills.io/post/generate-ethereum-address-from-private-key-python
+
+https://medium.com/free-code-camp/how-to-create-an-ethereum-wallet-address-from-a-private-key-ae72b0eee27b
+
+https://www.freecodecamp.org/news/how-to-create-an-ethereum-wallet-address-from-a-private-key-ae72b0eee27b/
+
+
+https://betterprogramming.pub/understanding-ethereum-cryptography-3ef7429eddce
+
+bitcoin
+
+https://medium.com/coinmonks/bitcoin-address-generation-on-python-e267df5ff3a3
+
+https://medium.com/@kootsZhin/step-by-step-guide-to-getting-bitcoin-address-from-private-key-in-python-7ec15072b71b
+
+https://medium.com/coinmonks/bitcoin-address-generation-on-python-e267df5ff3a3
+
+https://iq.opengenus.org/generating-wallet-address-from-private-key/
+
+https://betterprogramming.pub/understanding-ethereum-cryptography-3ef7429eddce
+
+
+Important
+
+https://ethereum.stackexchange.com/questions/38321/what-the-difference-between-bitcoin-and-ethereum-private-public-keys-and-address

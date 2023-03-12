@@ -19,7 +19,7 @@ srimathi_address = ethers.utils.getAddress('0x8404F1A6654fa8C567a2138d2Ce0234f90
 abhinay_address = ethers.utils.getAddress('0x7706b51CF2f7d2Cf43b3844838d26473a9Bc785A')
 jipsy_address = ethers.utils.getAddress('0xD4D165dEC45406FC15e1E5692545F2aF9760eb45')
 // AAI Contract Addres
-contract_address = ethers.utils.getAddress('0x0be34a118A532358245D9E276f3D3804f872178b')
+contract_address = ethers.utils.getAddress('0x47Fb03235BeA0164811D21646F8783dA3678dFc8')
 
 var aai_contract;
 

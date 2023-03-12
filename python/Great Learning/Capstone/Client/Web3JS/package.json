@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@ethereumjs/tx": "^4.1.1",
+    "web3": "^1.8.2"
+  }
+}
