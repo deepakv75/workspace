@@ -14,3 +14,42 @@
 06:40:27.069459 version@stat F·[1] S·181B[181B] Sc·[0.25]
 06:40:27.091538 db@janitor F·3 G·0
 06:40:27.091554 db@open done T·27.674125ms
+=============== Mar 13, 2023 (IST) ===============
+07:43:37.568521 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+07:43:37.569023 version@stat F·[1] S·181B[181B] Sc·[0.25]
+07:43:37.569039 db@open opening
+07:43:37.569084 journal@recovery F·1
+07:43:37.569706 journal@recovery recovering @3
+07:43:37.573938 memdb@flush created L0@5 N·1 S·162B "loc..seq,v4":"loc..seq,v4"
+07:43:37.574448 version@stat F·[2] S·343B[343B] Sc·[0.50]
+07:43:37.594153 db@janitor F·4 G·0
+07:43:37.594324 db@open done T·25.279375ms
+=============== Mar 13, 2023 (IST) ===============
+09:54:10.808066 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+09:54:10.808377 version@stat F·[2] S·343B[343B] Sc·[0.50]
+09:54:10.808393 db@open opening
+09:54:10.808443 journal@recovery F·1
+09:54:10.810800 journal@recovery recovering @6
+09:54:10.816252 memdb@flush created L0@8 N·1 S·162B "loc..seq,v6":"loc..seq,v6"
+09:54:10.816960 version@stat F·[3] S·505B[505B] Sc·[0.75]
+09:54:10.840667 db@janitor F·5 G·0
+09:54:10.840736 db@open done T·32.336458ms
+09:54:49.422963 db@close closing
+09:54:49.423140 db@close done T·176.208µs
+=============== Mar 13, 2023 (IST) ===============
+09:54:53.121097 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+09:54:53.121399 version@stat F·[3] S·505B[505B] Sc·[0.75]
+09:54:53.121421 db@open opening
+09:54:53.121477 journal@recovery F·1
+09:54:53.122021 journal@recovery recovering @9
+09:54:53.125824 memdb@flush created L0@11 N·1 S·162B "loc..seq,v8":"loc..seq,v8"
+09:54:53.126366 version@stat F·[4] S·667B[667B] Sc·[1.00]
+09:54:53.142081 db@janitor F·6 G·0
+09:54:53.142128 db@open done T·20.70075ms
+09:54:53.142147 table@compaction L0·4 -> L1·0 S·667B Q·9
+09:54:53.146857 table@build created L1@14 N·2 S·181B "loc..seq,v8":"version,v1"
+09:54:53.146885 version@stat F·[0 1] S·181B[0B 181B] Sc·[0.00 0.00]
+09:54:53.149887 table@compaction committed F-3 S-486B Ke·0 D·3 T·7.701667ms
+09:54:53.150046 table@remove removed @8
+09:54:53.150222 table@remove removed @5
+09:54:53.150274 table@remove removed @2

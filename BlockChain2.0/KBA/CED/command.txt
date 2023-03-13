@@ -1,0 +1,20 @@
+https://www.freecodecamp.org/news/technical-guide-to-ipfs-decentralized-storage-of-web3/
+
+https://labs.eleks.com/2019/03/ipfs-network-data-replication.html
+
+https://michalzalecki.com/set-up-ipfs-node-on-the-server/
+
+https://michalzalecki.com/set-up-ipfs-node-on-the-server/
+
+https://forum.nkn.org/t/setup-your-own-ipfs-gateway/4903
+
+https://forum.conflux.fun/t/how-to-quickly-build-your-own-ipfs-gateway/16840
+
+https://stackoverflow.com/questions/55569973/js-ipfs-http-client-via-browser-fails-due-to-cors-issuem
+
+ipfs daemon 
+
+Public Api can not show the files uploaded by CLI or ipfs-http-client
+you can only access the files from local gateway
+1. Uplaod file by api (5001)
+2. View file by gateway (8080)

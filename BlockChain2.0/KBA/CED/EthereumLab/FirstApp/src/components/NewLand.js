@@ -37,7 +37,8 @@ export default function NewLand(props) {
   const ethereum = window.ethereum;
   const web3 = props.web3;
 
-  const ipfs = create("https://ipfs.infura.io:5001/api/v0");
+  //const ipfs = create("https://ipfs.infura.io:5001/api/v0");
+  const ipfs = create('/ip4/127.0.0.1/tcp/5001');
 
 
   const [district, setDistrict] = React.useState("");
@@ -89,7 +90,7 @@ export default function NewLand(props) {
     let url;
     try {
       const added = await ipfs.add(file);
-      url = 'https://ipfs.infura.io/ipfs/' + added.path;
+      url = 'http://127.0.0.1:8080/ipfs/' + added.path;
     } catch (error) {
       console.log("Error uploading file: ", error);
     }
