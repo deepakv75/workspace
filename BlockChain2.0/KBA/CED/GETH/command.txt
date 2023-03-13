@@ -6,3 +6,8 @@ eth.sendTransaction({from: "0x6cb4ddc0ab1f7024c8d28585e4b99fd4cc76fab3", to: "0x
 
 personal.unlockAccount("0x1eda9cb9e83fc7624720565e34c94e5d7194e077")
 
+0xCaF66c18549583Ba56045D1530eF1Da5C6EdD871
+
+eth.sendTransaction({from: "0x6cb4ddc0ab1f7024c8d28585e4b99fd4cc76fab3", to: "0xCaF66c18549583Ba56045D1530eF1Da5C6EdD871", value: 1000000000000000000})
+
+eth.sendTransaction({from: eth.accounts[0], to: "0xCaF66c18549583Ba56045D1530eF1Da5C6EdD871", value: 50000000000000000000})

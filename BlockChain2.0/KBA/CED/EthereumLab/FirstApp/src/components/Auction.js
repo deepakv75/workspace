@@ -39,7 +39,11 @@ const Item = styled(Paper)(({ theme }) => ({
   color: theme.palette.text.secondary,
 }));
 
-export default function Auction() {
+export default function Auction(props) {
+  const myContract = props.myContract;
+  const ethereum = window.ethereum;
+  const web3 = props.web3;
+
   useEffect(() => {
     getLandDetails();
     getEventDetails();
@@ -55,31 +59,36 @@ export default function Auction() {
   const [eventDetails, setEventDetails] = useState("");
 
   const getLandDetails = async () => {
-    let land = {
-      surveyNo: "[ Survey No ]",
-      district: "[ District Name ]",
-      taluk: "[ Taluk Name ]",
-      village: "[ Village Name ]",
-      blockNo: "[ Block Number ]",
-      area: "[ Area in ares ]",
-      landValue: "[ Price in wei ]"
+    let land = await myContract.methods.getLandDetails(landId).call();
+    let owner = await myContract.methods.ownerOf(landId).call();
+
+    if (owner.toUpperCase() === ethereum.selectedAddress.toUpperCase()) {
+      setIsOwner(true);
     }
-    setIsOwner(true);
-    setLandDocs("[ Link to Land Documents ]");
+
+    setLandDocs(web3.utils.hexToUtf8(land.documentHash));
     setLandData(land);
   };
 
   const getEventDetails = async () => {
-
-    let eventDetails = [];
-    let newEvent = {
-      key: 1,
-      bidder: "[ Bidder Identity ]",
-      amount: "[ Bid Amount ]",
-    };
-    eventDetails.push(newEvent);
-
-    setEventDetails(eventDetails);
+    myContract.getPastEvents("BidEvent",
+    {
+      filter: { landID: landId },
+      fromBlock: 0,
+      toBlock: "latest",
+    }, async (err, events) => {
+      let eventDetails = [];
+      for (let i = 0; i < events.length; i++) {
+        let newEvent = {
+          key: i,
+          bidder: events[i].returnValues[1],
+          amount: events[i].returnValues[2],
+        };
+        eventDetails.unshift(newEvent);
+      }
+      setEventDetails(eventDetails);
+    }
+  );
 
   };
 
@@ -88,9 +97,15 @@ export default function Auction() {
   };
 
   const bidSubmitHandler = async (event) => {
+    await myContract.methods
+      .bid(landId)
+      .send({ from: ethereum.selectedAddress, value: landPrice });
   };
 
   const acceptBidSubmitHandler = async (event) => {
+    await myContract.methods
+    .acceptBid(landId)
+    .send({ from: ethereum.selectedAddress });
   };
 
   return (

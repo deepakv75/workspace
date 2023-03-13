@@ -11,8 +11,10 @@ import FormGroup from "@mui/material/FormGroup";
 import MarketPlace from "./MarketPlace";
 import { useNavigate } from 'react-router-dom'
 
-export default function HomePage() {
+export default function HomePage(props) {
   const [auth, setAuth] = React.useState(false);
+  
+  const myContract = props.myContract;
 
   const history = useNavigate();
 
@@ -21,7 +23,10 @@ export default function HomePage() {
   };
 
   const handleChange = async (event) => {
-    setAuth(event.target.checked);
+    const ethereum = window.ethereum;
+    await ethereum.request({ method: "eth_requestAccounts" }).then(
+      setAuth(event.target.checked)
+    );    
   };
 
   return (
@@ -57,7 +62,7 @@ export default function HomePage() {
             )}
           </Toolbar>
         </AppBar>
-        <MarketPlace />
+        <MarketPlace myContract={myContract}  />
       </Box>
     </div>
   );

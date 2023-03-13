@@ -5,3 +5,9 @@ npm install @emotion/react @emotion/styled @mui/icons-material @mui/material
 npm install react-scripts
 
 npm install antd
+
+npm i web3
+
+npm i ipfs-http-client
+
+truffle migrate --contracts_build_directory=./src/build

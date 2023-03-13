@@ -16,13 +16,14 @@ contract LandSale is LandRegistration {
 
     function bid(uint256 landID) public payable {
         require(msg.sender != ownerOf(landID));
-        require(BidDetails[landID].bids[msg.sender] + msg.value > BidDetails[landID].highestBid, "cant't bid, make a higher Bid");
+        require(BidDetails[landID].bids[msg.sender] + msg.value > BidDetails[landID].highestBid, "Cant't bid, make a higher Bid.");
         BidDetails[landID].highestBidder = msg.sender;
         BidDetails[landID].bidders.push(msg.sender);
         BidDetails[landID].highestBid =
             BidDetails[landID].bids[msg.sender] +
             msg.value;
         BidDetails[landID].bids[msg.sender] += msg.value;
+        emit BidEvent(landID, BidDetails[landID].highestBidder, BidDetails[landID].highestBid);
     }    
     
     function acceptBid(uint256 landID) public  {
@@ -40,4 +41,6 @@ contract LandSale is LandRegistration {
     fallback () external {
         revert();
     }
+
+    event BidEvent(uint256 indexed landID, address highestBidder, uint256 highestBid);
 }
