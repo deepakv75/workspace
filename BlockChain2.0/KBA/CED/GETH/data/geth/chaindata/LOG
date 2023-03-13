@@ -1,0 +1,28 @@
+=============== Mar 13, 2023 (IST) ===============
+06:39:33.526212 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+06:39:33.547741 db@open opening
+06:39:33.550951 version@stat F·[] S·0B[] Sc·[]
+06:39:33.554789 db@janitor F·2 G·0
+06:39:33.554974 db@open done T·7.2025ms
+06:39:33.595734 db@close closing
+06:39:33.595827 db@close done T·92.875µs
+=============== Mar 13, 2023 (IST) ===============
+06:40:09.697463 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+06:40:09.697966 version@stat F·[] S·0B[] Sc·[]
+06:40:09.697976 db@open opening
+06:40:09.698139 journal@recovery F·1
+06:40:09.700660 journal@recovery recovering @1
+06:40:09.704695 memdb@flush created L0@2 N·13 S·918B "H\xd5\xf9..\a\xfeL,v6":"\x99n\xed..\xf7%\xfc,v2"
+06:40:09.705967 version@stat F·[1] S·918B[918B] Sc·[0.25]
+06:40:09.724977 db@janitor F·3 G·0
+06:40:09.725422 db@open done T·27.437916ms
+=============== Mar 13, 2023 (IST) ===============
+06:40:27.015081 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+06:40:27.015502 version@stat F·[1] S·918B[918B] Sc·[0.25]
+06:40:27.015516 db@open opening
+06:40:27.015904 journal@recovery F·1
+06:40:27.019215 journal@recovery recovering @3
+06:40:27.023339 memdb@flush created L0@5 N·9 S·625B "Dat..ion,v16":"unc..own,v23"
+06:40:27.024353 version@stat F·[2] S·1KiB[1KiB] Sc·[0.50]
+06:40:27.046564 db@janitor F·4 G·0
+06:40:27.046810 db@open done T·31.287166ms

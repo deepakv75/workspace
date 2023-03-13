@@ -1,0 +1,16 @@
+=============== Mar 13, 2023 (IST) ===============
+06:40:09.746332 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+06:40:09.763709 db@open opening
+06:40:09.764794 version@stat F·[] S·0B[] Sc·[]
+06:40:09.773753 db@janitor F·2 G·0
+06:40:09.773777 db@open done T·10.024ms
+=============== Mar 13, 2023 (IST) ===============
+06:40:27.063218 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+06:40:27.063854 version@stat F·[] S·0B[] Sc·[]
+06:40:27.063873 db@open opening
+06:40:27.063924 journal@recovery F·1
+06:40:27.064609 journal@recovery recovering @1
+06:40:27.069026 memdb@flush created L0@2 N·2 S·181B "loc..seq,v2":"version,v1"
+06:40:27.069459 version@stat F·[1] S·181B[181B] Sc·[0.25]
+06:40:27.091538 db@janitor F·3 G·0
+06:40:27.091554 db@open done T·27.674125ms

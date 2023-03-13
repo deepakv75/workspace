@@ -1,0 +1,8 @@
+geth --identity "KBA" --networkid "5777" --datadir "data" --http --http.port "8545" --unlock "0" --http.corsdomain "*" --http.api "miner,eth,net,web3,personal" --allow-insecure-unlock --nodiscover --miner.etherbase "0" console
+
+0x1eda9cb9e83fc7624720565e34c94e5d7194e077
+
+eth.sendTransaction({from: "0x6cb4ddc0ab1f7024c8d28585e4b99fd4cc76fab3", to: "0x1eda9cb9e83fc7624720565e34c94e5d7194e077", value: 1000000000000000000})
+
+personal.unlockAccount("0x1eda9cb9e83fc7624720565e34c94e5d7194e077")
+

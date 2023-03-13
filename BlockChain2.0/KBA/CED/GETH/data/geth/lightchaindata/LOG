@@ -1,0 +1,8 @@
+=============== Mar 13, 2023 (IST) ===============
+06:39:33.596272 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+06:39:33.608731 db@open opening
+06:39:33.609613 version@stat F·[] S·0B[] Sc·[]
+06:39:33.618856 db@janitor F·2 G·0
+06:39:33.618878 db@open done T·10.132875ms
+06:39:33.669348 db@close closing
+06:39:33.669784 db@close done T·435.167µs
