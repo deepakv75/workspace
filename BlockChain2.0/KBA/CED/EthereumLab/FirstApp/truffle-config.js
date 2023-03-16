@@ -44,7 +44,11 @@
 // require('dotenv').config();
 // const { MNEMONIC, PROJECT_ID } = process.env;
 
-// const HDWalletProvider = require('@truffle/hdwallet-provider');
+const HDWalletProvider = require('@truffle/hdwallet-provider');
+const infuraKey = "0c2a484565474fe9a77713da10f7f5c5";
+const mnemonic = "body dwarf funny marriage vital able december kidney ribbon bracket dose hello";
+addressIndex = 0;
+numberOfAddresses = 1;
 
 module.exports = {
   /**
@@ -82,13 +86,13 @@ module.exports = {
     //
     // Useful for deploying to a public network.
     // Note: It's important to wrap the provider as a function to ensure truffle uses a new provider every time.
-    // goerli: {
-    //   provider: () => new HDWalletProvider(MNEMONIC, `https://goerli.infura.io/v3/${PROJECT_ID}`),
-    //   network_id: 5,       // Goerli's id
-    //   confirmations: 2,    // # of confirmations to wait between deployments. (default: 0)
-    //   timeoutBlocks: 200,  // # of blocks before a deployment times out  (minimum/default: 50)
-    //   skipDryRun: true     // Skip dry run before migrations? (default: false for public nets )
-    // },
+      goerli: {
+        provider: () => new HDWalletProvider(mnemonic, `https://goerli.infura.io/v3/0c2a484565474fe9a77713da10f7f5c5`),
+        network_id: 5,       // Goerli's id
+        confirmations: 2,    // # of confirmations to wait between deployments. (default: 0)
+        timeoutBlocks: 200,  // # of blocks before a deployment times out  (minimum/default: 50)
+        skipDryRun: true     // Skip dry run before migrations? (default: false for public nets )
+      },
     //
     // Useful for private networks
     // private: {

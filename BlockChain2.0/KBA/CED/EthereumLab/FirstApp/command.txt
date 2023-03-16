@@ -11,3 +11,5 @@ npm i web3
 npm i ipfs-http-client
 
 truffle migrate --contracts_build_directory=./src/build
+
+truffle migrate --network=goerli --contracts_build_directory=./src/build
