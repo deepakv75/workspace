@@ -1,0 +1,4 @@
+name: ERC721
+plugins:
+  - name: vyper
+

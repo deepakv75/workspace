@@ -1,0 +1,22 @@
+enode://87f1177dcac1163d63906e9c0c04695e1550c7fcc17d36b36e743143d2b0c249c6327a1defd3b4544dba2f468f41d5a46e127a05e289c87c98c11208029b84a5@127.0.0.1:0?discport=30305
+
+
+geth --datadir node1 --port 30306 --bootnodes "enode://87f1177dcac1163d63906e9c0c04695e1550c7fcc17d36b36e743143d2b0c249c6327a1defd3b4544dba2f468f41d5a46e127a05e289c87c98c11208029b84a5@127.0.0.1:0?discport=30305" --networkid 12345 --unlock "0xa5Fb6Ac559e7eb9e790AFC8FCc96b09698E93b23" --password node1/password.txt console
+
+geth --datadir node2 --port 30307 --bootnodes "enode://87f1177dcac1163d63906e9c0c04695e1550c7fcc17d36b36e743143d2b0c249c6327a1defd3b4544dba2f468f41d5a46e127a05e289c87c98c11208029b84a5@127.0.0.1:0?discport=30305" --networkid 12345 --unlock "0x0339160F10622d1a644EE037E104d712E0438B9f" --password node1/password.txt --authrpc.port 8552 console
+
+geth --datadir node1 --port 30306 --bootnodes "enode://54c913ab8006d4546c5e51e8f483eba2be34e60bdd841cb2b137faa60582de53c822b91fbe495921ef7c81e656b41d6ce05d2324f7e8f7ef42817d371bf430a9@127.0.0.1:0?discport=30305" --networkid 12345 --ipcdisable --syncmode "full" --http --allow-insecure-unlock --http.corsdomain "*" --http.port 8546 --authrpc.port 8551 --unlock "0x8a63bD3F0298B845Fc87A478D5497EeeA4675842" --miner.etherbase "0x8a63bD3F0298B845Fc87A478D5497EeeA4675842" --password node1/password.txt console
+
+geth --datadir node2 --port 30307 --bootnodes "enode://54c913ab8006d4546c5e51e8f483eba2be34e60bdd841cb2b137faa60582de53c822b91fbe495921ef7c81e656b41d6ce05d2324f7e8f7ef42817d371bf430a9@127.0.0.1:0?discport=30305" --networkid 12345 --ipcdisable --syncmode "full" --http --allow-insecure-unlock --http.corsdomain "*" --http.port 8547 --authrpc.port 8552 --unlock "0x8075F1e1b3E2f686Abc1A0424E1AF04046981341" --password node1/password.txt console
+
+admin.sleep(10)
+
+eth.sendTransaction({to: '0x8a63bD3F0298B845Fc87A478D5497EeeA4675842',from: eth.accounts[0],value: 25000});
+
+
+
+
+
+geth --networkid 14333 --datadir ./data --bootnodes "enode://d55fd9fe65931a5bf588855bb2b0f972c1471c55b8ec507a9a7449b4711c310b1d29b8c5e1ef5c904f79ffcd4eedf29c1ecf90d54f86ec52f40f3e6c7cdc3e99@127.0.0.1:0?discport=30301" --port 30304 --ipcdisable --syncmode "full" --http --allow-insecure-unlock --http.corsdomain "*" --http.port 8546 --authrpc.port 9552 --unlock "0xB7fc44683b3Edc0fB41D16da8720859f37Bf8b6c" --password password.txt console 
+
+admin.sleepBlocks(1); miner.stop()
