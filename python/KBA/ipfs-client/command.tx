@@ -1,0 +1,60 @@
+0xD1e84508b924C07a115fb1391316d3E86D976729
+0x80CE8337595e4a0C2B515162413F79D5C2a25bC2
+0x8e7Ab7f39551b74ff80147838f44DBEa927f73Cc
+
+
+
+
+geth --networkid 14333 --datadir ./data  --syncmode "full" --port 30301 --allow-insecure-unlock --ipcdisable --http --http.addr "0.0.0.0" --http.vhosts "*" --http.api "admin,eth,miner,net,txpool,personal,web3" --http.corsdomain "*" --http.port 8545 --authrpc.port 8551 --unlock "0,1,2" --password password.txt --mine --miner.etherbase "8e7Ab7f39551b74ff80147838f44DBEa927f73Cc" console
+
+
+curl -X POST -F file=@jaimatadi.jpg "http://127.0.0.1:5001/api/v0/files/write?arg=/dee/jaimatadi.jpg&create=true"
+
+curl -X POST -F file=@hanuman.jpeg "http://127.0.0.1:5001/api/v0/files/write?arg=/dee/hanuman.jpeg&create=true" 
+
+
+curl -X POST "http://127.0.0.1:5001/api/v0/files/stat?arg=/nft2"
+
+curl -X POST "http://13.127.18.45:5001/api/v0/files/mkdir?arg=/nft2"
+
+curl -X POST -F file=@jaimatadi.jpg "http://127.0.0.1:5001/api/v0/add?wrap-with-directory=true"
+
+
+
+
+
+
+
+
+
+1. Prequiste -> EOA (Account - user) 
+2. Fungible Token (Coin) and NFT (Token)
+3. ERC20 (contract address)
+3. ERC721 or ERC1155 NFT (contract address + tokenID)
+
+
+NFT Creation
+
+1. Upload a image (IPFS) -> Infura/Alchemy/FileBase/Moralis (BaaS)
+2. Pin the uploaded -> (Pinata)
+3. CID - of image
+4. Create MetaData Json (Image CID)
+5. Upload Meta.json
+
+NFT (Contract address + TokenID + TokenURI)
+tokenID 
+
+
+Login -> Mint NFT (upload image + name + description + attributes) -> (upload image and create metadata json on ipfs)
+-> NFTCotnract -> Mint(address, tokenURI)
+
+
+1. add (hanuman.jpeg) -> IPFS -> CID
+
+http://afdaf/CID/hanuman.jpeg => http://adfasf/CID
+
+
+
+Contract -> SafeMint(to, URI) -> _safemint() , _setTokenURI() - more gas
+
+Contract -> SafeMint(t0) -> safemint() -> less gas
