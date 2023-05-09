@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # @version 0.3.7
 # @dev Implementation of ERC-721 non-fungible token standard.
 # @author Deepak Verma and PrithwiRaj Basu
@@ -109,7 +110,7 @@ tokenToOwnerIndex: HashMap[uint256, uint256]
 # @dev Address of minter, who can mint a token
 minter: address
 
-baseTokenURI: String[64]
+baseTokenURI: String[256]
 
 # @dev Static list of supported ERC165 interface ids
 SUPPORTED_INTERFACES: constant(bytes4[5]) = [
@@ -127,12 +128,11 @@ SUPPORTED_INTERFACES: constant(bytes4[5]) = [
 ]
 
 @external
-def __init__(_baseURI: String[64]):
+def __init__():
     """
     @dev Contract constructor.
     """
     self.minter = msg.sender
-    self.baseTokenURI = _baseURI
 
 
 @pure
@@ -168,22 +168,6 @@ def _balanceOf(_owner: address) -> uint256:
     """
     assert _owner != empty(address)
     return self.ownerToNFTokenCount[_owner]
-
-@view
-@external
-def totalSupply() -> uint256:
-    """
-    @dev Returns total supply
-    """
-    return self._totalSupply()
-
-@view
-@internal
-def _totalSupply() -> uint256:
-    """
-    @dev Returns total supply
-    """
-    return self.tokenCount - self.burntCount
 
 @view
 @external
@@ -526,12 +510,29 @@ def burn(_tokenId: uint256):
 
 @view
 @external
-def tokenURI(tokenId: uint256) -> String[142]:
+def tokenURI(tokenId: uint256) -> String[334]:
     return concat(self.baseTokenURI, uint2str(tokenId))
 
 @external
-def setBaseURI(_baseURI: String[64]):
+def setBaseURI(_baseURI: String[256]):
     self.baseTokenURI = _baseURI
+
+
+@view
+@external
+def totalSupply() -> uint256:
+    """
+    @dev Returns total supply
+    """
+    return self._totalSupply()
+
+@view
+@internal
+def _totalSupply() -> uint256:
+    """
+    @dev Returns total supply
+    """
+    return self.tokenCount - self.burntCount
 
 
 @view
@@ -563,5 +564,5 @@ def tokenOfOwnerByIndex(_owner: address, _index: uint256) -> uint256:
 
 @view
 @external
-def baseURI() -> String[64]:
+def baseURI() -> String[256]:
     return self.baseTokenURI
