@@ -76,7 +76,7 @@ def listNft(_nftAddress: address, _tokenId: uint256, _price: uint256):
     owner: address = ERC721(_nftAddress).ownerOf(_tokenId)
     assert owner == msg.sender, "Not owner"
     assert _price > 0, "Price must be above 0"
-    assert ERC721(_nftAddress).getApproved(_tokenId) == self, "Not approved for marketplace"
+    assert ERC721(_nftAddress).getApproved(_tokenId) == self or ERC721(_nftAddress).isApprovedForAll(owner, msg.sender), "Not approved for marketplace"
     self.s_listings[_nftAddress][_tokenId] = Listing({price: _price, seller: msg.sender, status: 1})
     log NftListed(msg.sender, _nftAddress, _tokenId, _price)
 
