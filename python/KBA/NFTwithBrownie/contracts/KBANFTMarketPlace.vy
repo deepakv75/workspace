@@ -72,7 +72,7 @@ def listNft(_nftAddress: address, _tokenId: uint256, _price: uint256):
     """
     assert msg.value >= self.listingFee, "MarketPlace: Amount sent is below listingFee"
     listing: Listing = self.s_listings[_nftAddress][_tokenId]
-    assert listing.price <= 0, "Nft already listed"
+    assert listing.status == 0, "Nft already listed"
     owner: address = ERC721(_nftAddress).ownerOf(_tokenId)
     assert owner == msg.sender, "Not owner"
     assert _price > 0, "Price must be above 0"
@@ -91,7 +91,8 @@ def buyNft(_nftAddress: address, _tokenId: uint256):
     Check that the NFT has already been listed
     """
     listing: Listing = self.s_listings[_nftAddress][_tokenId]
-    assert listing.price > 0, "Nft not listed"
+    assert listing.status != 0, "MarketPlace: Listing doesn't exist"
+    assert listing.status == 1, "MarketPlace: Token no longer for sale"
     assert msg.value >= listing.price, "Price not met"
     
     # Pay the seller
@@ -119,7 +120,8 @@ def cancelNftListing(_nftAddress: address, _tokenId: uint256):
     owner: address = ERC721(_nftAddress).ownerOf(_tokenId)
     assert owner == msg.sender, "Not owner"
     listing: Listing = self.s_listings[_nftAddress][_tokenId]
-    assert listing.price > 0, "Nft not listed"
+    assert listing.status != 2, "MarketPlace: Token already sold"
+    assert listing.status == 1, "MarketPlace: Token not for sale (already cancel or doesn't exist)"
     self.s_listings[_nftAddress][_tokenId].status = 3
     log NftCanceled(msg.sender, _nftAddress, _tokenId)
 
@@ -137,7 +139,7 @@ def updateNftListing(_nftAddress: address, _tokenId: uint256, _newPrice: uint256
     owner: address = ERC721(_nftAddress).ownerOf(_tokenId)
     assert owner == msg.sender, "Not owner"
     listing: Listing = self.s_listings[_nftAddress][_tokenId]
-    assert listing.price > 0, "Nft not listed"
+    assert listing.status == 1, "MarketPlace: Token not for sale (already sold, cancel or doesn't exist)"
     assert _newPrice > 0, "Price must be above 0"
     self.s_listings[_nftAddress][_tokenId].price = _newPrice
     log NftListed(msg.sender, _nftAddress, _tokenId, _newPrice)
