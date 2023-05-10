@@ -10,8 +10,7 @@ from vyper.interfaces import ERC721
 struct Listing:
     price: uint256
     seller: address
-    status: uint8 # 0-DOESNT EXIST, 1-OPEN, 2-SOLD, 3-CANCELED
-
+   
 s_listings: HashMap[address, HashMap[uint256, Listing]]
 
 # @dev Address of owner of the market place
@@ -72,12 +71,12 @@ def listNft(_nftAddress: address, _tokenId: uint256, _price: uint256):
     """
     assert msg.value >= self.listingFee, "MarketPlace: Amount sent is below listingFee"
     listing: Listing = self.s_listings[_nftAddress][_tokenId]
-    assert listing.status == 0, "Nft already listed"
+    assert listing.price <= 0, "Nft already listed"
     owner: address = ERC721(_nftAddress).ownerOf(_tokenId)
     assert owner == msg.sender, "Not owner"
     assert _price > 0, "Price must be above 0"
-    assert ERC721(_nftAddress).getApproved(_tokenId) == self or ERC721(_nftAddress).isApprovedForAll(owner, msg.sender), "Not approved for marketplace"
-    self.s_listings[_nftAddress][_tokenId] = Listing({price: _price, seller: msg.sender, status: 1})
+    assert ERC721(_nftAddress).getApproved(_tokenId) == self, "Not approved for marketplace"
+    self.s_listings[_nftAddress][_tokenId] = Listing({price: _price, seller: msg.sender})
     log NftListed(msg.sender, _nftAddress, _tokenId, _price)
 
 @external
@@ -91,8 +90,7 @@ def buyNft(_nftAddress: address, _tokenId: uint256):
     Check that the NFT has already been listed
     """
     listing: Listing = self.s_listings[_nftAddress][_tokenId]
-    assert listing.status != 0, "MarketPlace: Listing doesn't exist"
-    assert listing.status == 1, "MarketPlace: Token no longer for sale"
+    assert listing.price > 0, "Nft not listed"
     assert msg.value >= listing.price, "Price not met"
     
     # Pay the seller
@@ -103,7 +101,7 @@ def buyNft(_nftAddress: address, _tokenId: uint256):
     # Pay the leftover to buyer
     send(msg.sender, msg.value - listing.price)
     
-    self.s_listings[_nftAddress][_tokenId].status = 2
+    self.s_listings[_nftAddress][_tokenId] = Listing({price: 0, seller: empty(address)})
     ERC721(_nftAddress).safeTransferFrom(listing.seller, msg.sender, _tokenId, b"")
     log NftBought(msg.sender, _nftAddress, _tokenId, listing.price)
 
@@ -120,9 +118,8 @@ def cancelNftListing(_nftAddress: address, _tokenId: uint256):
     owner: address = ERC721(_nftAddress).ownerOf(_tokenId)
     assert owner == msg.sender, "Not owner"
     listing: Listing = self.s_listings[_nftAddress][_tokenId]
-    assert listing.status != 2, "MarketPlace: Token already sold"
-    assert listing.status == 1, "MarketPlace: Token not for sale (already cancel or doesn't exist)"
-    self.s_listings[_nftAddress][_tokenId].status = 3
+    assert listing.price > 0, "Nft not listed"
+    self.s_listings[_nftAddress][_tokenId] = Listing({price: 0, seller: empty(address)})
     log NftCanceled(msg.sender, _nftAddress, _tokenId)
 
 @external
@@ -139,10 +136,11 @@ def updateNftListing(_nftAddress: address, _tokenId: uint256, _newPrice: uint256
     owner: address = ERC721(_nftAddress).ownerOf(_tokenId)
     assert owner == msg.sender, "Not owner"
     listing: Listing = self.s_listings[_nftAddress][_tokenId]
-    assert listing.status == 1, "MarketPlace: Token not for sale (already sold, cancel or doesn't exist)"
+    assert listing.price > 0, "Nft not listed"
     assert _newPrice > 0, "Price must be above 0"
     self.s_listings[_nftAddress][_tokenId].price = _newPrice
     log NftListed(msg.sender, _nftAddress, _tokenId, _newPrice)
+
 
 @external
 @view
