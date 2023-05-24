@@ -1,0 +1,24 @@
+{
+  "name": "contracts-upgradeability-transpiler",
+  "version": "0.0.1",
+  "description": "Contracts upgradeability using transpiler",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "compile": "oz compile"
+  },
+  "author": "Igor Yalovoy <igor@openzeppelin.com>",
+  "license": "MIT",
+  "dependencies": {
+    "@openzeppelin/contracts": "^2.4.0",
+    "eslint-config-prettier": "^6.8.0",
+    "eslint-plugin-prettier": "^3.1.2",
+    "fs-extra": "^8.1.0",
+    "lodash.find": "^4.6.0"
+  },
+  "devDependencies": {
+    "@openzeppelin/cli": "^2.6.0",
+    "prettier": "^1.19.1",
+    "prettier-plugin-solidity": "^1.0.0-alpha.35"
+  }
+}

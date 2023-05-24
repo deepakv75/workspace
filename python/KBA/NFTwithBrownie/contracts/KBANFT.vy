@@ -110,7 +110,9 @@ tokenToOwnerIndex: HashMap[uint256, uint256]
 # @dev Address of minter, who can mint a token
 minter: address
 
-baseTokenURI: String[256]
+baseTokenURI: public(String[256])
+
+userName: public(String[100])
 
 # @dev Static list of supported ERC165 interface ids
 SUPPORTED_INTERFACES: constant(bytes4[5]) = [
@@ -133,6 +135,7 @@ def __init__():
     @dev Contract constructor.
     """
     self.minter = msg.sender
+    self.userName ="deeee"
 
 
 @pure
@@ -560,9 +563,3 @@ def tokenOfOwnerByIndex(_owner: address, _index: uint256) -> uint256:
     assert self.ownerToNFTokenIdList[_owner][_index] != 0
 
     return self.ownerToNFTokenIdList[_owner][_index]
-
-
-@view
-@external
-def baseURI() -> String[256]:
-    return self.baseTokenURI

@@ -1,0 +1,17 @@
+{
+  "name": "migrating_legacy_token_opt_in",
+  "version": "0.1.0",
+  "private": true,
+  "author": "Facu Spagnuolo <facu@zeppelin.solutions>",
+  "license": "MIT",
+  "scripts": {
+    "test": "truffle test"
+  },
+  "devDependencies": {
+    "ethereumjs-abi": "^0.6.5",
+    "truffle": "^4.1.7",
+    "openzeppelin-zos": "^1.9.1",
+    "zeppelin-solidity": "^1.8.0",
+    "zos-upgradeability": "git://github.com/zeppelinos/upgradeability-lib.git#68cd61fb48d0e4eec7142241448efa40c395bf33"
+  }
+}
