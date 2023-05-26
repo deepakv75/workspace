@@ -1,0 +1,255 @@
+{% extends 'layouts/base-auth.html' %}
+{% load static %}
+
+{% block content %}
+<section>
+    <div class="container-fluid text-center">
+       <div class="row">
+          <div class="col-12">
+             <img src="{% static 'assets/img/cover.jpg' %}" alt="#" class="img-fluid rounded-lg">
+          </div>
+       </div>
+    </div>
+    <div class="container">
+       <div class="row">
+          <div class="col-12 col-lg-3">
+             <div class="rounded shadow-osahan bg-white card border-0 author-sidebar">
+                <div class="p-4">
+                   <div class="card-body text-center">
+                      <div><img src="{% static 'assets/img/02.jpg' %}" alt="#" class="img-fluid rounded-circle border border-5 border-white mb-3 shadow-sm">
+                      </div>
+                      <h3 class="card-title text-dark fw-bold mb-1">{{ user.username }}</h3>
+                      <p class="card-text text-muted">@{{ user.username }}</p>
+                   </div>
+                   
+                </div>
+                <div class="d-flex justify-content-center border-top border-bottom">
+                   <div class="text-center p-4">
+                      <h5 class="fw-bold mb-0">160</h5>
+                      <div class="text-muted small">Creations</div>
+                   </div>
+                   <div class="border-start"></div>
+                   <div class="text-center p-4">
+                      <h5 class="fw-bold mb-0">59</h5>
+                      <div class="text-muted small">Collection</div>
+                   </div>
+                   
+                </div>
+                <div class="text-center p-4">I make art with the simple goal of giving you something pleasing to look at for a few seconds.</div>
+             </div>
+             <div class="input-group rounded bg-white my-3 shadow-sm overflow-hidden p-2">
+                <input type="text" class="form-control bg-white border-0" value="{{ request.session.address }}" aria-label="Recipient's username" aria-describedby="basic-addon2">
+                <button type="button" class="input-group-text border-0 bg-white text-primary" id="basic-addon2"><i class="bi bi-window-stack"></i></button>
+             </div>
+             <div class="input-group rounded bg-white my-3 shadow-sm overflow-hidden p-2">
+               <div class="text-center p-4">
+                  
+                  <h5 class="text-center fw-bold mb-0">Balance - {{balance}} ETH</h5>
+               </div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-9 ps-lg-5 py-5">
+             <ul class="nav auther-tabs mb-4 gap-3" id="pills-tab" role="tablist">
+                <li class="nav-item" role="presentation">
+                   <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">On sale&nbsp;<span class="text-muted">{{nft_on_sale_count}}</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                   <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">Owned&nbsp;<span class="text-muted">{{owned_count}}</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                   <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">Created&nbsp;<span class="text-muted">{{created_count}}</span></button>
+                </li>                
+                <li class="nav-item" role="presentation">
+                   <button class="nav-link" id="pills-editprofile-tab" data-bs-toggle="pill" data-bs-target="#pills-editprofile" type="button" role="tab" aria-controls="pills-editprofile" aria-selected="false">Edit Profile</button>
+                </li>
+             </ul>
+             <div class="tab-content" id="pills-tabContent">
+                <div class="tab-pane fade show active" id="pills-home" role="tabpanel"
+                   aria-labelledby="pills-home-tab">
+                   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                      <!-- 1st card -->
+                      {% for i in nft_on_sale %}
+                      <div class="col">
+                         <div class="card osahan-item-list p-3 rounded h-100 shadow-osahan bg-white border-0">
+                            <div class="card-header border-0 bg-white p-0 mb-3">
+                               <div class="d-flex justify-content-between">
+                                  <div class="d-flex gap-2 align-items-center">
+                                     <div><img src="{% static 'assets/img/profile-small-1.gif' %}" alt="#"
+                                        class="img-fluid rounded-circle"></div>
+                                     <div class="small fw-bold">{{i.user_nft}}</div>
+                                  </div>
+                                  <div class="like-btn"><a href="#" class="text-decoration-none link-dark"><i class="bi bi-heart-fill"></i></a></div>
+                               </div>
+                            </div>
+                            <img src="{{ i.nft.nft_image.url }}" class="card-img-top rounded-lg"
+                               alt="...">
+                               <div class="card-body fw-bold px-0 pb-0">
+                                 <h5 class="card-title mb-1">{{ i.nft.name }}</h5>                                
+                                 <div class="text-danger">ETH {{ i.price }}</div>
+                              </div>
+                            <a href="{% url 'nft-details' i.nft.id %}" class="stretched-link"></a>
+                         </div>
+                      </div>
+                      {% endfor %}
+                      
+                   </div>
+                </div>
+                <div class="tab-pane fade " id="pills-profile" role="tabpanel"
+                   aria-labelledby="pills-profile-tab">
+                   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                     {% for i in owned %}
+                      <!-- 1st card -->
+                      <div class="col">
+                         <div class="card osahan-item-list p-3 rounded h-100 shadow-osahan bg-white border-0">
+                            <div class="card-header border-0 bg-white p-0 mb-3">
+                               <div class="d-flex justify-content-between">
+                                  <div class="d-flex gap-2 align-items-center">
+                                     <div><img src="{% static 'assets/img/profile-small-1.gif' %}" alt="#"
+                                        class="img-fluid rounded-circle"></div>
+                                     <div class="small fw-bold">{{i.user_nft}}</div>
+                                  </div>
+                                  <div class="like-btn"><a href="#" class="text-decoration-none link-dark"><i class="bi bi-heart-fill"></i></a></div>
+                               </div>
+                            </div>
+                            <img src="{{ i.nft_image.url }}" class="card-img-top rounded-lg"
+                               alt="...">
+                               <div class="card-body fw-bold px-0 pb-0">
+                                 <h5 class="card-title mb-1">{{ i.name }}</h5>                                                                 
+                              </div>
+                            <a href="{% url 'nft-details' i.id %}" class="stretched-link"></a>
+                         </div>
+                      </div>
+                      {% endfor %}                   
+                   </div>
+                      
+                </div>
+                <div class="tab-pane fade" id="pills-contact" role="tabpanel"
+                   aria-labelledby="pills-contact-tab">
+                   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                     {% for i in nft_created %}
+                      <!-- 1st card -->
+                      <div class="col">
+                         <div class="card osahan-item-list p-3 rounded h-100 shadow-osahan bg-white border-0">
+                            <div class="card-header border-0 bg-white p-0 mb-3">
+                               <div class="d-flex justify-content-between">
+                                  <div class="d-flex gap-2 align-items-center">
+                                     <div><img src="{% static 'assets/img/profile-small-1.gif' %}" alt="#"
+                                        class="img-fluid rounded-circle"></div>
+                                     <div class="small fw-bold">{{i.user_nft}}</div>
+                                  </div>
+                                  <div class="like-btn"><a href="#" class="text-decoration-none link-dark"><i class="bi bi-heart-fill"></i></a></div>
+                               </div>
+                            </div>
+                            <img src="{{ i.nft_image.url }}" class="card-img-top rounded-lg"
+                               alt="...">
+                               <div class="card-body fw-bold px-0 pb-0">
+                                 <h5 class="card-title mb-1">{{ i.name }}</h5>                                                                 
+                              </div>
+                            <a href="{% url 'nft-details' i.id %}" class="stretched-link"></a>
+                         </div>
+                      </div>
+                      {% endfor %}       
+                      
+                   </div>
+                   <!-- <div class="my-4">
+                      <nav aria-label="Page navigation example">
+                         <ul class="pagination justify-content-center">
+                            <li class="page-item">
+                               <a class="page-link" href="#" aria-label="Previous">
+                               <span aria-hidden="true">&laquo;</span>
+                               </a>
+                            </li>
+                            <li class="page-item"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item active"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item"><a class="page-link" href="#">...</a></li>
+                            <li class="page-item"><a class="page-link" href="#">8</a></li>
+                            <li class="page-item"><a class="page-link" href="#">9</a></li>
+                            <li class="page-item">
+                               <a class="page-link" href="#" aria-label="Next">
+                               <span aria-hidden="true">&raquo;</span>
+                               </a>
+                            </li>
+                         </ul>
+                      </nav>
+                   </div> -->
+                </div>                
+                <div class="tab-pane fade" id="pills-editprofile" role="tabpanel" aria-labelledby="pills-editprofile-tab">
+                   <div class="rounded shadow-osahan bg-white">
+                      <div class="p-4 border-bottom fw-bold h5 m-0 text-uppercase">Edit profile</div>
+                      <div class="p-4">
+                         <!-- <div class="row">
+                            <div class="col-lg-6 col-12">
+                               <div class="border text-center rounded px-3 py-4">
+                                  <div class="small text-muted mb-3">(256x256) PNG, GIF, WEBP or JPG. Max 5 MB.</div>
+                                  <div><a href="#" class="btn btn-danger rounded-lg px-3"><span><i class="bi bi-cloud-upload"></i></span>&nbsp;Upload avatar</a></div>
+                               </div>
+                            </div>
+                            <div class="col-lg-6 col-12">
+                               <div class="border text-center rounded px-3 py-4">
+                                  <div class="small text-muted mb-3">(1400x250) PNG, GIF, WEBP or JPG. Max 5 MB.</div>
+                                  <div><a href="#" class="btn btn-danger rounded-lg px-3"><span><i class="bi bi-cloud-upload"></i></span>&nbsp;Upload cover</a></div>
+                               </div>
+                            </div>
+                         </div> -->
+                         <div class="my-3">
+                            <form method="post">   
+                              {% csrf_token %}                            
+                               <input type="text" class="form-control" placeholder="Enter Username" aria-describedby="textHelp" id="username" name="username" maxlength="150" value="{{ form.username.value|default_if_none:"" }}" autofocus required>
+                               {% for error in form.username.errors %}
+                                  <small style="color: red">{{ error }}</small>
+                               {% endfor %}
+                               <div class="row my-3">
+                                  <div class="col">                                     
+                                     <input type="text" class="form-control rounded-lg bg-light" placeholder="Enter First Name" aria-describedby="textHelp" id="first_name" name="first_name" maxlength="101" value="{{ form.first_name.value|default_if_none:"" }}" required>
+                                    {% for error in form.first_name.errors %}
+                                       <small style="color: red">{{ error }}</small>
+                                    {% endfor %}
+                                  </div>
+                                  <div class="col">                                     
+                                     <input type="text" class="form-control rounded-lg bg-light" placeholder="Enter Last Name" aria-describedby="textHelp" id="last_name" name="last_name" maxlength="101" value="{{ form.last_name.value|default_if_none:"" }}" required>
+                                    {% for error in form.last_name.errors %}
+                                       <small style="color: red">{{ error }}</small>
+                                    {% endfor %}
+                                  </div>
+                               </div>
+                               <div>
+                                 <input type="email" class="form-control rounded-lg bg-light" placeholder="Enter your email" id="exampleInputEmail1" name="email" value="{{ form.email.value|default_if_none:"" }}" autofocus required>
+                                 {% for error in form.email.errors %}
+                                     <small style="color: red">{{ error }}</small>
+                                 {% endfor %}  
+                               </div>                               
+                               <!-- <div class="my-5">
+                                  <label class="fw-bold h5 mb-3">Edit password</label>
+                                  <div class="row">
+                                     <div class="col">
+                                       <input type="password" class="form-control rounded-lg bg-light" placeholder="Enter your password" id="exampleInputPassword1" name="password1">
+                                       {% for error in form.password1.errors %}
+                                       <small style="color: red">{{ error }}</small>
+                                       {% endfor %}   
+                                     </div>
+                                     <div class="col">
+                                       <input type="password" placeholder="Confirm Password" class="form-control rounded-lg bg-light" id="confirm_password" name="password2">
+                                       {% for error in form.password2.errors %}
+                                           <br/><small style="color: red">{{ error }}</small>
+                                       {% endfor %}    
+                                     </div>
+                                  </div>
+                               </div> -->
+                               <div class="d-grid">                                  
+                                  <button type="submit" class="btn btn-danger rounded-lg fw-bold py-3">Save changes</button>
+                               </div>
+                            </form>
+                         </div>
+                      </div>
+                   </div>
+                </div>
+             </div>
+          </div>
+       </div>
+    </div>
+ </section>
+
+
+
+{% endblock content %}

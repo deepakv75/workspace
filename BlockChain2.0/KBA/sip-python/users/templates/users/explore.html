@@ -1,0 +1,225 @@
+{% extends 'layouts/base-auth.html' %}
+{% load static %}
+
+{% block content %}
+<section class="pt-5 bg-primary">
+    <div class="container py-4 px-5 text-center">
+       <div class="row gx-5 justify-content-center">
+          <div class="col-lg-8">
+             <h1 class="text-white display-5 mb-2 fw-bold">Explore</h1>
+             <p class="lead text-white-50 m-0">Lorem ipsum dolor sit amet.</p>
+          </div>
+       </div>
+    </div>
+    <div class="svg-border-rounded text-light">
+       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144.54 17.34" preserveAspectRatio="none" fill="#f0f2f5">
+          <path d="M144.54,17.34H0V0H144.54ZM0,0S32.36,17.34,72.27,17.34,144.54,0,144.54,0"></path>
+       </svg>
+    </div>
+ </section>
+ <!-- Body -->
+ <section class="py-5">
+    <div class="container py-4">
+       <div class="overflow-hidden shadow-osahan bg-white mb-5 border-radius-five filter-nav-page">
+          <div class="row justify-content-between align-items-center">
+             <div class="col-2">
+                <!-- <select class="form-select rounded-0 border-0 border-end p-3" aria-label="Default select example">
+                   <option selected>All</option>
+                   <option value="1">Verified only</option>
+                   <option value="2">Most followed</option>
+                   <option value="3">Most liked</option>
+                   <option value="4">Best seller</option>
+                </select> -->
+             </div>
+             <div class="col-6 p-3">
+                <ul class="nav explore-tabs mb-0 justify-content-center gap-2" id="pills-tab" role="tablist">
+                   <li class="nav-item" role="presentation">
+                      <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill"
+                         data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home"
+                         aria-selected="true">All</button>
+                   </li>
+                   <li class="nav-item" role="presentation">
+                      <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill"
+                         data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile"
+                         aria-selected="false"><span><i class="bi bi-brush"></i></span>&nbsp;Art</button>
+                   </li>
+                   <li class="nav-item" role="presentation">
+                      <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill"
+                         data-bs-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact"
+                         aria-selected="false"><span><i class="bi bi-controller"></i></span>&nbsp;Game</button>
+                   </li>
+                   <li class="nav-item" role="presentation">
+                      <button class="nav-link" id="pills-photo-tab" data-bs-toggle="pill"
+                         data-bs-target="#pills-photo" type="button" role="tab" aria-controls="pills-photo"
+                         aria-selected="false"><span><i
+                         class="bi bi-camera"></i></span>&nbsp;Photography</button>
+                   </li>
+                   <li class="nav-item" role="presentation">
+                      <button class="nav-link" id="pills-music-tab" data-bs-toggle="pill"
+                         data-bs-target="#pills-music" type="button" role="tab" aria-controls="pills-music"
+                         aria-selected="false"><span><i class="bi bi-music-note"></i></span>&nbsp;Music</button>
+                   </li>
+                </ul>
+             </div>
+             <div class="col-2">
+                <!-- <select class="form-select rounded-0 border-0 border-start p-3" aria-label="Default select example">
+                   <option selected>Sort by:Newest</option>
+                   <option value="1">Sort by:Oldest</option>
+                   <option value="2">Reserve:High to Low</option>
+                   <option value="3">Auction:Ending Soonest</option>
+                </select> -->
+             </div>
+          </div>
+       </div>
+       <div class="row">
+          <div class="col-12">
+             <div class="tab-content" id="pills-tabContent">
+                <div class="tab-pane fade show active" id="pills-home" role="tabpanel"
+                   aria-labelledby="pills-home-tab">
+                   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">                      
+                      <!-- 1st card -->
+                        {% for i in nft_on_sale %}
+                        <div class="col">
+                            <div class="card osahan-item-list p-3 rounded h-100 shadow-osahan bg-white border-0">
+                            <div class="card-header border-0 bg-white p-0 mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <div class="d-flex gap-2 align-items-center">
+                                        <div><img src="{% static 'assets/img/profile-small-1.gif' %}" alt="#" class="img-fluid rounded-circle"></div>
+                                        <div class="small fw-bold">{{ i.user_nft }}</div>
+                                    </div>
+                                    <div class="like-btn"><a href="#" class="text-decoration-none link-dark"><i class="bi bi-heart-fill"></i></a></div>
+                                </div>
+                            </div>
+                            <img src="{{ i.nft.nft_image.url}}" class="card-img-top rounded-lg" alt="...">
+                            <div class="card-body fw-bold px-0 pb-0">
+                                <h5 class="card-title mb-1">{{ i.nft.name }}</h5>                                
+                                <div class="text-danger">ETH {{ i.price }}</div>
+                             </div>
+                            <a href="{% url 'nft-details' i.nft.id %}" class="stretched-link"></a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                   </div>
+                </div>
+                <div class="tab-pane fade" id="pills-profile" role="tabpanel"
+                   aria-labelledby="pills-profile-tab">
+                   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                      <!-- 1st card -->
+                      {% for i in nft_on_sale_art %}
+                      <div class="col">
+                          <div class="card osahan-item-list p-3 rounded h-100 shadow-osahan bg-white border-0">
+                          <div class="card-header border-0 bg-white p-0 mb-3">
+                              <div class="d-flex justify-content-between">
+                                  <div class="d-flex gap-2 align-items-center">
+                                      <div><img src="{% static 'assets/img/profile-small-1.gif' %}" alt="#" class="img-fluid rounded-circle"></div>
+                                      <div class="small fw-bold">{{ i.user_nft }}</div>
+                                  </div>
+                                  <div class="like-btn"><a href="#" class="text-decoration-none link-dark"><i class="bi bi-heart-fill"></i></a></div>
+                              </div>
+                          </div>
+                          <img src="{{ i.nft.nft_image.url}}" class="card-img-top rounded-lg" alt="...">
+                          <div class="card-body fw-bold px-0 pb-0">
+                              <h5 class="card-title mb-1">{{ i.nft.name }}</h5>                                
+                              <div class="text-danger">ETH {{ i.price }}</div>
+                           </div>
+                          <a href="{% url 'nft-details' i.nft.id %}" class="stretched-link"></a>
+                          </div>
+                      </div>
+                      {% endfor %}
+                   </div>
+                </div>
+                <div class="tab-pane fade" id="pills-contact" role="tabpanel"
+                   aria-labelledby="pills-contact-tab">
+                   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                      <!-- 1st card -->
+                      {% for i in nft_on_sale_game %}
+                      <div class="col">
+                          <div class="card osahan-item-list p-3 rounded h-100 shadow-osahan bg-white border-0">
+                          <div class="card-header border-0 bg-white p-0 mb-3">
+                              <div class="d-flex justify-content-between">
+                                  <div class="d-flex gap-2 align-items-center">
+                                      <div><img src="{% static 'assets/img/profile-small-1.gif' %}" alt="#" class="img-fluid rounded-circle"></div>
+                                      <div class="small fw-bold">{{ i.user_nft }}</div>
+                                  </div>
+                                  <div class="like-btn"><a href="#" class="text-decoration-none link-dark"><i class="bi bi-heart-fill"></i></a></div>
+                              </div>
+                          </div>
+                          <img src="{{ i.nft.nft_image.url}}" class="card-img-top rounded-lg" alt="...">
+                          <div class="card-body fw-bold px-0 pb-0">
+                              <h5 class="card-title mb-1">{{ i.nft.name }}</h5>                                
+                              <div class="text-danger">ETH {{ i.price }}</div>
+                           </div>
+                          <a href="{% url 'nft-details' i.nft.id %}" class="stretched-link"></a>
+                          </div>
+                      </div>
+                      {% endfor %}                 
+                   </div>
+                </div>
+                <div class="tab-pane fade" id="pills-photo" role="tabpanel" aria-labelledby="pills-photo-tab">
+                   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                      <!-- 1st card -->
+                      {% for i in nft_on_sale_photo %}
+                      <div class="col">
+                          <div class="card osahan-item-list p-3 rounded h-100 shadow-osahan bg-white border-0">
+                          <div class="card-header border-0 bg-white p-0 mb-3">
+                              <div class="d-flex justify-content-between">
+                                  <div class="d-flex gap-2 align-items-center">
+                                      <div><img src="{% static 'assets/img/profile-small-1.gif' %}" alt="#" class="img-fluid rounded-circle"></div>
+                                      <div class="small fw-bold">{{ i.user_nft }}</div>
+                                  </div>
+                                  <div class="like-btn"><a href="#" class="text-decoration-none link-dark"><i class="bi bi-heart-fill"></i></a></div>
+                              </div>
+                          </div>
+                          <img src="{{ i.nft.nft_image.url}}" class="card-img-top rounded-lg" alt="...">
+                          <div class="card-body fw-bold px-0 pb-0">
+                              <h5 class="card-title mb-1">{{ i.nft.name }}</h5>                                
+                              <div class="text-danger">ETH {{ i.price }}</div>
+                           </div>
+                          <a href="{% url 'nft-details' i.nft.id %}" class="stretched-link"></a>
+                          </div>
+                      </div>
+                      {% endfor %}
+                      
+                   </div>
+                </div>
+                <div class="tab-pane fade" id="pills-music" role="tabpanel" aria-labelledby="pills-music-tab">
+                   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                      <!-- 1st card -->
+                      {% for i in nft_on_sale_music %}
+                      <div class="col">
+                          <div class="card osahan-item-list p-3 rounded h-100 shadow-osahan bg-white border-0">
+                          <div class="card-header border-0 bg-white p-0 mb-3">
+                              <div class="d-flex justify-content-between">
+                                  <div class="d-flex gap-2 align-items-center">
+                                      <div><img src="{% static 'assets/img/profile-small-1.gif' %}" alt="#" class="img-fluid rounded-circle"></div>
+                                      <div class="small fw-bold">{{ i.user_nft }}</div>
+                                  </div>
+                                  <div class="like-btn"><a href="#" class="text-decoration-none link-dark"><i class="bi bi-heart-fill"></i></a></div>
+                              </div>
+                          </div>
+                          <img src="{{ i.nft.nft_image.url}}" class="card-img-top rounded-lg" alt="...">
+                          <div class="card-body fw-bold px-0 pb-0">
+                              <h5 class="card-title mb-1">{{ i.nft.name }}</h5>                                
+                              <div class="text-danger">ETH {{ i.price }}</div>
+                           </div>
+                          <a href="{% url 'nft-details' i.nft.id %}" class="stretched-link"></a>
+                          </div>
+                      </div>
+                      {% endfor %}
+                      
+                   </div>
+                </div>
+             </div>
+          </div>
+       </div>
+       <!-- <div class="row">
+          <div class="col-12">
+             !-- Load more button --
+             <div class="d-flex justify-content-center mt-5">
+                <a href="#" class="btn btn-outline-primary btn-lg">Lord more artwork</a>
+             </div>
+          </div>
+       </div> -->
+    </div>
+ </section>
+ {% endblock content %}

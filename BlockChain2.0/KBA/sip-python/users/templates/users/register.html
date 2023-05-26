@@ -1,0 +1,105 @@
+<!--
+
+=========================================================
+* NFT - Premium Bootstrap 5
+=========================================================
+
+* Designed and coded by prithwi
+
+=========================================================
+
+-->
+{% extends 'layouts/base-auth.html' %}
+{% load static %}
+
+{% block content %}
+<section class="pt-5 bg-primary">
+    <div class="container py-4 px-5 text-center">
+       <div class="row gx-5 justify-content-center">
+          <div class="col-lg-8">
+             <h1 class="text-white display-5 mb-2 fw-bold">Sign Up</h1>
+             <!-- <p class="lead text-white-50 m-0">Lorem ipsum dolor sit amet.</p> -->
+          </div>
+       </div>
+    </div>
+    <div class="svg-border-rounded text-light">
+       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144.54 17.34" preserveAspectRatio="none" fill="#f0f2f5">
+          <path d="M144.54,17.34H0V0H144.54ZM0,0S32.36,17.34,72.27,17.34,144.54,0,144.54,0"></path>
+       </svg>
+    </div>
+ </section>
+ <!-- Body -->
+ <section class="py-5">
+    <h1 class="d-none">W3</h1>
+    <div class="container py-4">
+       <div class="row justify-content-center">
+          <div class="col-lg-4 col-12">
+             <div class="bg-white rounded shadow-sm p-4">
+                <form class="p-2" action="" method="post">
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <label class="form-label">Username:&nbsp;<span class="text-danger">*</span></label>
+                        <input type="text" class="form-control rounded-lg bg-light" placeholder="Enter Username" aria-describedby="textHelp" id="username" name="username" maxlength="150" value="{{ form.username.value|default_if_none:"" }}" autofocus required>
+                        {% for error in form.username.errors %}
+                            <small style="color: red">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">First Name:&nbsp;<span class="text-danger">*</span></label>
+                        <input type="text" class="form-control rounded-lg bg-light" placeholder="Enter First Name" aria-describedby="textHelp" id="first_name" name="first_name" maxlength="101" value="{{ form.first_name.value|default_if_none:"" }}" required>
+                        {% for error in form.first_name.errors %}
+                            <small style="color: red">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">Last Name:&nbsp;<span class="text-danger">*</span></label>
+                        <input type="text" class="form-control rounded-lg bg-light" placeholder="Enter Last Name" aria-describedby="textHelp" id="last_name" name="last_name" maxlength="101" value="{{ form.last_name.value|default_if_none:"" }}" required>
+                        {% for error in form.last_name.errors %}
+                            <small style="color: red">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                   <div class="mb-4">
+                      <label for="exampleInputEmail1" class="form-label">Email:&nbsp;<span class="text-danger">*</span></label>
+                      <input type="email" class="form-control rounded-lg bg-light" placeholder="Enter your email" id="exampleInputEmail1" name="email" value="{{ form.email.value|default_if_none:"" }}" autofocus required>
+                      {% for error in form.email.errors %}
+                          <small style="color: red">{{ error }}</small>
+                      {% endfor %}                                        
+                   </div>
+                   <div class="mb-4">
+                      <label for="exampleInputPassword1" class="form-label">Password:&nbsp;<span class="text-danger">*</span></label>
+                      <input type="password" class="form-control rounded-lg bg-light" placeholder="Enter your password" id="exampleInputPassword1" name="password1" required>
+                      {% for error in form.password1.errors %}
+                      <small style="color: red">{{ error }}</small>
+                      {% endfor %}                                            
+                   </div>
+                   <div class="mb-4">
+                    <label for="confirm_password" class="form-label">Confirm Password:&nbsp;<span class="text-danger">*</span></label>
+                    <input type="password" placeholder="Confirm Password" class="form-control rounded-lg bg-light" id="confirm_password" name="password2" required>
+                    {% for error in form.password2.errors %}
+                        <br/><small style="color: red">{{ error }}</small>
+                    {% endfor %}                                            
+                   </div>
+                   <div class="d-grid">
+                      <button type="submit" class="btn btn-primary btn-lg shadow-sm">Sign up</button>
+                   </div>
+                   <!-- <div class="d-flex align-items-center justify-content-between divide my-3">
+                      <hr class="w-100">
+                      <span class="text-muted small px-2">OR</span>
+                      <hr class="w-100">
+                   </div>
+                   <div class="d-flex gap-4 justify-content-center fs-5 login-with-social">
+                      <a href="author.html" class="text-decoration-none text-muted"><i class="bi bi-facebook"></i></a>
+                      <a href="author.html" class="text-decoration-none text-muted"><i class="bi bi-google"></i></a>
+                      <a href="author.html" class="text-decoration-none text-muted"><i class="bi bi-twitter"></i></a>
+                   </div> -->
+                </form>
+             </div>
+             <div class="text-center mt-4">
+                <div>Have a account?&nbsp;<a href="{% url 'login' %}" class="text-decoration-none text-primary">Sign in.</a></div>
+             </div>
+          </div>
+       </div>
+    </div>
+ </section>
+
+{% endblock content %}

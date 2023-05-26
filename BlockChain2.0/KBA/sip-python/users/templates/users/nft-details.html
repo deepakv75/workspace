@@ -1,0 +1,304 @@
+{% extends 'layouts/base-auth.html' %}
+{% load static %}
+
+{% block content %}
+      <!-- body -->
+      <section class="py-5">
+        <div class="container py-4">
+           <div class="row">
+              <div class="col-lg-6 col-12 pe-lg-5">
+                 <div class="sidebar-fix">
+                    <img src="{{nft_details.nft_image.url}}" alt="#" class="img-fluid w-100 rounded shadow">
+                 </div>
+              </div>
+              <div class="col-lg-6 col-12">
+                 <div class="mb-4 mt-2">
+                    <h1 class="fw-bold text-dark">{{ nft_details.name}}</h1>
+                    <div class=" mt-4">
+                        <p class="fs-6">{{ nft_details.description}}</p>                                              
+                    </div>
+                    
+                    <!-- <div class="d-flex justify-content-between bg-white rounded shadow-sm p-4 align-items-center">
+                       <div>
+                          <h6 class="fw-bold mb-2 text-uppercase small">Current bid</h6>
+                          <div class="d-flex align-items-center gap-3">
+                             <h2 class="fw-bold text-primary mb-0">$7,274.15</h2>
+                             <h6 class="text-muted m-0 d-none d-sm-block">2.079 ETH</h6>
+                          </div>
+                       </div>
+                       <div>
+                          <a href="author.html" class="btn btn-danger btn-lg rounded-lg">Place a bid</a>
+                       </div>
+                    </div> -->
+                 </div>
+                 <div class="pt-1">
+                  <!-- tabs -->
+                  <div class="overflow-hidden bg-white rounded shadow-sm mb-4">
+                     
+                     <div class="tab-content" id="pills-tabContent">
+                        <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+                           <div class="artwork">
+                              <!-- 2nd -->
+                              <div class="border-bottom p-3">
+                                 <div class="d-flex justify-content-between">
+                                    <div class="d-flex align-items-center gap-3">
+                                       <!-- <div><img src="assets/img/02.gif" alt="#" class="img-fluid rounded-circle ch-50 border shadow-sm"></div> -->
+                                       <div>
+                                          <h6 class="fw-bold text-dark mb-1">Contract Address</h6>                                         
+                                       </div>
+                                    </div>
+                                    <div>
+                                       <h6 class="mb-1"><a href="{{contract_address}}">{{ contract_address }}</a></h6>                                       
+                                    </div>
+                                 </div>
+                              </div>
+                              <!-- 3rd -->
+                              <div class="border-bottom p-3">
+                                 <div class="d-flex justify-content-between">
+                                    <div class="d-flex align-items-center gap-3">
+                                       <!-- <div><img src="assets/img/02.gif" alt="#" class="img-fluid rounded-circle ch-50 border shadow-sm"></div> -->
+                                       <div>
+                                          <h6 class="fw-bold text-dark mb-1">Token ID</h6>                                          
+                                       </div>
+                                    </div>
+                                    <div>
+                                       <h6 class="mb-1"><a href="{{token_uri}}">{{ nft_details.id }}</a></h6>                                       
+                                    </div>
+                                 </div>
+                              </div>
+                              <!-- 4th -->
+                              <div class="border-bottom p-3">
+                                 <div class="d-flex justify-content-between">
+                                    <div class="d-flex align-items-center gap-3">
+                                       <!-- <div><img src="assets/img/02.gif" alt="#" class="img-fluid rounded-circle ch-50 border shadow-sm"></div> -->
+                                       <div>
+                                          <h6 class="fw-bold text-dark mb-1">Category</h6>                                          
+                                       </div>
+                                    </div>
+                                    <div>
+                                       <h6 class="mb-1">{{ category_details.name }}</h6>                                       
+                                    </div>
+                                 </div>
+                              </div>
+                              
+                           </div>
+                        </div>
+                        
+                     </div>
+                  </div>
+
+                  {% if user.is_authenticated %}
+                  {% if not nft_mpl_item %}
+                  <div class="rounded bg-white mb-3 shadow-sm">
+                        <div class="d-flex justify-content-between align-items-center form-check form-switch p-3 border-bottom">
+                           <div>
+                              <label class="form-check-label d-flex flex-column" for="flexSwitchCheckChecked1">
+                                 <span class="fw-bold mb-1 h6">Put on sale</span>
+                                 
+                              </label>
+                           </div>
+                           <div class="h5 m-0"><input class="form-check-input m-0" type="checkbox" role="switch" id="flexSwitchCheckChecked1" ></div>
+                        </div>                        
+                        <div id="listing-blk" class="d-flex justify-content-between align-items-center form-check form-switch p-3 border-bottom" style="display: none !important;">                           
+                           <form method="post" enctype="multipart/form-data" action="{% url 'nft-list' %}">
+                              {% csrf_token %} 
+                              <input type="hidden" name="nft_id" value="{{ nft_details.id }}" />
+                              <div class="mb-3">
+                                 <label class="form-label">Price</label>
+                                 <input type="text" class="form-control" name="price" placeholder="Enter NFT Price" required/>
+                                 {% for error in form.name.errors %}
+                                    <small style="color: red">{{ error }}</small>
+                                 {% endfor %}
+                              </div> 
+                           <div class="h5 m-0">
+                              <button type="submit" class="btn btn-danger btn-lg rounded w-20">Put on Sell</button>
+                           </div>
+                           </form>
+                        </div>
+                        
+                     </div>
+                     {% else %}
+                     
+                     <div class="rounded bg-white mb-3 shadow-sm">
+                        {% if nft_details.address  ==  user_address %}
+                        <div id="" class="d-flex justify-content-between align-items-center form-check form-switch p-3 border-bottom">
+                           <div>
+                              <label class="form-check-label d-flex flex-column" for="flexSwitchCheckChecked1">
+                                 <span class="fw-bold mb-1 h6">Put on sale</span>
+                                 
+                              </label>
+                           </div>
+                           <div class="h5 m-0"><input class="form-check-input m-0" type="checkbox" role="switch" id="flexSwitchCheckChecked1" checked disabled></div>
+                        </div>           
+                        {% endif %}             
+                        <div class="d-flex justify-content-between align-items-center form-check form-switch p-3 border-bottom">
+                           
+                           <div class="col-lg-9 col-12">
+                           <form method="post" enctype="multipart/form-data" action="{% url 'nft-list' %}" name="frm_edit">
+                              {% csrf_token %} 
+                              <input type="hidden" name="nft_id" value="{{ nft_details.id }}" />
+                              
+                              <div class="mb-3">
+                                 <label class="form-label">Price</label>                                 
+                                 <br/>
+                                 <span class="fw-bold mb-1 h6">ETH {{ nft_mpl_item.price }}</span>
+                              </div> 
+                              <div class="h5 m-0">
+                                 {% if nft_details.address == user_address %}
+                                 <input type="hidden" name="list_type" value="C" />
+                                 <button type="button" class="btn btn-danger btn-lg rounded w-20" onclick="document.getElementsByName('frm_edit')[0].style.display='none';document.getElementsByName('frm_update')[0].style.display='';">Edit</button>
+                                 <button type="submit" class="btn btn-danger btn-lg rounded w-20">Cancel</button>
+                                 {% else %}
+                                 <input type="hidden" name="list_type" value="B" />
+                                 <button type="submit" class="btn btn-danger btn-lg rounded w-20">BUY</button>
+                                 {% endif %}
+                              </div>
+                           </form>   
+                           <form method="post" enctype="multipart/form-data" action="{% url 'nft-list' %}" name="frm_update" style="display: none;">
+                              {% csrf_token %} 
+                              <input type="hidden" name="nft_id" value="{{ nft_details.id }}" />
+                              <input type="hidden" name="list_type" value="U" />
+                              <div class="mb-3">
+                                 <label class="form-label">Price</label>
+                                 <input type="text" class="form-control" name="price" placeholder="Enter NFT Price" required/>
+                                 {% for error in form.name.errors %}
+                                    <small style="color: red">{{ error }}</small>
+                                 {% endfor %}
+                              </div> 
+                           <div class="h5 m-0">
+                              <button type="submit" class="btn btn-danger btn-lg rounded w-20">Update</button>
+                           </div>
+                           </form>
+                           </div>
+                        </div>
+                        
+                     </div>  
+                     {% endif %}
+
+                     {% if not nft_mpl_item %}
+                     <div class="rounded bg-white mb-3 shadow-sm">
+                        <div class="d-flex justify-content-between align-items-center form-check form-switch p-3 border-bottom">
+                           <div>
+                              <label class="form-check-label d-flex flex-column" for="flexSwitchCheckChecked2">
+                                 <span class="fw-bold mb-1 h6">Transfer NFT</span>
+                                 
+                              </label>
+                           </div>
+                           <div class="h5 m-0"><input class="form-check-input m-0" type="checkbox" role="switch" id="flexSwitchCheckChecked2"></div>
+                        </div>                        
+                        <div id="transfer-blk" class="d-flex justify-content-between align-items-center form-check form-switch p-3 border-bottom" style="display: none !important;">                           
+                           <form method="post" enctype="multipart/form-data" action="{%  url 'nft-transfer' %}">
+                              {% csrf_token %} 
+                              <input type="hidden" name="nft_id" value="{{ nft_details.id }}" />
+                              <div class="mb-3">
+                                 <label class="form-label">Address</label>
+                                 <input type="text" class="form-control" name="to_address" placeholder="Enter Address" required/>
+                                 {% for error in form.name.errors %}
+                                    <small style="color: red">{{ error }}</small>
+                                 {% endfor %}
+                              </div> 
+                           <div class="h5 m-0">
+                              <button type="submit" class="btn btn-danger btn-lg rounded w-20">Transfer</button>
+                           </div>
+                           </form>
+                        </div>
+                        
+                     </div>
+                     {% endif %}
+                     {% else %}
+                     <div class="rounded bg-white mb-3 shadow-sm">
+                        <div class="d-flex justify-content-between align-items-center form-check form-switch p-3 border-bottom">
+                              
+                           <div class="col-lg-9 col-12">
+                           <form method="post" enctype="multipart/form-data" action="{% url 'login' %}?next=/nft-details/{{ nft_details.id }}" name="frm_edit">
+                              {% csrf_token %} 
+                              <input type="hidden" name="nft_id" value="{{ nft_details.id }}" />
+                              
+                              <div class="mb-3">
+                                 <label class="form-label">Price</label>                                 
+                                 <br/>
+                                 <span class="fw-bold mb-1 h6">ETH {{ nft_mpl_item.price }}</span>
+                              </div> 
+                              <div class="h5 m-0">                              
+                                 <input type="hidden" name="list_type" value="B" />
+                                 <button type="submit" class="btn btn-danger btn-lg rounded w-20">BUY</button>                              
+                              </div>
+                           </form>   
+                           </div>
+                        </div>
+                     </div>
+                     {% endif %}
+                  <!-- <div class="pt-3">
+                     <h6 class="fw-bold mb-3 text-uppercase fs-6">Edition 1 of 1</h6>
+                     <div class="row">
+                        <div class="col-12 col-md-6">
+                           <div class="overflow-hidden bg-white border-radius-five shadow-sm mb-2">
+                              <div class="p-3 border-bottom">
+                                 <p class="m-0 text-uppercase text-muted">Creator</p>
+                              </div>
+                              <div class="p-3">
+                                 <a href="author.html" class="text-decoration-none link-dark">
+                                    <div class="d-flex align-items-center gap-3">
+                                       <div><img src="assets/img/profile-small-1.gif" alt="#" class="img-fluid rounded-circle ch-50 border shadow-sm p-1"></div>
+                                       <div>
+                                          <h6 class="fw-bold m-0">TheSalvare</h6>
+                                       </div>
+                                       <i class="bi bi-chevron-right ms-auto"></i>
+                                    </div>
+                                 </a>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                           <div class="overflow-hidden bg-white border-radius-five shadow-sm mb-2">
+                              <div class="p-3 border-bottom">
+                                 <p class="m-0 text-uppercase text-muted">Collection</p>
+                              </div>
+                              <div class="p-3">
+                                 <a href="collections.html" class="text-decoration-none link-dark">
+                                    <div class="d-flex align-items-center gap-3">
+                                       <div><img src="assets/img/profile-03.gif" alt="#" class="img-fluid rounded-circle ch-50 border shadow-sm p-1"></div>
+                                       <div>
+                                          <h6 class="fw-bold m-0">Seriesone</h6>
+                                       </div>
+                                       <i class="bi bi-chevron-right ms-auto"></i>
+                                    </div>
+                                 </a>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div> -->
+               </div>
+               
+              </div>
+           </div>
+        </div>
+     </section>
+{% endblock content %}
+
+{% block extra_js %}
+<script>
+$("#flexSwitchCheckChecked1").on('change', function() {
+   
+   if ($(this).is(':checked')) {
+     
+       $('#listing-blk').css('display','')
+   }
+   else {
+        $('#listing-blk').attr('style','display:none !important')
+  }
+});
+
+$("#flexSwitchCheckChecked2").on('change', function() {
+   
+    if ($(this).is(':checked')) {
+      
+        $('#transfer-blk').css('display','')
+    }
+    else {
+         $('#transfer-blk').attr('style','display:none !important')
+   }
+});
+</script>
+{% endblock extra_js %}

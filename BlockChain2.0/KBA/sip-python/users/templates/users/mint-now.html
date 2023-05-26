@@ -1,0 +1,287 @@
+{% extends 'layouts/base-auth.html' %}
+{% load static %}
+{% block extrastyle %}
+<style>
+.drop-zone {
+   /* max-width: 200px; */
+   height: 200px;
+   padding: 25px;
+   /* display: flex; */
+   align-items: center;
+   justify-content: center;
+   text-align: center;
+   font-family: "Quicksand", sans-serif;
+   font-weight: 500;
+   font-size: 20px;
+   cursor: pointer;
+   color: #cccccc;
+   border: 4px dashed #009578;
+   border-radius: 10px;
+ }
+ 
+ .drop-zone--over {
+   border-style: solid;
+ }
+ 
+ .drop-zone__input {
+   display: none;
+ }
+ 
+ .drop-zone__thumb {
+   width: 100%;
+   height: 100%;
+   border-radius: 10px;
+   overflow: hidden;
+   background-color: #cccccc;
+   background-size: cover;
+   position: relative;
+ }
+ 
+ .drop-zone__thumb::after {
+   content: attr(data-label);
+   position: absolute;
+   bottom: 0;
+   left: 0;
+   width: 100%;
+   padding: 5px 0;
+   color: #ffffff;
+   background: rgba(0, 0, 0, 0.75);
+   font-size: 14px;
+   text-align: center;
+ }
+
+.osahan-item-list .card-img-top.rounded-lg {
+    height: 240px;
+    object-fit: cover;
+}
+</style>
+{% endblock extrastyle %}
+
+
+{% block content %}
+
+<section class="pt-5 bg-primary">
+   <div class="container py-4 px-5 text-center">
+      <div class="row gx-5 justify-content-center">
+         <div class="col-lg-8">
+            <h1 class="text-white display-5 mb-2 fw-bold">Mint NFT</h1>
+            <!-- <p class="lead text-white-50 m-0">Lorem ipsum dolor sit amet.</p>
+            <div class="d-flex mx-auto mt-4 justify-content-center">
+               <span class="rounded-pill border p-1 d-flex">
+               <a class="btn btn-light rounded-pill" href="create-single.html">Create Single</a>
+               <a class="btn text-white rounded-pill" href="create-multiple.html">Switch to multiply</a>
+               </span>
+            </div> -->
+         </div>
+      </div>
+   </div>
+   <div class="svg-border-rounded text-light">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144.54 17.34" preserveAspectRatio="none" fill="#f0f2f5">
+         <path d="M144.54,17.34H0V0H144.54ZM0,0S32.36,17.34,72.27,17.34,144.54,0,144.54,0"></path>
+      </svg>
+   </div>
+</section>
+<!-- body -->
+<section class="py-5">
+   <div class="container py-4">
+      <div class="row justify-content-center">
+         <div class="col-lg-9 col-12">
+            <form method="post" enctype="multipart/form-data">
+               {% csrf_token %} 
+            <div class="row">
+               
+               <div class="col-lg-8 pe-lg-5">
+                  <div>
+                     <div class="rounded bg-white p-3 mb-3 shadow-sm" >
+                        <div class="mb-3">
+                           <h6 class="fw-bold mb-1">Upload file</h6>
+                           <p class="text-muted">Drag or choose your file to upload.</p>
+                        </div>
+                        <div class="border border-2 rounded py-5" class="">
+                           <div class="text-center drop-zone">
+                              <div class="small text-muted mb-2">PNG, JPG, JPEG, GIF. Max 1Gb.</div>
+                              <span class="drop-zone__prompt"><button type="button" class="btn btn-white border rounded-lg fw-bold"><i class="bi bi-cloud-upload"></i>&nbsp;upload artwork</button></span>
+                              <input type="file" name="nft_image" id="nft_image" class="drop-zone__input">
+                           </div>
+                           {% for error in form.nft_image.errors %}
+                              <small style="color: red">{{ error }}</small>
+                           {% endfor %}
+                        </div>
+                     </div>
+                     <div class="rounded bg-white p-3 mb-3 shadow-sm">
+                        <div class="mb-3">
+                           <h6 class="fw-bold mb-1">Item details</h6>
+                           <p class="text-muted">Drag or choose your file to upload.</p>
+                        </div>
+                        <div class="mb-3">
+                           <label class="form-label">Title</label>
+                           <input type="text" class="form-control" placeholder="e.g.Fluffy Pank" id="name" name="name" value="{{ form.name.value|default_if_none:"" }}" required>
+                           {% for error in form.name.errors %}
+                              <small style="color: red">{{ error }}</small>
+                           {% endfor %}
+                        </div>
+                        <div class="mb-3">
+                           <label class="form-label">Description</label>
+                           <input type="text" class="form-control" placeholder="e.g. 'After purchasing you will able to recived the artwork..'" id="description" name="description" value="{{ form.description.value|default_if_none:"" }}" required>
+                           {% for error in form.description.errors %}
+                              <small style="color: red">{{ error }}</small>
+                           {% endfor %}
+                        </div>
+                        
+                     </div>
+                     
+                     <!-- <div class="rounded bg-white mb-3 shadow-sm">
+                        <div class="d-flex justify-content-between align-items-center form-check form-switch p-3 border-bottom">
+                           <div>
+                              <label class="form-check-label d-flex flex-column" for="flexSwitchCheckChecked1">
+                                 <span class="fw-bold mb-1 h6">Put on sale</span>
+                                 <span class="text-muted small">You'll receive bids on this item.</span>
+                              </label>
+                           </div>
+                           <div class="h5 m-0"><input class="form-check-input m-0" type="checkbox" role="switch" id="flexSwitchCheckChecked1" checked disabled></div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center form-check form-switch p-3 border-bottom">
+                           <div>
+                              <label class="form-check-label d-flex flex-column" for="flexSwitchCheckChecked2">
+                                 <span class="fw-bold mb-1 h6">Instant sale price</span>
+                                 <span class="text-muted small">Enter the price for which the item will be instantly sold.</span>
+                              </label>
+                           </div>
+                           <div class="h5 m-0"><input class="form-check-input m-0" type="checkbox" role="switch" id="flexSwitchCheckChecked2" checked disabled></div>
+                        </div>
+                        
+                     </div> -->
+                     <div class="rounded bg-white p-3 mb-3 shadow-sm">
+                        <div class="mb-3">
+                           <h6 class="fw-bold mb-1">Choose collection</h6>
+                           <p class="text-muted">Choose an exiting collection or create a new one.</p>
+                        </div>
+                        <div class="collection-btn d-flex gap-3">
+                           <select class="form-control" id="category_id" name="category_id">
+                              
+                              {% for option in categories %}                     
+                                 <option value="{{ option.0 }}" {% if form.category_id.value == option.0 %} selected="selected" {% endif %}>{{ option.1 }}</option>
+                              {% endfor %}
+                           </select>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="col-lg-4 d-none d-md-block">
+                  <div class="sidebar-fix">
+                     <h6 class="fw-bold">Preview</h6>
+                     <div class="card osahan-item-list p-3 rounded h-100 shadow-osahan bg-white border-0">
+                        <div class="card-header border-0 bg-white p-0 mb-3">
+                           <div class="d-flex justify-content-between">
+                              <div class="d-flex align-items-center gap-2">
+                                 <div><img src="{% static  'assets/img/profile-06.gif' %}" alt="#"
+                                    class="img-fluid rounded-circle"></div>
+                                 <div class="fw-bold">{{ user.username }}</div>
+                              </div>
+                              <div class="like-btn"><a href="#" class="text-decoration-none link-dark"><i class="bi bi-heart-fill"></i></a></div>
+                           </div>
+                        </div>
+                        <img src="{% static 'assets/img/profile-07.jpg' %}" alt="#" class="card-img-top rounded-lg">
+                        <!-- <div class="card-body fw-bold px-0 pb-0">
+                           <h5 class="card-title fw-bold mb-0">Saphyre&nbsp;<span class="text-muted fs-6">
+                              1 / 10</span>
+                           </h5>
+                           <p class="card-text mb-0"><small class="text-muted">Highest bid</small></p>
+                           <div class="text-danger">Bid 0.0063 ETH</div>
+                        </div> -->
+                     </div>
+                     <div class="mt-4">
+                        <div><button type="submit" class="btn btn-danger btn-lg rounded w-100">Create items</button></div>
+                        <!-- <div class="small text-center mt-3 text-muted"><span class="text-success"><i class="bi bi-check-circle-fill"></i></span>&nbsp;Saved just now</div> -->
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </form>
+         </div>
+      </div>
+   </div>
+</section>
+ {% endblock content %}
+ 
+{% block extra_js %}
+<script>
+document.querySelectorAll(".drop-zone__input").forEach((inputElement) => {
+  const dropZoneElement = inputElement.closest(".drop-zone");
+
+  dropZoneElement.addEventListener("click", (e) => {
+    inputElement.click();
+  });
+
+  inputElement.addEventListener("change", (e) => {
+    if (inputElement.files.length) {
+      updateThumbnail(dropZoneElement, inputElement.files[0]);
+    }
+  });
+
+  dropZoneElement.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dropZoneElement.classList.add("drop-zone--over");
+  });
+
+  ["dragleave", "dragend"].forEach((type) => {
+    dropZoneElement.addEventListener(type, (e) => {
+      dropZoneElement.classList.remove("drop-zone--over");
+    });
+  });
+
+  dropZoneElement.addEventListener("drop", (e) => {
+    e.preventDefault();
+
+    if (e.dataTransfer.files.length) {
+      inputElement.files = e.dataTransfer.files;
+      updateThumbnail(dropZoneElement, e.dataTransfer.files[0]);
+    }
+
+    dropZoneElement.classList.remove("drop-zone--over");
+  });
+});
+
+/**
+ * Updates the thumbnail on a drop zone element.
+ *
+ * @param {HTMLElement} dropZoneElement
+ * @param {File} file
+ */
+function updateThumbnail(dropZoneElement, file) {
+  let thumbnailElement = dropZoneElement.querySelector(".drop-zone__thumb");
+
+  // First time - remove the prompt
+  if (dropZoneElement.querySelector(".drop-zone__prompt")) {
+    dropZoneElement.querySelector(".drop-zone__prompt").remove();
+  }
+
+  // First time - there is no thumbnail element, so lets create it
+  if (!thumbnailElement) {
+    thumbnailElement = document.createElement("div");
+    thumbnailElement.classList.add("drop-zone__thumb");
+    thumbnailElement.classList.add("card-img-top");
+    thumbnailElement.classList.add("rounded-lg");
+    //dropZoneElement.appendChild(thumbnailElement);
+    console.log(document.querySelector(".card").getElementsByTagName("img"))
+    document.querySelector(".card").querySelector("img.card-img-top").style.display = "none";
+    document.querySelector(".card").appendChild(thumbnailElement);
+  }
+
+  thumbnailElement.dataset.label = file.name;
+
+  // Show thumbnail for image files
+  if (file.type.startsWith("image/")) {
+    const reader = new FileReader();
+
+    reader.readAsDataURL(file);
+    reader.onload = () => {
+      thumbnailElement.style.backgroundImage = `url('${reader.result}')`;
+    };
+  } else {
+    thumbnailElement.style.backgroundImage = null;
+  }
+}  
+</script>
+{% endblock extra_js %}
