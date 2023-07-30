@@ -29,7 +29,7 @@ const users = [
 ]
 app.use(session)
 
-app.get('/', (req, res) => {
+app.get('/home', (req, res) => {
 	res.sendFile(path.resolve(
 		__dirname,
 		'io-express-cli.html',
