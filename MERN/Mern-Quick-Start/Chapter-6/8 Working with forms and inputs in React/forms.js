@@ -8,9 +8,9 @@ class LoginForm extends React.Component {
 			username: '',
 			password: '',
 		}
-		this.onChange = this.onChange.bind(this)
+	//	this.onChange = this.onChange.bind(this)
 	}
-	onChange(event) {
+	onChange = (event) => {
 		const { name, value } = event.target
 		this.setState({
 			[name]: name === 'username'

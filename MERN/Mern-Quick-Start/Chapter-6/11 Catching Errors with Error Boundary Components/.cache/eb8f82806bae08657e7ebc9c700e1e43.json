@@ -1,0 +1,1 @@
+{"dependencies":[{"name":"./error-boundary.js","dynamic":true}],"generated":{"html":"<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\t<meta charset=\"UTF-8\">\n\t<title>Catching Errors</title>\n</head>\n<body>\n\t<div role=\"main\"></div>\n\t<script src=\"/b5f86588b02ffb9f2771727cecff8175.js\"></script>\n</body>\n</html>\n"},"hash":"7954486d81427a24100dedca5feec4a3","cacheData":{}}
