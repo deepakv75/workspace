@@ -1,28 +1,20 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Navbar, Container, Nav } from 'react-bootstrap';
 
 const Header = () => {
   return (
-    <Navbar bg="light" expand="lg">
-      <Container>
-        <Navbar.Brand as={Link} to="/">
-          NFT Marketplace
-        </Navbar.Brand>
-        <Navbar.Toggle aria-controls="basic-navbar-nav" />
-        <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="ms-auto">
-            <Nav.Link as={Link} to="/">
-              Home
-            </Nav.Link>
-            <Nav.Link as={Link} to="/">
-              Home2
-            </Nav.Link>
-            {/* Add more navigation links for different pages */}
-          </Nav>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+    <header>
+      <div className="container">
+        <div className="row">
+          <div className="col-md-6">
+            <img src="/path/to/your/logo.png" alt="Jewelti Logo" />
+          </div>
+          <div className="col-md-6 text-right">
+            <button className="btn btn-primary">Sign In</button>
+            <button className="btn btn-secondary ml-2">Sign Up</button>
+          </div>
+        </div>
+      </div>
+    </header>
   );
 };
 
