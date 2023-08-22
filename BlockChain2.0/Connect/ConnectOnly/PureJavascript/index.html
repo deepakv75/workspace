@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MetaMask Connection Example</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div id="connectSection">
+        <button id="connectButton">Connect to MetaMask</button>
+    </div>
+    <div id="accountSection" style="display: none;">
+        <p>Connected Chain: <span id="chain"></span></p>
+        <p>Connected Address: <span id="address"></span></p>
+        <p>Balance: <span id="balance"></span> ETH</p>
+    </div>
+    <script>
+        // Convert Wei to Ether
+        function weiToEther(wei) {
+            return (wei / 1e18).toFixed(4);
+        }
+
+        $(document).ready(async function () {
+            const connectButton = $("#connectButton");
+            const connectSection = $("#connectSection");
+            const accountSection = $("#accountSection");
+            const chainSpan = $("#chain");
+            const addressSpan = $("#address");
+            const balanceSpan = $("#balance");
+            
+            // Check if MetaMask is installed
+            if (typeof window.ethereum !== "undefined") {
+                try {
+                    // Check if already connected
+                    const accounts = await window.ethereum.request({ method: "eth_accounts" });
+                    if (accounts.length > 0) {
+                        const chainId = await window.ethereum.request({ method: "eth_chainId" });
+                        const chainName = {
+                            "0x1": "Mainnet",
+                            "3": "Ropsten",
+                            "4": "Rinkeby",
+                            "5": "Goerli",
+                            "42": "Kovan"
+                            // Add more chains as needed
+                        }[chainId] || "Unknown Chain";
+                        
+                        // Display connected account details
+                        connectSection.hide();
+                        accountSection.show();
+                        chainSpan.text(chainName);
+                        addressSpan.text(accounts[0]);
+                        
+                        // Fetch and display balance
+                        const balanceWei = await window.ethereum.request({
+                            method: "eth_getBalance",
+                            params: [accounts[0], "latest"]
+                        });
+                        const balanceEth = weiToEther(Number(balanceWei));
+                        balanceSpan.text(balanceEth);
+                    } else {
+                        // Show connect button if not connected
+                        connectSection.show();
+                    }
+                } catch (error) {
+                    console.error("Error checking connection:", error);
+                }
+            } else {
+                console.error("MetaMask is not installed");
+            }
+            
+            connectButton.click(async () => {
+                // Request account access
+                try {
+                    await window.ethereum.request({ method: "eth_requestAccounts" });
+                    // Reload the page to reflect the updated connection status
+                    location.reload();
+                } catch (error) {
+                    console.error("Error connecting to MetaMask:", error);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
