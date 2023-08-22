@@ -1,12 +1,26 @@
 function connectToMetMask() {
-    ethereum.request({ method: 'eth_requestAccounts' }).then(result => {
-        console.log("Account: ",result);
+   if (typeof window.ethereum !== 'undefined') {
+  // Request user permission to connect
+  window.ethereum
+    .request({ method: 'eth_requestAccounts' })
+    .then(accounts => {
+      // Successfully connected to Metamask
+      const connectedAddress = accounts[0];
+      console.log(`Connected to Metamask with address: ${connectedAddress}`);
     })
+    .catch(error => {
+      // User denied permission or something went wrong
+      console.error('Failed to connect to Metamask:', error);
+    });
+} else {
+  console.error('Metamask is not installed.');
+}
+
 }
 
 $(document).ready(function () {
 
-    web3 = new Web3(ethereum);
+    web3 = new Web3(window.ethereum);
     console.log("Connection Object: ",web3)
 
     const contractAddress = "0xD88Ee320fC84713432757B5D38be43f5254e93B0";
